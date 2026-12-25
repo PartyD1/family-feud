@@ -17,7 +17,7 @@ export const SOUND_LABELS = {
   award: 'Points awarded',
   tick: 'Countdown tick',
   timeup: "Time's up",
-  suspense: 'Finale suspense',
+  suspense: 'Finale answer reveal (You said)',
   points: 'Finale points / tile reveal',
   duplicate: 'Duplicate answer',
   celebrate: 'Victory celebration',
@@ -39,6 +39,7 @@ function loadBundledSounds(): Promise<void> {
     ['correct', 'correct.mp3'],
     ['top', 'correct.mp3'],
     ['wrong', 'wrong.mp3'],
+    ['suspense', 'you-said.mp3'],
   ] as const).map(async ([key, file]) => {
     try {
       const response = await fetch(`${import.meta.env.BASE_URL}sounds/${file}`);

@@ -21,7 +21,7 @@ Your browser opens the host panel. (`npm run dev` works too, for editing.)
 
 Sound plays from the host window, so set the laptop's audio output to the TV. Use Chrome or Edge, and keep both windows in the same browser and profile.
 
-The bundled correct-answer ding and wrong-answer buzzer come from the [YES Ding](https://www.myinstants.com/en/instant/family-feud-yes-ding-24818/) and [Wrong Answer Buzzer](https://www.myinstants.com/en/instant/family-feud-wrong-answer-buzzer-69882/) pages you selected. The opening uses the app's existing cue. In **Sound settings**, you can replace any cue with an audio file from your own collection.
+The bundled correct-answer ding, wrong-answer buzzer, and Lightning Finale answer-reveal cue come from the [YES Ding](https://www.myinstants.com/en/instant/family-feud-yes-ding-24818/), [Wrong Answer Buzzer](https://www.myinstants.com/en/instant/family-feud-wrong-answer-buzzer-69882/), and [YOU SAID](https://www.myinstants.com/en/instant/family-feud-you-said-97299/) pages you selected. The opening uses the app's existing cue. In **Sound settings**, you can replace any cue with an audio file from your own collection.
 
 ## How a round works
 
