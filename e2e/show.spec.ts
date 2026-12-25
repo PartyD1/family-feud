@@ -99,7 +99,7 @@ test('face-off, play, three strikes and a steal stay in step on both screens', a
   await show.key('x', 'x');
   await expect(show.tv.locator('.strike-mark.lit')).toHaveCount(3);
   const beforeSteal = await show.state();
-  await expect(show.host.getByRole('button', { name: 'Wrong', exact: false })).toBeDisabled();
+  await expect(show.host.getByRole('button', { name: /^Wrong/ })).toBeDisabled();
   await show.key('4', 'x');
   expect((await show.state()).round).toEqual(beforeSteal.round);
   await show.key('s');
