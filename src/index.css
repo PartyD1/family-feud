@@ -1,0 +1,23 @@
+@import 'tailwindcss';
+@import './audience/tv.css';
+@import './host/host.css';
+
+@theme {
+  --font-display: 'Rozha One', Georgia, serif;
+  --font-sign: 'Khand', 'Arial Narrow', sans-serif;
+  --font-ui: 'Mukta', system-ui, sans-serif;
+  --color-night: #050b22;
+  --color-navy: #0a1743;
+  --color-deck: #101f55;
+  --color-line: #26397d;
+  --color-electric: #2f7bff;
+  --color-sky: #8fc0ff;
+  --color-gold: #ffc247;
+  --color-cream: #fff4d9;
+  --color-rani: #ff4d94;
+  --color-stop: #ff3346;
+  --color-go: #2fd07f;
+}
+
+html, body, #root { height: 100%; }
+body { margin: 0; background: var(--color-night); color: var(--color-cream); font-family: var(--font-ui); }

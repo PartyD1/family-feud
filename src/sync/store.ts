@@ -1,0 +1,254 @@
+import { useSyncExternalStore } from 'react';
+import builtIn from '../data/questions.json';
+import { STATE_VERSION, dispatchHistory, initialState, redo, remainingMs, undo, type History } from '../game/engine';
+import { defaultConfig } from '../game/defaults';
+import { validateBank, type BankReport } from '../game/validate';
+import { toView } from '../game/view';
+import type { Action, GameConfig, GameState, Question } from '../game/types';
+import { DEFAULT_SHORTCUTS, type Shortcuts } from '../host/shortcuts';
+import { playCue, playTick, setOutput } from '../audio/sfx';
+import { openLink, VIEW_KEY, type Link } from './channel';
+import { load, remove, save } from './storage';
+
+const KEY = {
+  game: 'parivaar.game',
+  config: 'parivaar.config',
+  prefs: 'parivaar.prefs',
+  seen: 'parivaar.seen',
+  bank: 'parivaar.bank',
+};
+
+export interface Prefs {
+  muted: boolean;
+  volume: number;
+  shortcuts: Shortcuts;
+}
+
+export interface HostSnapshot {
+  game: GameState;
+  canUndo: boolean;
+  canRedo: boolean;
+  bank: Map<string, Question>;
+  report: BankReport;
+  customBank: boolean;
+  prefs: Prefs;
+  /** The TV window has checked in within the last few seconds. */
+  tvOnline: boolean;
+  tvFullscreen: boolean;
+  /** Another host window took over; this one is read-only. */
+  displaced: boolean;
+  seenCount: number;
+}
+
+/** Everything the host window owns: game history, persistence, sound and the link to the TV. */
+class HostStore {
+  private readonly id = Math.random().toString(36).slice(2);
+  private listeners = new Set<() => void>();
+  private link: Link | null = null;
+  private history!: History;
+  private report!: BankReport;
+  private bank!: Map<string, Question>;
+  private customBank = false;
+  private prefs: Prefs = { muted: false, volume: 0.8, shortcuts: DEFAULT_SHORTCUTS };
+  private seen: string[] = [];
+  private tvSeenAt = 0;
+  private tvFullscreen = false;
+  private displaced = false;
+  private lastTick = -1;
+  private snapshot!: HostSnapshot;
+  /** Set by the host UI so keys pressed on the TV window still work. */
+  onRemoteKey: ((key: string) => void) | null = null;
+
+  constructor() {
+    this.hydrate();
+  }
+
+  private hydrate() {
+    const prefs = load<Partial<Prefs>>(KEY.prefs);
+    if (prefs) this.prefs = { ...this.prefs, ...prefs, shortcuts: { ...DEFAULT_SHORTCUTS, ...prefs.shortcuts } };
+    this.seen = load<string[]>(KEY.seen) ?? [];
+    this.setBank(load<unknown>(KEY.bank));
+    this.history = this.restore() ?? { past: [], present: initialState(this.savedConfig()), future: [] };
+    this.refresh();
+  }
+
+  private setBank(custom: unknown) {
+    this.customBank = custom !== null;
+    this.report = validateBank(custom ?? builtIn);
+    this.bank = new Map(this.report.valid.map((q) => [q.id, q]));
+  }
+
+  private savedConfig(): GameConfig {
+    return { ...defaultConfig(), ...load<Partial<GameConfig>>(KEY.config) };
+  }
+
+  private restore(): History | null {
+    const h = load<History>(KEY.game);
+    if (!h?.present || h.present.version !== STATE_VERSION) return null;
+    // A saved game is only usable if every question it refers to still exists.
+    const { plan, finalePlan, used, round } = h.present;
+    const ids = [...plan, ...finalePlan, ...used, ...(round ? [round.questionId] : [])].filter(Boolean);
+    return ids.every((id) => this.bank.has(id)) ? h : null;
+  }
+
+  /** Connects to the TV and starts the clock. Returns a cleanup function. */
+  start = () => {
+    this.link = openLink((m) => {
+      if (m.t === 'claim' && m.host !== this.id) {
+        this.displaced = true;
+        this.refresh();
+      }
+      if (this.displaced) return;
+      if (m.t === 'hello' || m.t === 'alive') {
+        const wasOnline = this.tvOnline();
+        this.tvSeenAt = Date.now();
+        if (m.t === 'alive' && m.fullscreen !== this.tvFullscreen) {
+          this.tvFullscreen = m.fullscreen;
+          this.refresh();
+        } else if (!wasOnline) this.refresh();
+        if (m.t === 'hello') this.publish();
+      }
+      if (m.t === 'key') this.onRemoteKey?.(m.key);
+    });
+    this.link.send({ t: 'claim', host: this.id });
+    this.applySound();
+    this.publish();
+    const clock = window.setInterval(this.tick, 100);
+    return () => {
+      window.clearInterval(clock);
+      this.link?.close();
+      this.link = null;
+    };
+  };
+
+  private tvOnline() {
+    return Date.now() - this.tvSeenAt < 4000;
+  }
+
+  private tick = () => {
+    if (this.displaced) return;
+    if (this.snapshot.tvOnline !== this.tvOnline()) this.refresh();
+    const game = this.history.present;
+    if (game.timer.startedAt === null) {
+      this.lastTick = -1;
+      return;
+    }
+    const left = remainingMs(game.timer, Date.now());
+    if (left <= 0) {
+      this.dispatch({ type: 'TIMER_EXPIRED' });
+      return;
+    }
+    const second = Math.ceil(left / 1000);
+    if (second !== this.lastTick) {
+      if (this.lastTick !== -1 && (second <= 5 || game.phase === 'finale')) playTick(second <= 5);
+      this.lastTick = second;
+    }
+  };
+
+  private refresh() {
+    this.snapshot = {
+      game: this.history.present,
+      canUndo: this.history.past.length > 0,
+      canRedo: this.history.future.length > 0,
+      bank: this.bank,
+      report: this.report,
+      customBank: this.customBank,
+      prefs: this.prefs,
+      tvOnline: this.tvOnline(),
+      tvFullscreen: this.tvFullscreen,
+      displaced: this.displaced,
+      seenCount: this.seen.length,
+    };
+    this.listeners.forEach((l) => l());
+  }
+
+  private publish() {
+    const view = toView(this.history.present, this.bank);
+    this.link?.send({ t: 'view', view });
+    save(VIEW_KEY, view);
+  }
+
+  private commit(next: History) {
+    if (next === this.history || this.displaced) return;
+    const before = this.history.present;
+    this.history = next;
+    // Shorten the undo trail rather than lose the game if storage is ever full.
+    if (!save(KEY.game, next)) save(KEY.game, { ...next, past: next.past.slice(-10), future: [] });
+    const fresh = next.present.used.filter((id) => !this.seen.includes(id));
+    if (fresh.length) {
+      this.seen = [...this.seen, ...fresh];
+      save(KEY.seen, this.seen);
+    }
+    this.publish();
+    this.refresh();
+    if (next.present.cue.id !== before.cue.id) playCue(next.present.cue);
+  }
+
+  dispatch = (action: Action) => {
+    this.commit(dispatchHistory(this.history, action, { bank: this.bank, now: Date.now() }));
+  };
+  undo = () => this.commit(undo(this.history, Date.now()));
+  redo = () => this.commit(redo(this.history, Date.now()));
+
+  startGame = (config: GameConfig) => {
+    this.saveConfig(config);
+    this.setPrefs({ muted: !config.sound });
+    // Once most of the bank has been played, start the rotation over.
+    if (this.seen.length > this.bank.size * 0.8) this.forgetSeen();
+    this.dispatch({ type: 'START_GAME', config, seed: Math.floor(Math.random() * 2 ** 31), avoid: this.seen });
+  };
+  saveConfig = (config: GameConfig) => {
+    save(KEY.config, config);
+  };
+  restart = () => this.dispatch({ type: 'RESTART', seed: Math.floor(Math.random() * 2 ** 31) });
+
+  setPrefs = (patch: Partial<Prefs>) => {
+    this.prefs = { ...this.prefs, ...patch };
+    save(KEY.prefs, this.prefs);
+    this.applySound();
+    this.refresh();
+  };
+  private applySound() {
+    setOutput(this.prefs.muted ? 0 : this.prefs.volume);
+  }
+
+  forgetSeen = () => {
+    this.seen = [];
+    remove(KEY.seen);
+    this.refresh();
+  };
+
+  /** Swaps in a custom bank if it is clean and large enough; otherwise returns the report and changes nothing. */
+  importBank = (raw: unknown): BankReport => {
+    const report = validateBank(raw);
+    if (report.issues.length === 0 && report.valid.length >= 15) {
+      save(KEY.bank, raw);
+      this.setBank(raw);
+      this.forgetSeen();
+    }
+    return report;
+  };
+  useBuiltInBank = () => {
+    remove(KEY.bank);
+    this.setBank(null);
+    this.forgetSeen();
+  };
+
+  takeOver = () => {
+    this.displaced = false;
+    this.hydrate();
+    this.link?.send({ t: 'claim', host: this.id });
+    this.publish();
+  };
+
+  toggleTvFullscreen = () => this.link?.send({ t: 'fullscreen' });
+
+  subscribe = (l: () => void) => {
+    this.listeners.add(l);
+    return () => this.listeners.delete(l);
+  };
+  getSnapshot = () => this.snapshot;
+}
+
+export const store = new HostStore();
+export const useHost = () => useSyncExternalStore(store.subscribe, store.getSnapshot);

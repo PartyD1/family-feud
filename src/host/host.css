@@ -1,0 +1,26 @@
+/* Host-side building blocks. Layout is done with Tailwind utilities in the components. */
+@layer components {
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.5rem; padding: .35rem .9rem; border-radius: .6rem; font-weight: 600; line-height: 1.2; color: var(--color-cream); background: #1b2d70; cursor: pointer; transition: background .15s, transform .05s; }
+  .btn:hover:not(:disabled) { background: #26408f; }
+  .btn:active:not(:disabled) { transform: translateY(1px); }
+  .btn:disabled { opacity: .38; cursor: not-allowed; }
+  .btn-gold { background: var(--color-gold); color: #14204f; }
+  .btn-gold:hover:not(:disabled) { background: #ffd67e; }
+  .btn-stop { background: #c3182d; }
+  .btn-stop:hover:not(:disabled) { background: #e02a41; }
+  .btn-go { background: #178a52; }
+  .btn-go:hover:not(:disabled) { background: #1da965; }
+  .btn-quiet { background: transparent; box-shadow: inset 0 0 0 1px var(--color-line); }
+  .btn-a { background: #1457d1; } .btn-a:hover:not(:disabled) { background: #2470f5; }
+  .btn-b { background: #b11c5c; } .btn-b:hover:not(:disabled) { background: #d42a72; }
+  .btn-big { min-height: 3.4rem; font-size: 1.15rem; padding-inline: 1.4rem; }
+  .panel { border-radius: .9rem; background: var(--color-navy); box-shadow: inset 0 0 0 1px var(--color-line); padding: 1rem; }
+  .panel-title { font-weight: 700; font-size: 1.05rem; margin-bottom: .6rem; }
+  .field { width: 100%; min-height: 2.5rem; padding: .3rem .7rem; border-radius: .55rem; background: #050d2c; color: var(--color-cream); box-shadow: inset 0 0 0 1px #3a509c; }
+  .field:disabled { opacity: .45; }
+  .muted { color: #a9b9e6; }
+  .key { display: inline-grid; place-items: center; min-width: 1.6rem; height: 1.6rem; padding: 0 .4rem; border-radius: .35rem; background: #050d2c; box-shadow: inset 0 0 0 1px #4a62b5; font-size: .82rem; font-weight: 700; color: #cfe0ff; }
+  .host :focus-visible { outline: 3px solid var(--color-gold); outline-offset: 2px; }
+  .host dialog { margin: auto; border: 0; border-radius: 1rem; padding: 1.4rem; color: var(--color-cream); background: var(--color-navy); box-shadow: 0 0 0 1px #3a509c, 0 30px 80px #000a; width: min(46rem, 94vw); max-height: 88vh; overflow: auto; }
+  .host dialog::backdrop { background: #02061ad0; }
+}

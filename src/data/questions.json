@@ -1,0 +1,1571 @@
+[
+  {
+    "id": "ev-01",
+    "category": "everyday",
+    "question": "Name something people do immediately after waking up.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Check their phone", "points": 33, "synonyms": ["look at phone", "scroll", "read texts", "check messages", "check notifications", "instagram"]},
+      {"text": "Go to the bathroom", "points": 21, "synonyms": ["use the restroom", "pee", "toilet", "washroom"]},
+      {"text": "Brush their teeth", "points": 14, "synonyms": ["brush", "brushing teeth", "mouthwash"]},
+      {"text": "Make coffee or chai", "points": 11, "synonyms": ["coffee", "tea", "chai", "drink coffee", "have tea"]},
+      {"text": "Hit snooze", "points": 9, "synonyms": ["go back to sleep", "turn off alarm", "sleep more", "stop the alarm"]},
+      {"text": "Stretch", "points": 7, "synonyms": ["yawn", "exercise", "yoga", "work out"]},
+      {"text": "Pray", "points": 5, "synonyms": ["say a prayer", "meditate", "do puja", "thank god"]}
+    ]
+  },
+  {
+    "id": "ev-02",
+    "category": "everyday",
+    "question": "Name something people forget to pack for vacation.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Phone charger", "points": 32, "synonyms": ["charger", "charging cable", "power cord", "power bank", "cables", "adapter"]},
+      {"text": "Toothbrush", "points": 24, "synonyms": ["toothpaste", "tooth brush", "dental stuff"]},
+      {"text": "Toiletries", "points": 15, "synonyms": ["shampoo", "deodorant", "soap", "sunscreen", "lotion", "razor"]},
+      {"text": "Underwear", "points": 11, "synonyms": ["undergarments", "socks", "boxers", "bras", "pajamas"]},
+      {"text": "Sunglasses", "points": 8, "synonyms": ["shades", "glasses", "hat"]},
+      {"text": "Medication", "points": 6, "synonyms": ["medicine", "pills", "prescriptions", "tablets", "vitamins"]},
+      {"text": "Passport or ID", "points": 4, "synonyms": ["passport", "identification", "driver's license", "visa", "wallet"]}
+    ]
+  },
+  {
+    "id": "ev-03",
+    "category": "everyday",
+    "question": "Name an excuse people give for being late.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Traffic", "points": 44, "synonyms": ["stuck in traffic", "accident on the road", "road work", "bad traffic"]},
+      {"text": "Overslept", "points": 19, "synonyms": ["slept in", "alarm didn't go off", "woke up late", "missed my alarm"]},
+      {"text": "Car trouble", "points": 13, "synonyms": ["flat tire", "car wouldn't start", "out of gas", "car broke down"]},
+      {"text": "Kids weren't ready", "points": 10, "synonyms": ["kids", "children", "my kids", "babysitter", "family made me late"]},
+      {"text": "Couldn't find parking", "points": 8, "synonyms": ["parking", "no parking", "looking for parking"]},
+      {"text": "Lost track of time", "points": 6, "synonyms": ["forgot", "didn't see the time", "thought it was later", "wrong time"]}
+    ]
+  },
+  {
+    "id": "ev-04",
+    "category": "everyday",
+    "question": "Name something people do when the Wi-Fi stops working.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Restart the router", "points": 38, "synonyms": ["reset the router", "unplug it", "reboot", "turn it off and on", "reset the modem"]},
+      {"text": "Use phone data", "points": 22, "synonyms": ["hotspot", "cellular data", "switch to data", "mobile data", "LTE"]},
+      {"text": "Call the internet company", "points": 14, "synonyms": ["call Comcast", "call customer service", "call Xfinity", "call the provider", "call tech support"]},
+      {"text": "Yell or complain", "points": 11, "synonyms": ["scream", "get angry", "panic", "cry", "freak out", "curse"]},
+      {"text": "Ask someone to fix it", "points": 9, "synonyms": ["call their kid", "ask dad", "ask the kids", "ask everyone if it works"]},
+      {"text": "Go outside or read", "points": 6, "synonyms": ["read a book", "go for a walk", "talk to family", "play a board game", "take a nap"]}
+    ]
+  },
+  {
+    "id": "ev-05",
+    "category": "everyday",
+    "question": "Name something people buy but rarely use.",
+    "difficulty": "medium",
+    "lightning": false,
+    "answers": [
+      {"text": "Exercise equipment", "points": 34, "synonyms": ["treadmill", "exercise bike", "peloton", "weights", "yoga mat", "dumbbells"]},
+      {"text": "Gym membership", "points": 20, "synonyms": ["gym", "fitness membership", "gym subscription"]},
+      {"text": "Kitchen gadgets", "points": 14, "synonyms": ["air fryer", "instant pot", "blender", "juicer", "bread maker", "waffle maker"]},
+      {"text": "Fancy clothes", "points": 11, "synonyms": ["clothes", "dress", "suit", "shoes", "formal wear", "heels"]},
+      {"text": "Books", "points": 9, "synonyms": ["book", "textbooks", "novels", "cookbooks"]},
+      {"text": "Fancy dishes", "points": 7, "synonyms": ["china", "good plates", "silverware", "crystal", "dinner set"]},
+      {"text": "Tools", "points": 5, "synonyms": ["drill", "toolbox", "power tools", "ladder"]}
+    ]
+  },
+  {
+    "id": "ev-06",
+    "category": "everyday",
+    "question": "Name something you wouldn't want to run out of during a road trip.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Gas", "points": 46, "synonyms": ["fuel", "petrol", "gasoline", "battery charge", "electricity", "charge"]},
+      {"text": "Snacks", "points": 20, "synonyms": ["food", "chips", "munchies", "sandwiches", "something to eat"]},
+      {"text": "Water", "points": 13, "synonyms": ["drinks", "soda", "coffee", "beverages"]},
+      {"text": "Phone battery", "points": 9, "synonyms": ["phone charge", "charger", "cell service", "signal", "GPS", "data"]},
+      {"text": "Music", "points": 7, "synonyms": ["songs", "playlist", "podcasts", "entertainment"]},
+      {"text": "Money", "points": 5, "synonyms": ["cash", "credit", "toll money", "change for tolls"]}
+    ]
+  },
+  {
+    "id": "ev-07",
+    "category": "everyday",
+    "question": "Name something people pretend to understand.",
+    "difficulty": "medium",
+    "lightning": true,
+    "answers": [
+      {"text": "Taxes", "points": 27, "synonyms": ["tax forms", "IRS", "tax returns", "filing taxes"]},
+      {"text": "Stock market", "points": 21, "synonyms": ["stocks", "investing", "crypto", "bitcoin", "finance", "economy"]},
+      {"text": "Politics", "points": 16, "synonyms": ["the government", "the news", "elections", "laws"]},
+      {"text": "Modern art", "points": 13, "synonyms": ["art", "museums", "paintings", "poetry", "abstract art"]},
+      {"text": "Technology", "points": 10, "synonyms": ["AI", "artificial intelligence", "computers", "coding", "how the internet works"]},
+      {"text": "Wine", "points": 8, "synonyms": ["wine tasting", "coffee tasting", "fancy menus", "fancy food"]},
+      {"text": "Other people's jobs", "points": 5, "synonyms": ["my job", "what my spouse does", "engineering", "work meetings", "corporate jargon"]}
+    ]
+  },
+  {
+    "id": "ev-08",
+    "category": "everyday",
+    "question": "Name something people do when nobody is watching.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Dance", "points": 31, "synonyms": ["dancing", "dance around", "bust a move"]},
+      {"text": "Pick their nose", "points": 24, "synonyms": ["nose", "pick nose", "dig in nose"]},
+      {"text": "Sing", "points": 15, "synonyms": ["sing loudly", "karaoke", "sing in the shower"]},
+      {"text": "Eat junk food", "points": 12, "synonyms": ["snack", "eat", "eat ice cream", "binge eat", "eat from the container", "sneak dessert"]},
+      {"text": "Talk to themselves", "points": 10, "synonyms": ["talk to self", "practice conversations", "make faces in the mirror", "talk to the mirror"]},
+      {"text": "Pass gas", "points": 8, "synonyms": ["fart", "burp", "scratch", "toot"]}
+    ]
+  },
+  {
+    "id": "ev-09",
+    "category": "everyday",
+    "question": "Name something people lie about on a first date.",
+    "difficulty": "medium",
+    "lightning": true,
+    "answers": [
+      {"text": "Their age", "points": 30, "synonyms": ["age", "how old they are", "birthday"]},
+      {"text": "Their job", "points": 23, "synonyms": ["career", "work", "what they do", "occupation", "title"]},
+      {"text": "How much they make", "points": 16, "synonyms": ["money", "salary", "income", "wealth", "being rich"]},
+      {"text": "Past relationships", "points": 13, "synonyms": ["exes", "ex", "dating history", "being single", "why they broke up"]},
+      {"text": "Hobbies", "points": 10, "synonyms": ["interests", "going to the gym", "liking to hike", "reading", "working out", "traveling"]},
+      {"text": "Height or weight", "points": 8, "synonyms": ["height", "weight", "how tall they are", "their looks"]}
+    ]
+  },
+  {
+    "id": "ev-10",
+    "category": "everyday",
+    "question": "Name something you would hate to discover in your hotel room.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Bugs", "points": 36, "synonyms": ["bed bugs", "cockroach", "roaches", "spider", "insects", "ants"]},
+      {"text": "Another person", "points": 21, "synonyms": ["stranger", "someone else", "intruder", "somebody in the bed"]},
+      {"text": "Dirty sheets", "points": 14, "synonyms": ["stains", "dirty bed", "hair in the bed", "unmade bed", "used towels"]},
+      {"text": "Mouse or rat", "points": 11, "synonyms": ["rodent", "rat", "mice", "snake", "animal", "lizard"]},
+      {"text": "Dirty bathroom", "points": 8, "synonyms": ["clogged toilet", "broken toilet", "no toilet paper", "hair in the shower", "mold"]},
+      {"text": "Hidden camera", "points": 6, "synonyms": ["camera", "spy camera", "recording device"]},
+      {"text": "No Wi-Fi", "points": 4, "synonyms": ["bad wifi", "broken AC", "no air conditioning", "broken TV", "no hot water"]}
+    ]
+  },
+  {
+    "id": "ev-11",
+    "category": "everyday",
+    "question": "Name something people do to stay awake during a long meeting.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Drink coffee", "points": 39, "synonyms": ["coffee", "tea", "chai", "caffeine", "energy drink"]},
+      {"text": "Look at their phone", "points": 19, "synonyms": ["phone", "text", "scroll", "games on phone", "check email"]},
+      {"text": "Doodle", "points": 14, "synonyms": ["draw", "take notes", "write", "scribble"]},
+      {"text": "Pinch themselves", "points": 12, "synonyms": ["move around", "stretch", "fidget", "tap their foot", "shake their leg"]},
+      {"text": "Snack", "points": 9, "synonyms": ["eat", "chew gum", "candy", "mints"]},
+      {"text": "Take a bathroom break", "points": 7, "synonyms": ["go to the restroom", "walk out", "stand up", "get some air"]}
+    ]
+  },
+  {
+    "id": "ev-12",
+    "category": "everyday",
+    "question": "Name something you'd find at the bottom of a purse or backpack.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Loose change", "points": 25, "synonyms": ["coins", "pennies", "money", "cash", "dollar"]},
+      {"text": "Crumbs", "points": 20, "synonyms": ["food", "old snack", "granola bar", "chips", "moldy lunch"]},
+      {"text": "Old receipts", "points": 16, "synonyms": ["receipt", "papers", "crumpled paper", "homework", "trash", "wrappers"]},
+      {"text": "Pens or pencils", "points": 13, "synonyms": ["pen", "pencil", "marker", "eraser"]},
+      {"text": "Gum or mints", "points": 11, "synonyms": ["gum", "mint", "candy", "tic tacs", "cough drops"]},
+      {"text": "Lip balm", "points": 8, "synonyms": ["chapstick", "lipstick", "lip gloss", "makeup"]},
+      {"text": "Keys", "points": 7, "synonyms": ["lost keys", "keychain", "hair ties", "bobby pins"]}
+    ]
+  },
+  {
+    "id": "ev-13",
+    "category": "everyday",
+    "question": "Name a chore everybody tries to get out of.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Washing dishes", "points": 33, "synonyms": ["dishes", "loading the dishwasher", "emptying the dishwasher"]},
+      {"text": "Cleaning the bathroom", "points": 22, "synonyms": ["scrubbing the toilet", "toilets", "bathroom"]},
+      {"text": "Laundry", "points": 15, "synonyms": ["folding clothes", "folding laundry", "ironing", "putting away clothes"]},
+      {"text": "Taking out the trash", "points": 12, "synonyms": ["garbage", "trash", "recycling", "bins"]},
+      {"text": "Vacuuming", "points": 10, "synonyms": ["sweeping", "mopping", "floors", "dusting"]},
+      {"text": "Yard work", "points": 8, "synonyms": ["mowing the lawn", "raking leaves", "weeding", "gardening", "shoveling snow"]}
+    ]
+  },
+  {
+    "id": "ev-14",
+    "category": "everyday",
+    "question": "Name something people do at a red light.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Check their phone", "points": 42, "synonyms": ["text", "look at phone", "read messages"]},
+      {"text": "Change the music", "points": 20, "synonyms": ["radio", "change the song", "adjust the radio", "sing"]},
+      {"text": "Look at other drivers", "points": 13, "synonyms": ["people watch", "stare at other cars", "look around"]},
+      {"text": "Fix hair or makeup", "points": 11, "synonyms": ["check the mirror", "makeup", "hair", "look in the mirror"]},
+      {"text": "Eat or drink", "points": 8, "synonyms": ["sip coffee", "snack", "drink water"]},
+      {"text": "Honk", "points": 6, "synonyms": ["get impatient", "yell", "inch forward", "drum on the steering wheel"]}
+    ]
+  },
+  {
+    "id": "ev-15",
+    "category": "everyday",
+    "question": "Name something that always seems to disappear around the house.",
+    "difficulty": "medium",
+    "lightning": true,
+    "answers": [
+      {"text": "Socks", "points": 34, "synonyms": ["sock", "one sock", "matching sock"]},
+      {"text": "Keys", "points": 20, "synonyms": ["car keys", "house keys"]},
+      {"text": "TV remote", "points": 15, "synonyms": ["remote", "remote control", "clicker"]},
+      {"text": "Phone chargers", "points": 12, "synonyms": ["charger", "charging cable", "cords"]},
+      {"text": "Pens", "points": 8, "synonyms": ["pencils", "scissors", "tape"]},
+      {"text": "Hair ties", "points": 6, "synonyms": ["bobby pins", "hair clips", "scrunchies"]},
+      {"text": "Reading glasses", "points": 5, "synonyms": ["glasses", "eyeglasses", "sunglasses", "spectacles"]}
+    ]
+  },
+  {
+    "id": "ev-16",
+    "category": "everyday",
+    "question": "Name something people do when they can't fall asleep.",
+    "difficulty": "easy",
+    "lightning": false,
+    "answers": [
+      {"text": "Scroll on their phone", "points": 35, "synonyms": ["phone", "tiktok", "youtube", "social media", "instagram"]},
+      {"text": "Watch TV", "points": 18, "synonyms": ["netflix", "television", "watch a movie", "stream a show"]},
+      {"text": "Read", "points": 14, "synonyms": ["read a book", "book", "kindle"]},
+      {"text": "Drink warm milk or tea", "points": 12, "synonyms": ["milk", "tea", "water", "haldi doodh", "chamomile"]},
+      {"text": "Listen to music", "points": 9, "synonyms": ["music", "white noise", "podcast", "meditation app", "rain sounds"]},
+      {"text": "Eat a snack", "points": 7, "synonyms": ["snack", "eat", "raid the fridge", "go to the kitchen"]},
+      {"text": "Count sheep", "points": 5, "synonyms": ["toss and turn", "stare at the ceiling", "think", "overthink", "worry", "take melatonin"]}
+    ]
+  },
+  {
+    "id": "ev-17",
+    "category": "everyday",
+    "question": "Name a reason people suddenly clean the whole house.",
+    "difficulty": "medium",
+    "lightning": false,
+    "answers": [
+      {"text": "Guests are coming", "points": 48, "synonyms": ["company", "visitors", "family visiting", "party", "in-laws are coming", "relatives"]},
+      {"text": "They're stressed", "points": 17, "synonyms": ["stress", "angry", "procrastinating", "avoiding work", "anxiety", "bored"]},
+      {"text": "A holiday", "points": 13, "synonyms": ["Diwali", "Christmas", "Thanksgiving", "new year", "spring cleaning"]},
+      {"text": "Something is lost", "points": 9, "synonyms": ["looking for something", "lost keys", "lost something"]},
+      {"text": "It smells", "points": 7, "synonyms": ["bad smell", "bugs", "ants", "it's dirty", "spilled something"]},
+      {"text": "Moving or selling", "points": 6, "synonyms": ["selling the house", "moving out", "landlord inspection", "inspection"]}
+    ]
+  },
+  {
+    "id": "ev-18",
+    "category": "everyday",
+    "question": "Name something people are always trying to save.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Money", "points": 51, "synonyms": ["cash", "savings", "dollars", "coupons"]},
+      {"text": "Time", "points": 17, "synonyms": ["minutes", "hours", "daylight"]},
+      {"text": "The planet", "points": 12, "synonyms": ["environment", "earth", "trees", "animals", "energy", "electricity"]},
+      {"text": "Water", "points": 9, "synonyms": ["water bill", "rain water"]},
+      {"text": "Photos", "points": 6, "synonyms": ["pictures", "memories", "files", "phone storage", "data"]},
+      {"text": "Leftovers", "points": 5, "synonyms": ["food", "containers", "plastic bags"]}
+    ]
+  },
+  {
+    "id": "ev-19",
+    "category": "everyday",
+    "question": "Name something people do in an elevator with strangers.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Look at their phone", "points": 29, "synonyms": ["phone", "pretend to text", "check phone"]},
+      {"text": "Stay silent", "points": 24, "synonyms": ["nothing", "stay quiet", "avoid eye contact", "be awkward"]},
+      {"text": "Watch the floor numbers", "points": 17, "synonyms": ["look at the numbers", "stare at the door", "look up"]},
+      {"text": "Make small talk", "points": 13, "synonyms": ["say hi", "talk about the weather", "smile", "nod", "ask which floor"]},
+      {"text": "Look at the floor", "points": 10, "synonyms": ["look down", "stare at shoes", "look at their feet"]},
+      {"text": "Press buttons", "points": 7, "synonyms": ["push the button", "press close door", "hold the door"]}
+    ]
+  },
+  {
+    "id": "ev-20",
+    "category": "everyday",
+    "question": "Name something a teenager says when asked to clean their room.",
+    "difficulty": "medium",
+    "lightning": true,
+    "answers": [
+      {"text": "\"Later\"", "points": 37, "synonyms": ["I'll do it later", "in a minute", "five minutes", "after this game", "soon", "tomorrow"]},
+      {"text": "\"It's already clean\"", "points": 23, "synonyms": ["I did", "it's fine", "it's not dirty", "I just cleaned it"]},
+      {"text": "\"I'm busy\"", "points": 15, "synonyms": ["homework", "I have homework", "I'm studying", "I'm tired"]},
+      {"text": "\"No\"", "points": 11, "synonyms": ["I don't want to", "why", "ugh", "eye roll"]},
+      {"text": "\"It's my room\"", "points": 8, "synonyms": ["nobody sees it", "close the door", "leave me alone", "who cares"]},
+      {"text": "\"Okay\"", "points": 6, "synonyms": ["fine", "yes", "okay fine", "sure"]}
+    ]
+  },
+  {
+    "id": "ev-21",
+    "category": "everyday",
+    "question": "Name something people spill on themselves at the worst time.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Coffee or tea", "points": 40, "synonyms": ["coffee", "tea", "chai", "latte"]},
+      {"text": "Ketchup or sauce", "points": 21, "synonyms": ["ketchup", "sauce", "mustard", "chutney", "salsa", "pasta sauce"]},
+      {"text": "Red wine or juice", "points": 13, "synonyms": ["wine", "juice", "grape juice"]},
+      {"text": "Water", "points": 11, "synonyms": ["glass of water", "ice water"]},
+      {"text": "Soda", "points": 8, "synonyms": ["coke", "pop", "pepsi", "cola"]},
+      {"text": "Curry or soup", "points": 7, "synonyms": ["curry", "soup", "dal", "sambar", "gravy"]}
+    ]
+  },
+  {
+    "id": "ev-22",
+    "category": "everyday",
+    "question": "Name something people check twice before leaving the house.",
+    "difficulty": "medium",
+    "lightning": false,
+    "answers": [
+      {"text": "Front door is locked", "points": 32, "synonyms": ["door", "locks", "lock the door", "garage door"]},
+      {"text": "Keys", "points": 20, "synonyms": ["car keys", "house keys"]},
+      {"text": "Stove is off", "points": 14, "synonyms": ["stove", "gas", "oven", "burner", "iron"]},
+      {"text": "Phone", "points": 11, "synonyms": ["cell phone", "charger"]},
+      {"text": "Wallet", "points": 8, "synonyms": ["purse", "ID", "credit cards", "money"]},
+      {"text": "The mirror", "points": 6, "synonyms": ["hair", "their outfit", "teeth", "makeup", "how they look"]},
+      {"text": "Lights are off", "points": 5, "synonyms": ["lights", "fan", "AC", "TV"]},
+      {"text": "The weather", "points": 4, "synonyms": ["umbrella", "jacket", "traffic", "weather app"]}
+    ]
+  },
+  {
+    "id": "ev-23",
+    "category": "everyday",
+    "question": "Name something people do in the shower besides wash.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Sing", "points": 49, "synonyms": ["singing", "karaoke", "hum"]},
+      {"text": "Think", "points": 19, "synonyms": ["daydream", "plan the day", "get ideas", "reflect"]},
+      {"text": "Shave", "points": 12, "synonyms": ["shaving", "shave legs"]},
+      {"text": "Brush their teeth", "points": 9, "synonyms": ["brush teeth", "teeth"]},
+      {"text": "Cry", "points": 6, "synonyms": ["relax", "destress", "take a break", "hide from the kids"]},
+      {"text": "Win imaginary arguments", "points": 5, "synonyms": ["argue", "talk to themselves", "practice a speech", "rehearse"]}
+    ]
+  },
+  {
+    "id": "ev-24",
+    "category": "everyday",
+    "question": "Name something that makes a neighbor annoying.",
+    "difficulty": "medium",
+    "lightning": true,
+    "answers": [
+      {"text": "Loud music or parties", "points": 38, "synonyms": ["noise", "loud", "music", "parties", "being loud"]},
+      {"text": "Barking dog", "points": 19, "synonyms": ["dog", "pets", "dog poop", "dog on my lawn"]},
+      {"text": "Messy yard", "points": 14, "synonyms": ["overgrown lawn", "trash", "not mowing", "junk"]},
+      {"text": "Being nosy", "points": 12, "synonyms": ["gossip", "nosy", "asking questions", "spying", "complaining"]},
+      {"text": "Taking your parking", "points": 10, "synonyms": ["parking", "blocking the driveway", "parks in my spot"]},
+      {"text": "Early leaf blowing", "points": 7, "synonyms": ["mowing early", "leaf blower", "lawn mower", "construction", "power tools"]}
+    ]
+  },
+  {
+    "id": "ev-25",
+    "category": "everyday",
+    "question": "Name something people blame on their pet.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "A bad smell", "points": 35, "synonyms": ["fart", "passing gas", "smell", "stink"]},
+      {"text": "A mess", "points": 23, "synonyms": ["dirt", "muddy floor", "knocked over trash", "spills"]},
+      {"text": "Missing homework", "points": 17, "synonyms": ["homework", "dog ate my homework"]},
+      {"text": "Broken item", "points": 12, "synonyms": ["broken vase", "broken lamp", "chewed shoes", "torn furniture"]},
+      {"text": "Missing food", "points": 8, "synonyms": ["eaten food", "food gone", "ate the last cookie"]},
+      {"text": "Being late", "points": 5, "synonyms": ["lateness", "not sleeping", "waking up early", "hair on clothes"]}
+    ]
+  },
+  {
+    "id": "ev-26",
+    "category": "everyday",
+    "question": "Name something people do while pretending to work.",
+    "difficulty": "medium",
+    "lightning": false,
+    "answers": [
+      {"text": "Browse social media", "points": 28, "synonyms": ["instagram", "facebook", "reddit", "scroll", "tiktok"]},
+      {"text": "Online shopping", "points": 20, "synonyms": ["shop", "amazon", "buy things"]},
+      {"text": "Look at their phone", "points": 15, "synonyms": ["text", "phone", "message friends"]},
+      {"text": "Chat with coworkers", "points": 12, "synonyms": ["gossip", "talk", "water cooler", "slack chat"]},
+      {"text": "Watch videos", "points": 9, "synonyms": ["youtube", "netflix", "watch sports", "cricket score"]},
+      {"text": "Type loudly", "points": 7, "synonyms": ["move the mouse", "stare at the screen", "look busy", "open a spreadsheet"]},
+      {"text": "Nap", "points": 5, "synonyms": ["sleep", "daydream", "rest"]},
+      {"text": "Play games", "points": 4, "synonyms": ["solitaire", "wordle", "video games", "chess"]}
+    ]
+  },
+  {
+    "id": "ev-27",
+    "category": "everyday",
+    "question": "Name something people always say when they get off a long flight.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "\"I'm so tired\"", "points": 30, "synonyms": ["I'm exhausted", "tired", "jet lag", "I need sleep"]},
+      {"text": "\"I'm hungry\"", "points": 22, "synonyms": ["I need food", "let's eat", "starving"]},
+      {"text": "\"Where's my bag?\"", "points": 17, "synonyms": ["luggage", "baggage claim", "I hope my bag made it"]},
+      {"text": "\"Finally!\"", "points": 13, "synonyms": ["we made it", "thank god", "glad that's over", "we're here"]},
+      {"text": "\"I need a bathroom\"", "points": 10, "synonyms": ["I need to pee", "bathroom", "restroom"]},
+      {"text": "\"My back hurts\"", "points": 8, "synonyms": ["I need to stretch", "my legs hurt", "my neck hurts", "I'm stiff"]}
+    ]
+  },
+  {
+    "id": "ev-28",
+    "category": "everyday",
+    "question": "Name something grandparents love to talk about.",
+    "difficulty": "medium",
+    "lightning": true,
+    "answers": [
+      {"text": "The good old days", "points": 33, "synonyms": ["when I was your age", "their childhood", "the past", "how things used to be", "old stories"]},
+      {"text": "Their grandkids", "points": 22, "synonyms": ["grandchildren", "family", "kids", "children"]},
+      {"text": "Their health", "points": 16, "synonyms": ["doctor visits", "aches and pains", "medicine", "knee pain", "blood pressure"]},
+      {"text": "Food", "points": 12, "synonyms": ["recipes", "cooking", "eating more", "did you eat"]},
+      {"text": "Weather", "points": 10, "synonyms": ["the cold", "the temperature", "rain"]},
+      {"text": "Prices back then", "points": 7, "synonyms": ["money", "how cheap things were", "cost of things", "prices"]}
+    ]
+  },
+  {
+    "id": "ev-29",
+    "category": "everyday",
+    "question": "Name something people keep for years \"just in case.\"",
+    "difficulty": "hard",
+    "lightning": false,
+    "answers": [
+      {"text": "Old clothes", "points": 24, "synonyms": ["clothes that don't fit", "jeans", "jeans that don't fit", "shoes"]},
+      {"text": "Random cables", "points": 19, "synonyms": ["cords", "chargers", "wires", "cables"]},
+      {"text": "Cardboard boxes", "points": 15, "synonyms": ["boxes", "electronics boxes", "phone boxes", "iphone box"]},
+      {"text": "Old paperwork", "points": 12, "synonyms": ["receipts", "documents", "tax returns", "manuals", "papers"]},
+      {"text": "Plastic bags", "points": 10, "synonyms": ["grocery bags", "gift bags", "ziploc bags"]},
+      {"text": "Old phones", "points": 8, "synonyms": ["phone", "electronics", "computers", "laptops"]},
+      {"text": "Spare screws or parts", "points": 7, "synonyms": ["screws", "nails", "buttons", "tools", "batteries", "ikea parts"]},
+      {"text": "Expired medicine", "points": 5, "synonyms": ["medicine", "spices", "canned food", "cough syrup"]}
+    ]
+  },
+  {
+    "id": "ev-30",
+    "category": "everyday",
+    "question": "Name a reason someone might leave a party early.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "They're tired", "points": 29, "synonyms": ["sleepy", "tired", "past bedtime", "want to sleep"]},
+      {"text": "Kids need to sleep", "points": 21, "synonyms": ["kids", "babysitter", "baby crying", "children"]},
+      {"text": "It's boring", "points": 16, "synonyms": ["bored", "bad party", "no fun", "bad music"]},
+      {"text": "Early morning tomorrow", "points": 13, "synonyms": ["work tomorrow", "work", "school", "early flight"]},
+      {"text": "Feeling sick", "points": 9, "synonyms": ["headache", "not feeling well", "stomach ache", "sick"]},
+      {"text": "Bad food or no food", "points": 7, "synonyms": ["no food", "food ran out", "hungry"]},
+      {"text": "Avoiding someone", "points": 5, "synonyms": ["saw their ex", "fight", "argument", "awkward person", "drama"]}
+    ]
+  },
+  {
+    "id": "am-01",
+    "category": "america",
+    "question": "Name a popular American fast-food chain.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "McDonald's", "points": 41, "synonyms": ["mcdonalds", "mickey d's", "golden arches"]},
+      {"text": "Taco Bell", "points": 15, "synonyms": ["tacobell"]},
+      {"text": "Chick-fil-A", "points": 12, "synonyms": ["chick fil a", "chickfila"]},
+      {"text": "Burger King", "points": 10, "synonyms": ["BK"]},
+      {"text": "In-N-Out", "points": 8, "synonyms": ["in n out", "in and out"]},
+      {"text": "Wendy's", "points": 6, "synonyms": ["wendys"]},
+      {"text": "Subway", "points": 5, "synonyms": ["subway sandwiches", "jersey mike's"]},
+      {"text": "Chipotle", "points": 3, "synonyms": ["chipotle mexican grill", "panda express"]}
+    ]
+  },
+  {
+    "id": "am-02",
+    "category": "america",
+    "question": "Name something people do on Thanksgiving.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Eat turkey", "points": 39, "synonyms": ["eat", "eat too much", "overeat", "feast", "eat dinner", "tofurky"]},
+      {"text": "Spend time with family", "points": 20, "synonyms": ["family", "visit family", "get together", "see relatives"]},
+      {"text": "Watch football", "points": 13, "synonyms": ["football", "watch the game", "play football"]},
+      {"text": "Cook", "points": 10, "synonyms": ["bake", "bake pies", "cook dinner", "prepare food"]},
+      {"text": "Say what they're thankful for", "points": 8, "synonyms": ["give thanks", "be thankful", "pray", "say grace"]},
+      {"text": "Nap", "points": 6, "synonyms": ["sleep", "food coma", "rest"]},
+      {"text": "Go shopping", "points": 4, "synonyms": ["black friday", "shop", "black friday shopping"]}
+    ]
+  },
+  {
+    "id": "am-03",
+    "category": "america",
+    "question": "Name a popular American vacation destination.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Hawaii", "points": 27, "synonyms": ["maui", "honolulu", "oahu"]},
+      {"text": "Disney World or Disneyland", "points": 20, "synonyms": ["orlando", "disney", "disneyland", "disney world"]},
+      {"text": "Las Vegas", "points": 15, "synonyms": ["vegas"]},
+      {"text": "New York City", "points": 12, "synonyms": ["new york", "nyc", "times square", "manhattan"]},
+      {"text": "Florida beaches", "points": 9, "synonyms": ["florida", "miami", "key west", "tampa"]},
+      {"text": "California", "points": 8, "synonyms": ["los angeles", "LA", "san francisco", "san diego"]},
+      {"text": "Grand Canyon", "points": 5, "synonyms": ["arizona", "sedona"]},
+      {"text": "Yellowstone or Yosemite", "points": 4, "synonyms": ["yellowstone", "yosemite", "national parks", "zion"]}
+    ]
+  },
+  {
+    "id": "am-04",
+    "category": "america",
+    "question": "Name something people eat while watching football.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Chicken wings", "points": 33, "synonyms": ["wings", "buffalo wings", "cauliflower wings"]},
+      {"text": "Chips and dip", "points": 21, "synonyms": ["chips", "guacamole", "salsa", "seven layer dip", "doritos", "queso"]},
+      {"text": "Pizza", "points": 14, "synonyms": ["pizza slices", "domino's"]},
+      {"text": "Nachos", "points": 11, "synonyms": ["nacho", "loaded nachos"]},
+      {"text": "Hot dogs", "points": 9, "synonyms": ["hot dog", "sausage", "brats"]},
+      {"text": "Burgers or sliders", "points": 7, "synonyms": ["burger", "sliders", "hamburger", "veggie burger"]},
+      {"text": "Popcorn", "points": 5, "synonyms": ["peanuts", "pretzels", "nuts"]}
+    ]
+  },
+  {
+    "id": "am-05",
+    "category": "america",
+    "question": "Name a store where people accidentally spend too much money.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Target", "points": 43, "synonyms": ["tarjay"]},
+      {"text": "Costco", "points": 24, "synonyms": ["sam's club", "costco wholesale"]},
+      {"text": "Amazon", "points": 13, "synonyms": ["online", "amazon.com"]},
+      {"text": "Walmart", "points": 9, "synonyms": ["wal-mart"]},
+      {"text": "HomeGoods or TJ Maxx", "points": 6, "synonyms": ["home goods", "tj maxx", "marshalls", "ross"]},
+      {"text": "IKEA", "points": 5, "synonyms": ["home depot", "lowe's"]}
+    ]
+  },
+  {
+    "id": "am-06",
+    "category": "america",
+    "question": "Name something people bring to a Super Bowl party.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Chips and dip", "points": 36, "synonyms": ["chips", "dip", "guacamole", "salsa", "seven layer dip"]},
+      {"text": "Drinks", "points": 21, "synonyms": ["soda", "beer", "beverages", "coke", "ice"]},
+      {"text": "Chicken wings", "points": 15, "synonyms": ["wings", "buffalo wings"]},
+      {"text": "Pizza", "points": 11, "synonyms": ["pizzas"]},
+      {"text": "Dessert", "points": 9, "synonyms": ["cookies", "brownies", "cupcakes", "cake"]},
+      {"text": "Team jersey", "points": 8, "synonyms": ["jersey", "team gear", "hat", "friends", "foam finger"]}
+    ]
+  },
+  {
+    "id": "am-07",
+    "category": "america",
+    "question": "Name something associated with California.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Beaches", "points": 28, "synonyms": ["ocean", "surfing", "beach", "malibu", "santa monica"]},
+      {"text": "Hollywood", "points": 20, "synonyms": ["movies", "movie stars", "celebrities", "hollywood sign"]},
+      {"text": "Sunshine", "points": 15, "synonyms": ["sun", "warm weather", "good weather", "weather"]},
+      {"text": "Golden Gate Bridge", "points": 12, "synonyms": ["san francisco", "golden gate", "bay bridge"]},
+      {"text": "Earthquakes", "points": 9, "synonyms": ["earthquake", "wildfires", "fires"]},
+      {"text": "Silicon Valley", "points": 7, "synonyms": ["tech", "tech companies", "google", "apple", "startups"]},
+      {"text": "Disneyland", "points": 5, "synonyms": ["disney", "theme parks", "universal studios"]},
+      {"text": "Traffic or high prices", "points": 4, "synonyms": ["traffic", "expensive houses", "high rent", "gas prices", "taxes"]}
+    ]
+  },
+  {
+    "id": "am-08",
+    "category": "america",
+    "question": "Name something people complain about at airports.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Security lines", "points": 34, "synonyms": ["TSA", "long lines", "lines", "security", "taking off shoes"]},
+      {"text": "Flight delays", "points": 22, "synonyms": ["delay", "delayed flight", "cancelled flight", "cancellations"]},
+      {"text": "Expensive food", "points": 15, "synonyms": ["food prices", "food", "$15 sandwich", "overpriced water"]},
+      {"text": "Lost luggage", "points": 11, "synonyms": ["baggage", "luggage", "baggage claim", "waiting for bags"]},
+      {"text": "Baggage fees", "points": 8, "synonyms": ["bag fees", "carry-on size", "overweight bags", "checked bag fee"]},
+      {"text": "Crowds", "points": 6, "synonyms": ["crowded", "no seats", "nowhere to sit", "too many people"]},
+      {"text": "Crying kids", "points": 4, "synonyms": ["babies", "loud people", "children", "rude people", "rude staff"]}
+    ]
+  },
+  {
+    "id": "am-09",
+    "category": "america",
+    "question": "Name something you'd see at a Fourth of July celebration.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Fireworks", "points": 50, "synonyms": ["firecrackers", "sparklers", "firework show"]},
+      {"text": "American flag", "points": 17, "synonyms": ["flags", "flag", "red white and blue"]},
+      {"text": "Barbecue", "points": 12, "synonyms": ["grill", "BBQ", "cookout", "corn on the cob"]},
+      {"text": "Hot dogs", "points": 9, "synonyms": ["burgers", "hot dog", "hamburgers"]},
+      {"text": "Parade", "points": 7, "synonyms": ["marching band", "floats", "parades"]},
+      {"text": "Watermelon", "points": 5, "synonyms": ["apple pie", "lemonade", "ice cream", "picnic"]}
+    ]
+  },
+  {
+    "id": "am-10",
+    "category": "america",
+    "question": "Name something kids look forward to about Halloween.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Candy", "points": 47, "synonyms": ["chocolate", "sweets", "treats"]},
+      {"text": "Costumes", "points": 22, "synonyms": ["dressing up", "costume", "superhero costume"]},
+      {"text": "Trick-or-treating", "points": 14, "synonyms": ["trick or treat", "going door to door"]},
+      {"text": "Parties", "points": 10, "synonyms": ["halloween party", "school party", "haunted house"]},
+      {"text": "Carving pumpkins", "points": 7, "synonyms": ["pumpkin", "jack-o-lantern", "decorations"]}
+    ]
+  },
+  {
+    "id": "am-11",
+    "category": "america",
+    "question": "Name a sport Americans love to watch.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Football", "points": 52, "synonyms": ["NFL", "super bowl", "college football"]},
+      {"text": "Basketball", "points": 18, "synonyms": ["NBA", "march madness", "hoops"]},
+      {"text": "Baseball", "points": 13, "synonyms": ["MLB", "world series"]},
+      {"text": "Soccer", "points": 8, "synonyms": ["MLS", "world cup"]},
+      {"text": "Hockey", "points": 5, "synonyms": ["NHL", "ice hockey"]},
+      {"text": "Wrestling or UFC", "points": 4, "synonyms": ["wrestling", "WWE", "UFC", "boxing", "golf", "tennis"]}
+    ]
+  },
+  {
+    "id": "am-12",
+    "category": "america",
+    "question": "Name something you'd find in an American backyard.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Grill", "points": 30, "synonyms": ["barbecue", "BBQ", "smoker"]},
+      {"text": "Swimming pool", "points": 22, "synonyms": ["pool", "hot tub", "jacuzzi"]},
+      {"text": "Swing set", "points": 16, "synonyms": ["swings", "trampoline", "slide", "playground", "playset"]},
+      {"text": "Patio furniture", "points": 12, "synonyms": ["chairs", "table", "deck", "patio", "lounge chair"]},
+      {"text": "Grass", "points": 8, "synonyms": ["lawn", "yard", "turf"]},
+      {"text": "Trees or garden", "points": 7, "synonyms": ["garden", "flowers", "tree", "vegetables", "plants"]},
+      {"text": "Dog", "points": 5, "synonyms": ["dog house", "pet", "doghouse"]}
+    ]
+  },
+  {
+    "id": "am-13",
+    "category": "america",
+    "question": "Name something people do at a baseball game besides watch baseball.",
+    "difficulty": "medium",
+    "lightning": true,
+    "answers": [
+      {"text": "Eat hot dogs and snacks", "points": 40, "synonyms": ["eat", "hot dogs", "peanuts", "nachos", "garlic fries", "cracker jack"]},
+      {"text": "Drink", "points": 18, "synonyms": ["beer", "soda", "have a beer"]},
+      {"text": "Do the wave", "points": 14, "synonyms": ["wave", "cheer", "stand up"]},
+      {"text": "Take selfies", "points": 11, "synonyms": ["photos", "use their phone", "instagram", "kiss cam"]},
+      {"text": "Talk with friends", "points": 9, "synonyms": ["chat", "socialize", "talk", "hang out"]},
+      {"text": "Sing", "points": 8, "synonyms": ["seventh inning stretch", "take me out to the ball game", "stretch"]}
+    ]
+  },
+  {
+    "id": "am-14",
+    "category": "america",
+    "question": "Name something Americans put on almost everything.",
+    "difficulty": "medium",
+    "lightning": false,
+    "answers": [
+      {"text": "Ketchup", "points": 37, "synonyms": ["catsup", "tomato sauce"]},
+      {"text": "Ranch dressing", "points": 19, "synonyms": ["ranch"]},
+      {"text": "Cheese", "points": 14, "synonyms": ["cheddar", "melted cheese", "parmesan"]},
+      {"text": "Hot sauce", "points": 11, "synonyms": ["sriracha", "tabasco", "chili sauce"]},
+      {"text": "Salt", "points": 8, "synonyms": ["pepper", "salt and pepper", "seasoning"]},
+      {"text": "Butter", "points": 6, "synonyms": ["peanut butter", "margarine"]},
+      {"text": "Mayo or mustard", "points": 5, "synonyms": ["mayo", "mayonnaise", "mustard", "bacon"]}
+    ]
+  },
+  {
+    "id": "am-15",
+    "category": "america",
+    "question": "Name something people do on Black Friday.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Shop for deals", "points": 45, "synonyms": ["shop", "shopping", "buy things", "spend money"]},
+      {"text": "Wait in long lines", "points": 21, "synonyms": ["stand in line", "camp out", "line up"]},
+      {"text": "Shop online", "points": 13, "synonyms": ["online shopping", "amazon", "order online"]},
+      {"text": "Sleep in", "points": 9, "synonyms": ["stay home", "rest", "sleep", "avoid stores"]},
+      {"text": "Eat leftovers", "points": 7, "synonyms": ["leftovers", "turkey sandwich", "eat"]},
+      {"text": "Fight over a TV", "points": 5, "synonyms": ["fight", "argue", "push people", "buy a TV"]}
+    ]
+  },
+  {
+    "id": "am-16",
+    "category": "america",
+    "question": "Name a topping you'd find on an American pizza.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Pepperoni", "points": 44, "synonyms": ["salami"]},
+      {"text": "Mushrooms", "points": 17, "synonyms": ["mushroom"]},
+      {"text": "Extra cheese", "points": 13, "synonyms": ["cheese", "mozzarella", "parmesan"]},
+      {"text": "Olives", "points": 10, "synonyms": ["black olives", "olive"]},
+      {"text": "Peppers or jalapenos", "points": 7, "synonyms": ["bell peppers", "jalapeno", "peppers", "green peppers"]},
+      {"text": "Pineapple", "points": 5, "synonyms": ["ham and pineapple", "hawaiian"]},
+      {"text": "Onions", "points": 4, "synonyms": ["tomatoes", "red onion", "sausage", "spinach"]}
+    ]
+  },
+  {
+    "id": "am-17",
+    "category": "america",
+    "question": "Name something you'd hear at an American high school graduation.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "\"Congratulations!\"", "points": 31, "synonyms": ["congrats", "congratulations graduates", "we did it"]},
+      {"text": "Names being called", "points": 20, "synonyms": ["names", "mispronounced names", "graduates' names"]},
+      {"text": "Pomp and Circumstance", "points": 16, "synonyms": ["music", "the graduation song", "band", "marching song"]},
+      {"text": "Cheering families", "points": 13, "synonyms": ["cheering", "screaming", "clapping", "applause", "whistles"]},
+      {"text": "Long speeches", "points": 11, "synonyms": ["speech", "valedictorian speech", "principal's speech"]},
+      {"text": "Air horns", "points": 9, "synonyms": ["horn", "noisemakers", "crying", "parents crying"]}
+    ]
+  },
+  {
+    "id": "am-18",
+    "category": "america",
+    "question": "Name something Americans measure differently from the rest of the world.",
+    "difficulty": "medium",
+    "lightning": true,
+    "answers": [
+      {"text": "Distance", "points": 38, "synonyms": ["miles", "mile", "feet", "how far"]},
+      {"text": "Temperature", "points": 24, "synonyms": ["fahrenheit", "weather", "degrees"]},
+      {"text": "Weight", "points": 16, "synonyms": ["pounds", "ounces", "lbs"]},
+      {"text": "Height", "points": 12, "synonyms": ["feet and inches", "inches", "how tall"]},
+      {"text": "Volume", "points": 10, "synonyms": ["gallons", "cups", "gas", "milk", "tablespoons"]}
+    ]
+  },
+  {
+    "id": "am-19",
+    "category": "america",
+    "question": "Name a holiday Americans go all out decorating for.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Christmas", "points": 54, "synonyms": ["xmas", "holidays"]},
+      {"text": "Halloween", "points": 21, "synonyms": ["october 31st"]},
+      {"text": "Fourth of July", "points": 10, "synonyms": ["4th of july", "independence day"]},
+      {"text": "Thanksgiving", "points": 8, "synonyms": ["fall"]},
+      {"text": "Easter or Valentine's Day", "points": 7, "synonyms": ["easter", "valentine's day", "st patrick's day", "new year's"]}
+    ]
+  },
+  {
+    "id": "am-20",
+    "category": "america",
+    "question": "Name something people love about a diner.",
+    "difficulty": "medium",
+    "lightning": true,
+    "answers": [
+      {"text": "All-day breakfast", "points": 32, "synonyms": ["breakfast", "pancakes", "waffles", "eggs"]},
+      {"text": "Cheap prices", "points": 21, "synonyms": ["cheap", "affordable", "inexpensive", "price"]},
+      {"text": "Milkshakes", "points": 16, "synonyms": ["shakes", "milkshake", "pie", "dessert"]},
+      {"text": "Free coffee refills", "points": 13, "synonyms": ["coffee", "refills", "bottomless coffee"]},
+      {"text": "Friendly service", "points": 10, "synonyms": ["waitress", "service", "friendly staff"]},
+      {"text": "Open late", "points": 8, "synonyms": ["24 hours", "open all night", "always open"]}
+    ]
+  },
+  {
+    "id": "am-21",
+    "category": "america",
+    "question": "Name something you'd find at a state fair or carnival.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Ferris wheel", "points": 33, "synonyms": ["rides", "roller coaster", "merry-go-round", "carousel"]},
+      {"text": "Cotton candy", "points": 20, "synonyms": ["candy floss", "sweets", "candy apple"]},
+      {"text": "Fried food", "points": 15, "synonyms": ["funnel cake", "corn dogs", "fried oreos", "churros"]},
+      {"text": "Carnival games", "points": 12, "synonyms": ["games", "ring toss", "prizes", "stuffed animals", "basketball game"]},
+      {"text": "Farm animals", "points": 9, "synonyms": ["petting zoo", "cows", "pigs", "goats", "horses"]},
+      {"text": "Live music", "points": 6, "synonyms": ["concerts", "band", "stage show"]},
+      {"text": "Long lines", "points": 5, "synonyms": ["crowds", "kids", "tickets", "people"]}
+    ]
+  },
+  {
+    "id": "am-22",
+    "category": "america",
+    "question": "Name something people do on a cross-country road trip.",
+    "difficulty": "medium",
+    "lightning": false,
+    "answers": [
+      {"text": "Take pictures", "points": 25, "synonyms": ["photos", "selfies", "videos"]},
+      {"text": "Stop for food", "points": 20, "synonyms": ["eat", "diners", "fast food", "snack"]},
+      {"text": "Listen to music", "points": 16, "synonyms": ["sing", "music", "podcasts", "audiobooks"]},
+      {"text": "Visit landmarks", "points": 12, "synonyms": ["national parks", "grand canyon", "sightseeing", "roadside attractions"]},
+      {"text": "Stop for gas", "points": 10, "synonyms": ["gas station", "get gas", "bathroom breaks", "rest stops"]},
+      {"text": "Get lost", "points": 7, "synonyms": ["take a wrong turn", "argue about directions", "fight"]},
+      {"text": "Stay in motels", "points": 6, "synonyms": ["motel", "hotel", "camp", "camping"]},
+      {"text": "Sleep in the car", "points": 4, "synonyms": ["nap", "sleep", "switch drivers"]}
+    ]
+  },
+  {
+    "id": "am-23",
+    "category": "america",
+    "question": "Name something people pay way too much for in America.",
+    "difficulty": "medium",
+    "lightning": true,
+    "answers": [
+      {"text": "Healthcare", "points": 32, "synonyms": ["doctor", "hospital", "insurance", "medicine", "ambulance", "health insurance"]},
+      {"text": "Rent or houses", "points": 21, "synonyms": ["housing", "rent", "mortgage", "house"]},
+      {"text": "College", "points": 15, "synonyms": ["tuition", "university", "education", "textbooks"]},
+      {"text": "Coffee", "points": 12, "synonyms": ["starbucks", "latte", "boba"]},
+      {"text": "Gas", "points": 9, "synonyms": ["petrol", "cars", "parking"]},
+      {"text": "Concert tickets", "points": 6, "synonyms": ["tickets", "taylor swift tickets", "sports tickets", "ticket fees"]},
+      {"text": "Eating out", "points": 5, "synonyms": ["food", "groceries", "restaurants", "doordash", "avocado toast", "tips"]}
+    ]
+  },
+  {
+    "id": "am-24",
+    "category": "america",
+    "question": "Name something you'd find at a school bake sale.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Cookies", "points": 37, "synonyms": ["chocolate chip cookies", "cookie"]},
+      {"text": "Brownies", "points": 24, "synonyms": ["brownie", "blondies"]},
+      {"text": "Cupcakes", "points": 15, "synonyms": ["cupcake", "muffins"]},
+      {"text": "Cake or pie", "points": 11, "synonyms": ["cake", "pie", "banana bread"]},
+      {"text": "Rice Krispies treats", "points": 8, "synonyms": ["rice krispie treats", "marshmallow treats"]},
+      {"text": "Donuts", "points": 5, "synonyms": ["doughnuts", "fudge", "lemonade"]}
+    ]
+  },
+  {
+    "id": "am-25",
+    "category": "america",
+    "question": "Name something people do at a tailgate party.",
+    "difficulty": "medium",
+    "lightning": true,
+    "answers": [
+      {"text": "Grill food", "points": 38, "synonyms": ["barbecue", "eat", "cook", "BBQ", "burgers"]},
+      {"text": "Drink", "points": 20, "synonyms": ["beer", "drinks", "have a beer"]},
+      {"text": "Play cornhole or toss a ball", "points": 16, "synonyms": ["cornhole", "throw a football", "games", "frisbee", "beanbags"]},
+      {"text": "Listen to music", "points": 11, "synonyms": ["music", "blast music", "dance"]},
+      {"text": "Talk about the game", "points": 8, "synonyms": ["trash talk", "talk", "socialize", "hang out"]},
+      {"text": "Paint their face", "points": 7, "synonyms": ["wear a jersey", "dress up", "face paint", "team colors"]}
+    ]
+  },
+  {
+    "id": "am-26",
+    "category": "america",
+    "question": "Name an American city known for its food.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "New York", "points": 29, "synonyms": ["nyc", "new york city", "manhattan"]},
+      {"text": "Chicago", "points": 22, "synonyms": ["deep dish"]},
+      {"text": "New Orleans", "points": 17, "synonyms": ["nola"]},
+      {"text": "San Francisco", "points": 13, "synonyms": ["sf", "bay area", "oakland"]},
+      {"text": "Los Angeles", "points": 11, "synonyms": ["LA"]},
+      {"text": "Austin or Houston", "points": 8, "synonyms": ["austin", "houston", "texas", "san antonio", "dallas"]}
+    ]
+  },
+  {
+    "id": "am-27",
+    "category": "america",
+    "question": "Name something that comes with a summer job at the pool.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "A tan or sunburn", "points": 34, "synonyms": ["tan", "sunburn", "tan lines"]},
+      {"text": "A whistle", "points": 21, "synonyms": ["lifeguard whistle", "blowing a whistle"]},
+      {"text": "Free swimming", "points": 15, "synonyms": ["swim", "swimming", "pool access"]},
+      {"text": "A paycheck", "points": 12, "synonyms": ["money", "minimum wage", "cash"]},
+      {"text": "Loud kids", "points": 10, "synonyms": ["children", "screaming kids", "yelling at kids to walk"]},
+      {"text": "Sunglasses", "points": 8, "synonyms": ["sunscreen", "swimsuit", "flip flops", "red shorts"]}
+    ]
+  },
+  {
+    "id": "am-28",
+    "category": "america",
+    "question": "Name something people put off until the last minute.",
+    "difficulty": "medium",
+    "lightning": false,
+    "answers": [
+      {"text": "Taxes", "points": 28, "synonyms": ["filing taxes", "tax return"]},
+      {"text": "Homework", "points": 19, "synonyms": ["studying", "school project", "essay", "assignment"]},
+      {"text": "Christmas shopping", "points": 15, "synonyms": ["gifts", "holiday shopping", "buying a present"]},
+      {"text": "Packing", "points": 12, "synonyms": ["packing for a trip", "suitcase"]},
+      {"text": "Paying bills", "points": 9, "synonyms": ["bills", "credit card", "rent"]},
+      {"text": "Doctor's appointment", "points": 7, "synonyms": ["dentist", "checkup", "doctor", "going to the dentist"]},
+      {"text": "Cleaning", "points": 6, "synonyms": ["chores", "laundry", "dishes"]},
+      {"text": "Oil change", "points": 4, "synonyms": ["car maintenance", "DMV", "renewing license", "car registration"]}
+    ]
+  },
+  {
+    "id": "am-29",
+    "category": "america",
+    "question": "Name something Americans drink with breakfast.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Coffee", "points": 48, "synonyms": ["latte", "starbucks", "espresso", "iced coffee"]},
+      {"text": "Orange juice", "points": 23, "synonyms": ["OJ", "juice", "apple juice"]},
+      {"text": "Milk", "points": 12, "synonyms": ["chocolate milk", "almond milk"]},
+      {"text": "Tea", "points": 8, "synonyms": ["chai", "green tea", "black tea"]},
+      {"text": "Water", "points": 5, "synonyms": ["ice water", "lemon water"]},
+      {"text": "Smoothie", "points": 4, "synonyms": ["protein shake", "shake", "soda"]}
+    ]
+  },
+  {
+    "id": "am-30",
+    "category": "america",
+    "question": "Name a food you'd find at an American breakfast buffet.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Pancakes", "points": 33, "synonyms": ["pancake", "waffles", "waffle", "french toast"]},
+      {"text": "Eggs", "points": 22, "synonyms": ["scrambled eggs", "omelette", "egg"]},
+      {"text": "Bacon or sausage", "points": 15, "synonyms": ["bacon", "sausage", "ham"]},
+      {"text": "Hash browns", "points": 11, "synonyms": ["potatoes", "tater tots", "breakfast potatoes"]},
+      {"text": "Cereal or oatmeal", "points": 8, "synonyms": ["cereal", "oatmeal", "granola", "yogurt"]},
+      {"text": "Fruit", "points": 6, "synonyms": ["melon", "berries", "bananas", "fruit salad"]},
+      {"text": "Bagels or muffins", "points": 5, "synonyms": ["bagel", "bagels", "muffin", "toast", "croissant", "donuts", "pastries"]}
+    ]
+  },
+  {
+    "id": "de-01",
+    "category": "desi",
+    "question": "Name a popular Indian street food.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Pani puri", "points": 32, "synonyms": ["golgappa", "puchka", "gol gappe"]},
+      {"text": "Samosa", "points": 21, "synonyms": ["samosas", "samosa chaat"]},
+      {"text": "Vada pav", "points": 13, "synonyms": ["wada pav", "vada pao", "dabeli"]},
+      {"text": "Bhel puri", "points": 11, "synonyms": ["bhel", "sev puri", "chaat", "papdi chaat"]},
+      {"text": "Pav bhaji", "points": 8, "synonyms": ["pao bhaji"]},
+      {"text": "Dosa", "points": 6, "synonyms": ["masala dosa", "idli"]},
+      {"text": "Pakora", "points": 5, "synonyms": ["bhajiya", "bhajji", "pakoda", "bonda"]},
+      {"text": "Aloo tikki", "points": 4, "synonyms": ["tikki", "kathi roll", "chole bhature", "frankie"]}
+    ]
+  },
+  {
+    "id": "de-02",
+    "category": "desi",
+    "question": "Name something served at an Indian wedding.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Paneer dish", "points": 27, "synonyms": ["paneer", "paneer tikka", "paneer butter masala", "shahi paneer"]},
+      {"text": "Gulab jamun", "points": 20, "synonyms": ["dessert", "sweets", "mithai", "jalebi", "halwa"]},
+      {"text": "Biryani", "points": 16, "synonyms": ["rice", "pulao", "veg biryani"]},
+      {"text": "Samosas or chaat", "points": 13, "synonyms": ["samosa", "chaat", "appetizers", "pani puri", "pakora"]},
+      {"text": "Naan or puri", "points": 10, "synonyms": ["naan", "roti", "puri", "poori", "bread"]},
+      {"text": "Dal", "points": 8, "synonyms": ["dal makhani", "daal", "lentils"]},
+      {"text": "Chai or lassi", "points": 6, "synonyms": ["chai", "lassi", "mocktails", "drinks", "mango lassi", "coffee"]}
+    ]
+  },
+  {
+    "id": "de-03",
+    "category": "desi",
+    "question": "Name a popular Indian sweet.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Gulab jamun", "points": 30, "synonyms": ["gulab jamoon", "jamun"]},
+      {"text": "Ladoo", "points": 18, "synonyms": ["laddu", "laddoo", "besan ladoo", "motichoor"]},
+      {"text": "Jalebi", "points": 14, "synonyms": ["jilebi", "imarti"]},
+      {"text": "Kaju katli", "points": 12, "synonyms": ["kaju barfi", "kaju", "barfi", "burfi"]},
+      {"text": "Rasgulla or rasmalai", "points": 9, "synonyms": ["rasgulla", "rasmalai", "rosogolla"]},
+      {"text": "Kheer", "points": 7, "synonyms": ["payasam", "rice pudding", "shrikhand"]},
+      {"text": "Gajar halwa", "points": 6, "synonyms": ["halwa", "carrot halwa", "sheera", "moong dal halwa"]},
+      {"text": "Peda", "points": 4, "synonyms": ["pedha", "mysore pak", "soan papdi", "sandesh"]}
+    ]
+  },
+  {
+    "id": "de-04",
+    "category": "desi",
+    "question": "Name something people do during Diwali.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Light diyas", "points": 33, "synonyms": ["diya", "lamps", "light candles", "lights", "decorate with lights"]},
+      {"text": "Set off fireworks", "points": 20, "synonyms": ["fireworks", "crackers", "sparklers", "patakas", "firecrackers"]},
+      {"text": "Eat sweets", "points": 14, "synonyms": ["mithai", "eat", "make sweets", "snacks"]},
+      {"text": "Do puja", "points": 11, "synonyms": ["pray", "lakshmi puja", "go to the temple", "prayer", "aarti"]},
+      {"text": "Make rangoli", "points": 9, "synonyms": ["rangoli", "decorate", "kolam"]},
+      {"text": "Exchange gifts", "points": 7, "synonyms": ["gifts", "give gifts", "presents", "money"]},
+      {"text": "Dress up or clean house", "points": 6, "synonyms": ["new clothes", "clean the house", "clean", "wear indian clothes"]}
+    ]
+  },
+  {
+    "id": "de-05",
+    "category": "desi",
+    "question": "Name an Indian city tourists might visit.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Mumbai", "points": 28, "synonyms": ["bombay"]},
+      {"text": "Agra", "points": 21, "synonyms": ["taj mahal"]},
+      {"text": "Delhi", "points": 15, "synonyms": ["new delhi"]},
+      {"text": "Jaipur", "points": 12, "synonyms": ["udaipur", "rajasthan", "pink city", "jodhpur"]},
+      {"text": "Goa", "points": 9, "synonyms": ["panaji", "goa beaches"]},
+      {"text": "Varanasi", "points": 7, "synonyms": ["banaras", "kashi", "rishikesh", "haridwar"]},
+      {"text": "Bangalore", "points": 5, "synonyms": ["bengaluru", "hyderabad"]},
+      {"text": "Kochi or Chennai", "points": 3, "synonyms": ["kochi", "chennai", "kerala", "madras", "cochin", "kolkata"]}
+    ]
+  },
+  {
+    "id": "de-06",
+    "category": "desi",
+    "question": "Name something you might find in an Indian kitchen.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Spices", "points": 31, "synonyms": ["masala", "turmeric", "haldi", "masala dabba", "cumin", "garam masala"]},
+      {"text": "Pressure cooker", "points": 18, "synonyms": ["cooker", "instant pot", "hawkins"]},
+      {"text": "Rolling pin", "points": 15, "synonyms": ["belan", "chakla", "velan", "roti maker"]},
+      {"text": "Rice", "points": 12, "synonyms": ["basmati rice", "big bag of rice"]},
+      {"text": "Tava", "points": 9, "synonyms": ["tawa", "kadai", "pan", "griddle"]},
+      {"text": "Ghee", "points": 6, "synonyms": ["oil", "butter", "clarified butter"]},
+      {"text": "Dal", "points": 5, "synonyms": ["lentils", "daal", "atta", "flour"]},
+      {"text": "Steel plates", "points": 4, "synonyms": ["thali", "steel glasses", "steel cups", "dabba", "steel containers"]}
+    ]
+  },
+  {
+    "id": "de-07",
+    "category": "desi",
+    "question": "Name something people bring back from a trip to India.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Indian clothes", "points": 34, "synonyms": ["clothes", "saris", "kurta", "sari", "lehenga", "salwar"]},
+      {"text": "Sweets and snacks", "points": 21, "synonyms": ["snacks", "sweets", "mithai", "namkeen", "haldirams"]},
+      {"text": "Jewelry", "points": 15, "synonyms": ["gold", "bangles", "earrings", "necklace"]},
+      {"text": "Spices", "points": 11, "synonyms": ["masala", "pickles", "achar", "tea", "chai masala"]},
+      {"text": "Gifts and souvenirs", "points": 8, "synonyms": ["souvenirs", "gifts", "handicrafts", "elephant statue", "magnets"]},
+      {"text": "An upset stomach", "points": 6, "synonyms": ["delhi belly", "sick", "stomach ache", "a cold"]},
+      {"text": "God statues", "points": 5, "synonyms": ["murti", "puja items", "idols", "incense", "agarbatti"]}
+    ]
+  },
+  {
+    "id": "de-08",
+    "category": "desi",
+    "question": "Name an Indian dish people eat with their hands.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Roti and sabzi", "points": 29, "synonyms": ["roti", "chapati", "sabzi", "naan", "paratha", "phulka"]},
+      {"text": "Dosa", "points": 20, "synonyms": ["masala dosa", "uttapam"]},
+      {"text": "Dal rice", "points": 16, "synonyms": ["rice", "daal chawal", "curry rice", "sambar rice", "rasam rice"]},
+      {"text": "Biryani", "points": 12, "synonyms": ["pulao"]},
+      {"text": "Samosa", "points": 10, "synonyms": ["pakora", "vada"]},
+      {"text": "Puri or bhature", "points": 8, "synonyms": ["puri", "chole bhature", "poori", "pani puri"]},
+      {"text": "Idli", "points": 5, "synonyms": ["idli sambar", "vada pav", "dhokla", "pav bhaji"]}
+    ]
+  },
+  {
+    "id": "de-09",
+    "category": "desi",
+    "question": "Name something people put in their chai.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Ginger", "points": 36, "synonyms": ["adrak"]},
+      {"text": "Milk", "points": 21, "synonyms": ["doodh", "whole milk", "oat milk"]},
+      {"text": "Sugar", "points": 17, "synonyms": ["cheeni", "jaggery", "gur", "honey"]},
+      {"text": "Elaichi (cardamom)", "points": 11, "synonyms": ["cardamom", "elaichi"]},
+      {"text": "Chai masala", "points": 9, "synonyms": ["masala", "cinnamon", "cloves", "spices"]},
+      {"text": "Mint or tulsi", "points": 6, "synonyms": ["mint", "tulsi", "lemongrass", "pudina", "basil"]}
+    ]
+  },
+  {
+    "id": "de-10",
+    "category": "desi",
+    "question": "Name something you'd dip into a cup of chai.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Parle-G", "points": 42, "synonyms": ["parle g", "glucose biscuit", "biscuit"]},
+      {"text": "Rusk", "points": 24, "synonyms": ["toast", "khari", "rusks"]},
+      {"text": "Marie or Good Day biscuit", "points": 15, "synonyms": ["marie biscuit", "good day", "cookies", "monaco"]},
+      {"text": "Khari or puff pastry", "points": 11, "synonyms": ["khari biscuit", "puff", "puff pastry", "fan"]},
+      {"text": "Bread or paratha", "points": 8, "synonyms": ["bread", "paratha", "thepla", "bun", "bun maska", "roti"]}
+    ]
+  },
+  {
+    "id": "de-11",
+    "category": "desi",
+    "question": "Name something you'd see at an Indian wedding besides the couple.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Dancing", "points": 26, "synonyms": ["dance", "dance floor", "sangeet", "garba", "choreographed dances"]},
+      {"text": "Flowers", "points": 19, "synonyms": ["marigolds", "garlands", "flower decorations", "varmala"]},
+      {"text": "Tons of food", "points": 15, "synonyms": ["food", "buffet", "catering"]},
+      {"text": "Mandap", "points": 13, "synonyms": ["stage", "altar", "canopy"]},
+      {"text": "Horse or baraat", "points": 10, "synonyms": ["horse", "baraat", "dhol", "elephant", "groom's horse"]},
+      {"text": "Priest", "points": 7, "synonyms": ["pandit", "fire", "havan", "agni", "maharaj"]},
+      {"text": "Gold jewelry", "points": 6, "synonyms": ["jewelry", "saris", "lehengas", "sari"]},
+      {"text": "Hundreds of guests", "points": 4, "synonyms": ["guests", "aunties", "relatives", "crowds", "500 people"]}
+    ]
+  },
+  {
+    "id": "de-12",
+    "category": "desi",
+    "question": "Name an Indian festival.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Diwali", "points": 44, "synonyms": ["deepavali", "festival of lights"]},
+      {"text": "Holi", "points": 24, "synonyms": ["festival of colors"]},
+      {"text": "Navratri", "points": 12, "synonyms": ["garba", "durga puja", "dussehra"]},
+      {"text": "Raksha Bandhan", "points": 8, "synonyms": ["rakhi", "raksha bandan"]},
+      {"text": "Ganesh Chaturthi", "points": 7, "synonyms": ["ganpati", "vinayaka chaturthi"]},
+      {"text": "Pongal or Janmashtami", "points": 5, "synonyms": ["pongal", "onam", "janmashtami", "makar sankranti", "eid", "lohri", "uttarayan"]}
+    ]
+  },
+  {
+    "id": "de-13",
+    "category": "desi",
+    "question": "Name something people wear to an Indian party or function.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Sari", "points": 35, "synonyms": ["saree", "sarees"]},
+      {"text": "Lehenga", "points": 22, "synonyms": ["chaniya choli", "ghagra", "chania choli"]},
+      {"text": "Kurta", "points": 15, "synonyms": ["kurta pajama", "kurti"]},
+      {"text": "Salwar kameez", "points": 12, "synonyms": ["salwar", "punjabi suit", "churidar", "anarkali", "dress"]},
+      {"text": "Sherwani", "points": 9, "synonyms": ["nehru jacket", "bandhgala", "suit"]},
+      {"text": "Gold jewelry or bangles", "points": 7, "synonyms": ["jewelry", "bangles", "bindi", "earrings", "jhumkas"]}
+    ]
+  },
+  {
+    "id": "de-14",
+    "category": "desi",
+    "question": "Name a dish you'd order at an Indian restaurant.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Butter chicken or tikka masala", "points": 29, "synonyms": ["butter chicken", "chicken tikka masala", "tikka masala"]},
+      {"text": "Naan", "points": 19, "synonyms": ["garlic naan", "roti", "butter naan"]},
+      {"text": "Paneer butter masala", "points": 15, "synonyms": ["paneer", "palak paneer", "paneer makhani", "matar paneer"]},
+      {"text": "Biryani", "points": 12, "synonyms": ["rice", "veg biryani", "chicken biryani"]},
+      {"text": "Samosa", "points": 9, "synonyms": ["samosas", "appetizer"]},
+      {"text": "Masala dosa", "points": 7, "synonyms": ["dosa", "idli"]},
+      {"text": "Dal makhani", "points": 5, "synonyms": ["dal", "daal", "dal tadka"]},
+      {"text": "Chole or chana masala", "points": 4, "synonyms": ["chole", "chana masala", "chole bhature", "aloo gobi"]}
+    ]
+  },
+  {
+    "id": "de-15",
+    "category": "desi",
+    "question": "Name something you'd hear on a busy street in India.",
+    "difficulty": "medium",
+    "lightning": true,
+    "answers": [
+      {"text": "Honking", "points": 45, "synonyms": ["horns", "car horns", "traffic", "horn"]},
+      {"text": "Street vendors yelling", "points": 19, "synonyms": ["vendors", "sabziwala", "chaiwala", "sellers", "bhaiya"]},
+      {"text": "Music", "points": 13, "synonyms": ["bollywood music", "songs", "loudspeakers", "wedding band"]},
+      {"text": "Auto rickshaws", "points": 10, "synonyms": ["rickshaw", "motorcycles", "scooters", "bikes"]},
+      {"text": "Animals", "points": 7, "synonyms": ["cows", "dogs", "dogs barking", "moo"]},
+      {"text": "Temple bells", "points": 6, "synonyms": ["bells", "bhajans", "prayers", "aarti"]}
+    ]
+  },
+  {
+    "id": "de-16",
+    "category": "desi",
+    "question": "Name an indoor game or activity Indian families play together.",
+    "difficulty": "medium",
+    "lightning": true,
+    "answers": [
+      {"text": "Cards", "points": 33, "synonyms": ["teen patti", "rummy", "playing cards", "bluff"]},
+      {"text": "Carrom", "points": 23, "synonyms": ["carom", "carrom board"]},
+      {"text": "Antakshari", "points": 16, "synonyms": ["singing games", "singing", "song game"]},
+      {"text": "Ludo", "points": 12, "synonyms": ["snakes and ladders", "board games", "chess", "monopoly"]},
+      {"text": "Housie", "points": 9, "synonyms": ["tambola", "bingo"]},
+      {"text": "Dumb charades", "points": 7, "synonyms": ["charades", "acting", "pictionary"]}
+    ]
+  },
+  {
+    "id": "de-17",
+    "category": "desi",
+    "question": "Name something that makes Indian food taste so good.",
+    "difficulty": "medium",
+    "lightning": false,
+    "answers": [
+      {"text": "Spices", "points": 37, "synonyms": ["masala", "garam masala", "haldi", "cumin"]},
+      {"text": "Ghee or butter", "points": 20, "synonyms": ["ghee", "butter", "oil", "makhan"]},
+      {"text": "Mom's love", "points": 14, "synonyms": ["love", "mom", "grandma's cooking", "ma ke haath ka khana"]},
+      {"text": "Chilies", "points": 11, "synonyms": ["heat", "green chili", "spicy", "mirchi", "chili powder"]},
+      {"text": "Garlic and ginger", "points": 8, "synonyms": ["garlic", "ginger", "onion", "onions"]},
+      {"text": "Fresh herbs", "points": 6, "synonyms": ["cilantro", "dhania", "curry leaves", "fresh ingredients", "mint"]},
+      {"text": "Chutney or pickle", "points": 4, "synonyms": ["chutney", "pickle", "achar", "raita"]}
+    ]
+  },
+  {
+    "id": "de-18",
+    "category": "desi",
+    "question": "Name a reason someone touches an elder's feet.",
+    "difficulty": "medium",
+    "lightning": true,
+    "answers": [
+      {"text": "Respect", "points": 40, "synonyms": ["to show respect", "honor", "manners", "tradition"]},
+      {"text": "Blessings", "points": 23, "synonyms": ["aashirvad", "ashirwad", "get blessed"]},
+      {"text": "Wedding or festival", "points": 16, "synonyms": ["wedding", "diwali", "their birthday", "special occasion"]},
+      {"text": "Mom told them to", "points": 12, "synonyms": ["parents made them", "forced", "mom's glare"]},
+      {"text": "Hoping for cash", "points": 9, "synonyms": ["money", "gift money", "envelope", "shagun"]}
+    ]
+  },
+  {
+    "id": "de-19",
+    "category": "desi",
+    "question": "Name something people love about Indian weddings.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "The food", "points": 32, "synonyms": ["food", "eating", "buffet", "dessert", "chaat"]},
+      {"text": "Dancing", "points": 24, "synonyms": ["dance", "sangeet", "garba", "dj", "baraat"]},
+      {"text": "Outfits", "points": 16, "synonyms": ["clothes", "dressing up", "lehengas", "jewelry"]},
+      {"text": "Seeing family", "points": 12, "synonyms": ["family", "relatives", "cousins", "meeting everyone"]},
+      {"text": "Music", "points": 9, "synonyms": ["dhol", "songs", "singing", "live band"]},
+      {"text": "Traditions", "points": 7, "synonyms": ["rituals", "stealing the shoes", "ceremony", "mehndi", "haldi"]}
+    ]
+  },
+  {
+    "id": "de-20",
+    "category": "desi",
+    "question": "Name something you'd pack in a train tiffin for a long trip in India.",
+    "difficulty": "hard",
+    "lightning": false,
+    "answers": [
+      {"text": "Thepla or paratha", "points": 28, "synonyms": ["thepla", "paratha", "parathas", "roti"]},
+      {"text": "Puri and aloo", "points": 19, "synonyms": ["puri", "aloo sabzi", "poori", "puri bhaji"]},
+      {"text": "Pickle", "points": 16, "synonyms": ["achar", "chutney", "chunda"]},
+      {"text": "Namkeen or chivda", "points": 12, "synonyms": ["chivda", "namkeen", "sev", "mixture", "chips", "khakhra", "snacks"]},
+      {"text": "Lemon or curd rice", "points": 10, "synonyms": ["curd rice", "lemon rice", "tamarind rice", "idli", "rice"]},
+      {"text": "Sweets", "points": 8, "synonyms": ["ladoo", "mithai", "biscuits", "sukhdi"]},
+      {"text": "Fruit", "points": 7, "synonyms": ["bananas", "apples", "oranges", "fruits"]}
+    ]
+  },
+  {
+    "id": "bo-01",
+    "category": "bollywood",
+    "question": "Name a famous Bollywood actor.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Shah Rukh Khan", "points": 34, "synonyms": ["SRK", "shahrukh khan", "shahrukh", "king khan"]},
+      {"text": "Amitabh Bachchan", "points": 21, "synonyms": ["big b", "amitabh"]},
+      {"text": "Salman Khan", "points": 13, "synonyms": ["salman", "bhai"]},
+      {"text": "Aamir Khan", "points": 10, "synonyms": ["aamir", "amir khan"]},
+      {"text": "Hrithik Roshan", "points": 8, "synonyms": ["hrithik"]},
+      {"text": "Ranbir Kapoor", "points": 6, "synonyms": ["ranbir", "raj kapoor", "rishi kapoor"]},
+      {"text": "Ranveer Singh", "points": 5, "synonyms": ["ranveer"]},
+      {"text": "Akshay Kumar", "points": 3, "synonyms": ["akshay", "ajay devgn", "dharmendra", "rajesh khanna", "dev anand"]}
+    ]
+  },
+  {
+    "id": "bo-02",
+    "category": "bollywood",
+    "question": "Name a famous Bollywood actress.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Aishwarya Rai", "points": 25, "synonyms": ["aishwarya", "aishwarya rai bachchan", "ash"]},
+      {"text": "Deepika Padukone", "points": 20, "synonyms": ["deepika"]},
+      {"text": "Madhuri Dixit", "points": 15, "synonyms": ["madhuri"]},
+      {"text": "Priyanka Chopra", "points": 12, "synonyms": ["priyanka", "priyanka chopra jonas", "PC"]},
+      {"text": "Kajol", "points": 10, "synonyms": ["kajol devgan"]},
+      {"text": "Alia Bhatt", "points": 8, "synonyms": ["alia"]},
+      {"text": "Kareena Kapoor", "points": 6, "synonyms": ["kareena", "bebo", "karisma kapoor", "katrina kaif"]},
+      {"text": "Sridevi or Hema Malini", "points": 4, "synonyms": ["sridevi", "hema malini", "rekha", "juhi chawla", "rani mukerji", "zeenat aman"]}
+    ]
+  },
+  {
+    "id": "bo-03",
+    "category": "bollywood",
+    "question": "Name a movie starring Shah Rukh Khan.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Dilwale Dulhania Le Jayenge", "points": 31, "synonyms": ["DDLJ", "dilwale dulhania"]},
+      {"text": "Kuch Kuch Hota Hai", "points": 18, "synonyms": ["KKHH"]},
+      {"text": "Kabhi Khushi Kabhie Gham", "points": 15, "synonyms": ["K3G", "kabhi khushi kabhi gham"]},
+      {"text": "Jawan or Pathaan", "points": 11, "synonyms": ["jawan", "pathan", "pathaan", "dunki"]},
+      {"text": "Om Shanti Om", "points": 9, "synonyms": ["OSO"]},
+      {"text": "Chak De! India", "points": 7, "synonyms": ["chak de", "chak de india"]},
+      {"text": "Kal Ho Naa Ho", "points": 5, "synonyms": ["kal ho na ho", "KHNH"]},
+      {"text": "Devdas or Swades", "points": 4, "synonyms": ["devdas", "swades", "my name is khan", "veer zaara", "chennai express", "don", "baazigar", "main hoon na"]}
+    ]
+  },
+  {
+    "id": "bo-04",
+    "category": "bollywood",
+    "question": "Name a Bollywood song commonly played at weddings.",
+    "difficulty": "medium",
+    "lightning": true,
+    "answers": [
+      {"text": "London Thumakda", "points": 24, "synonyms": ["london thumak da", "thumakda"]},
+      {"text": "Gallan Goodiyaan", "points": 19, "synonyms": ["gallan goodiyan", "gallan"]},
+      {"text": "Mehndi Laga Ke Rakhna", "points": 15, "synonyms": ["mehndi laga ke", "mehendi laga ke rakhna"]},
+      {"text": "Bole Chudiyan", "points": 12, "synonyms": ["bole chudiya", "bole choodiyan"]},
+      {"text": "Kala Chashma", "points": 10, "synonyms": ["kaala chashma"]},
+      {"text": "Desi Girl", "points": 8, "synonyms": ["nashe si chadh gayi", "badtameez dil", "balam pichkari"]},
+      {"text": "Aaj Mere Yaar Ki Shaadi Hai", "points": 7, "synonyms": ["mere yaar ki shaadi", "yaar ki shaadi"]},
+      {"text": "Maahi Ve or Sajanji Vaari", "points": 5, "synonyms": ["maahi ve", "mahi ve", "sajanji vaari vaari", "tenu leke", "din shagna da", "kabira"]}
+    ]
+  },
+  {
+    "id": "bo-05",
+    "category": "bollywood",
+    "question": "Name a famous Bollywood playback singer.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Lata Mangeshkar", "points": 27, "synonyms": ["lata", "lata ji", "lataji"]},
+      {"text": "Arijit Singh", "points": 20, "synonyms": ["arijit"]},
+      {"text": "Kishore Kumar", "points": 16, "synonyms": ["kishore", "kishore da"]},
+      {"text": "Shreya Ghoshal", "points": 12, "synonyms": ["shreya"]},
+      {"text": "Mohammed Rafi", "points": 9, "synonyms": ["rafi", "mohammad rafi", "rafi sahab"]},
+      {"text": "Sonu Nigam", "points": 7, "synonyms": ["sonu", "KK"]},
+      {"text": "Asha Bhosle", "points": 5, "synonyms": ["asha", "ashaji"]},
+      {"text": "Udit Narayan", "points": 4, "synonyms": ["udit", "kumar sanu", "alka yagnik", "mukesh", "neha kakkar", "sunidhi chauhan"]}
+    ]
+  },
+  {
+    "id": "bo-06",
+    "category": "bollywood",
+    "question": "Name a Bollywood movie released before 2010 that people still watch.",
+    "difficulty": "medium",
+    "lightning": true,
+    "answers": [
+      {"text": "Sholay", "points": 28, "synonyms": ["sholey"]},
+      {"text": "Dilwale Dulhania Le Jayenge", "points": 20, "synonyms": ["DDLJ"]},
+      {"text": "3 Idiots", "points": 14, "synonyms": ["three idiots"]},
+      {"text": "Kabhi Khushi Kabhie Gham", "points": 12, "synonyms": ["K3G", "kabhi khushi kabhi gham"]},
+      {"text": "Hum Aapke Hain Koun", "points": 9, "synonyms": ["HAHK", "hum aapke hain kaun"]},
+      {"text": "Lagaan", "points": 7, "synonyms": ["laagan"]},
+      {"text": "Jab We Met", "points": 6, "synonyms": ["jab we meet", "om shanti om", "dil chahta hai"]},
+      {"text": "Amar Akbar Anthony or Don", "points": 4, "synonyms": ["amar akbar anthony", "don", "deewar", "andaz apna apna", "hera pheri", "kuch kuch hota hai", "mughal-e-azam", "golmaal", "chupke chupke"]}
+    ]
+  },
+  {
+    "id": "bo-07",
+    "category": "bollywood",
+    "question": "Name a Bollywood movie that makes people cry.",
+    "difficulty": "medium",
+    "lightning": true,
+    "answers": [
+      {"text": "Kal Ho Naa Ho", "points": 29, "synonyms": ["kal ho na ho", "KHNH"]},
+      {"text": "Taare Zameen Par", "points": 20, "synonyms": ["tare zameen par", "like stars on earth"]},
+      {"text": "Kabhi Khushi Kabhie Gham", "points": 15, "synonyms": ["K3G", "kabhi khushi kabhi gham"]},
+      {"text": "Baghban", "points": 12, "synonyms": ["baagban", "bagban"]},
+      {"text": "Anand", "points": 10, "synonyms": ["anand 1971"]},
+      {"text": "Veer-Zaara", "points": 8, "synonyms": ["veer zara", "devdas", "aashiqui 2"]},
+      {"text": "Rang De Basanti or Dangal", "points": 6, "synonyms": ["rang de basanti", "dangal", "bajrangi bhaijaan", "my name is khan", "mother india", "shershaah", "masaan"]}
+    ]
+  },
+  {
+    "id": "bo-08",
+    "category": "bollywood",
+    "question": "Name something you always see in a classic Bollywood movie.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Song and dance", "points": 38, "synonyms": ["dancing", "singing", "songs", "dance numbers", "dancing around trees"]},
+      {"text": "A love story", "points": 18, "synonyms": ["romance", "love", "boy meets girl", "couple"]},
+      {"text": "A big fight scene", "points": 13, "synonyms": ["fighting", "action", "dishoom", "hero beats everyone"]},
+      {"text": "The evil villain", "points": 10, "synonyms": ["villain", "bad guy", "gabbar", "mogambo"]},
+      {"text": "Rain or a wet sari", "points": 8, "synonyms": ["rain", "rain song", "wind in the hair", "slow motion"]},
+      {"text": "Strict parents", "points": 7, "synonyms": ["crying mother", "angry father", "maa", "disapproving dad", "family drama"]},
+      {"text": "Swiss Alps", "points": 6, "synonyms": ["switzerland", "mountains", "foreign locations", "twins separated at birth", "big mansion"]}
+    ]
+  },
+  {
+    "id": "bo-09",
+    "category": "bollywood",
+    "question": "Name a Bollywood star known for amazing dancing.",
+    "difficulty": "medium",
+    "lightning": true,
+    "answers": [
+      {"text": "Hrithik Roshan", "points": 36, "synonyms": ["hrithik"]},
+      {"text": "Madhuri Dixit", "points": 25, "synonyms": ["madhuri"]},
+      {"text": "Govinda", "points": 13, "synonyms": ["chi chi", "mithun chakraborty", "mithun"]},
+      {"text": "Shahid Kapoor", "points": 10, "synonyms": ["shahid", "ranveer singh", "varun dhawan"]},
+      {"text": "Sridevi or Helen", "points": 9, "synonyms": ["sridevi", "helen", "hema malini", "vyjayanthimala"]},
+      {"text": "Nora Fatehi or Katrina Kaif", "points": 7, "synonyms": ["nora fatehi", "katrina", "katrina kaif", "deepika", "aishwarya", "tiger shroff", "vicky kaushal"]}
+    ]
+  },
+  {
+    "id": "bo-10",
+    "category": "bollywood",
+    "question": "Name a Bollywood movie from 2010 or later that everyone has seen.",
+    "difficulty": "medium",
+    "lightning": true,
+    "answers": [
+      {"text": "Dangal", "points": 24, "synonyms": ["dungal"]},
+      {"text": "Zindagi Na Milegi Dobara", "points": 19, "synonyms": ["ZNMD", "zindagi na milegi"]},
+      {"text": "Yeh Jawaani Hai Deewani", "points": 16, "synonyms": ["YJHD", "yeh jawani hai deewani"]},
+      {"text": "Jawan or Pathaan", "points": 12, "synonyms": ["jawan", "pathaan", "pathan"]},
+      {"text": "PK", "points": 10, "synonyms": ["peekay"]},
+      {"text": "Bajrangi Bhaijaan", "points": 8, "synonyms": ["bajrangi"]},
+      {"text": "Chennai Express", "points": 6, "synonyms": ["queen", "english vinglish", "barfi"]},
+      {"text": "Gully Boy or Rocky Aur Rani", "points": 5, "synonyms": ["gully boy", "rocky aur rani", "dhurandhar", "stree", "animal", "padmaavat", "bajirao mastani", "drishyam", "brahmastra"]}
+    ]
+  },
+  {
+    "id": "fs-01",
+    "category": "family",
+    "question": "Name something Indian families reuse instead of throwing away.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Plastic grocery bags", "points": 35, "synonyms": ["plastic bags", "bags", "bag of bags", "ziploc bags", "shopping bags"]},
+      {"text": "Yogurt or butter tubs", "points": 23, "synonyms": ["yogurt containers", "dahi containers", "takeout containers", "ice cream tubs", "containers", "tupperware"]},
+      {"text": "Glass jars", "points": 14, "synonyms": ["jars", "pickle jars", "pasta sauce jars", "bottles"]},
+      {"text": "Gift bags and wrap", "points": 11, "synonyms": ["wrapping paper", "gift bags", "gift wrap", "tissue paper", "gift boxes"]},
+      {"text": "Old T-shirts as rags", "points": 8, "synonyms": ["clothes", "old clothes", "t-shirts", "rags", "towels"]},
+      {"text": "Cookie tins", "points": 5, "synonyms": ["danish cookie tin", "tins", "sewing kit"]},
+      {"text": "Foil or paper towels", "points": 4, "synonyms": ["aluminum foil", "foil", "napkins", "paper plates", "paper towels", "plastic forks"]}
+    ]
+  },
+  {
+    "id": "fs-02",
+    "category": "family",
+    "question": "Name something Indian parents tell their kids before guests arrive.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "\"Clean your room!\"", "points": 37, "synonyms": ["clean up", "clean the house", "clean", "put your things away", "vacuum"]},
+      {"text": "\"Go change your clothes\"", "points": 21, "synonyms": ["get dressed", "wear something nice", "dress properly", "take a shower", "shower"]},
+      {"text": "\"Come say namaste\"", "points": 14, "synonyms": ["say hello", "greet everyone", "say hi", "touch their feet", "come downstairs"]},
+      {"text": "\"Behave yourself\"", "points": 11, "synonyms": ["be good", "be polite", "don't fight", "don't embarrass me"]},
+      {"text": "\"Don't eat the snacks\"", "points": 9, "synonyms": ["don't touch the food", "that's for guests", "the snacks are for the guests"]},
+      {"text": "\"Get off your phone\"", "points": 8, "synonyms": ["no phone", "turn off the TV", "stop playing games", "put your phone away"]}
+    ]
+  },
+  {
+    "id": "fs-03",
+    "category": "family",
+    "question": "Name something Indian parents always bring up at family gatherings.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Marriage", "points": 31, "synonyms": ["when are you getting married", "wedding", "shaadi", "finding someone"]},
+      {"text": "Grades or college", "points": 23, "synonyms": ["school", "SAT scores", "studies", "college", "academics", "grades"]},
+      {"text": "Someone else's successful kid", "points": 17, "synonyms": ["sharma ji ka beta", "other people's kids", "comparisons", "cousins"]},
+      {"text": "Jobs and salary", "points": 12, "synonyms": ["career", "job", "work", "money", "promotion"]},
+      {"text": "Life back in India", "points": 9, "synonyms": ["when we were in india", "childhood", "back home", "struggles", "came here with $20"]},
+      {"text": "Embarrassing childhood stories", "points": 8, "synonyms": ["baby stories", "childhood stories", "embarrassing stories", "bed wetting"]}
+    ]
+  },
+  {
+    "id": "fs-04",
+    "category": "family",
+    "question": "Name something Indian parents pack in their children's luggage.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Homemade snacks", "points": 34, "synonyms": ["snacks", "chakli", "chivda", "namkeen", "thepla", "food", "khakhra"]},
+      {"text": "Pickles", "points": 20, "synonyms": ["achar", "pickle", "chutney", "chunda"]},
+      {"text": "Spices and masala", "points": 15, "synonyms": ["masala", "spices", "haldi", "chai masala"]},
+      {"text": "Medicine", "points": 12, "synonyms": ["vicks", "crocin", "eno", "pills", "tylenol", "hajmola", "balm"]},
+      {"text": "Sweets", "points": 8, "synonyms": ["ladoo", "mithai", "sukhdi", "barfi"]},
+      {"text": "Pressure cooker or steel dabbas", "points": 6, "synonyms": ["pressure cooker", "dabba", "containers", "cooker", "utensils", "instant pot"]},
+      {"text": "Mini god photo", "points": 5, "synonyms": ["god photo", "god statue", "murti", "prayer book", "hanuman chalisa", "sweaters", "warm clothes"]}
+    ]
+  },
+  {
+    "id": "fs-05",
+    "category": "family",
+    "question": "Name a profession Indian parents are stereotypically proud of.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Doctor", "points": 47, "synonyms": ["surgeon", "physician", "cardiologist", "dentist", "medicine", "MD"]},
+      {"text": "Engineer", "points": 24, "synonyms": ["software engineer", "computer science", "programmer", "tech", "coder"]},
+      {"text": "Lawyer", "points": 12, "synonyms": ["attorney", "judge"]},
+      {"text": "CEO or business owner", "points": 9, "synonyms": ["CEO", "entrepreneur", "business", "motel owner", "founder"]},
+      {"text": "Accountant or banker", "points": 5, "synonyms": ["accountant", "CA", "finance", "investment banker", "banker", "consultant"]},
+      {"text": "Professor or scientist", "points": 3, "synonyms": ["professor", "scientist", "teacher", "pharmacist", "researcher", "PhD"]}
+    ]
+  },
+  {
+    "id": "fs-06",
+    "category": "family",
+    "question": "Name something that happens at every Indian wedding.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Everything starts late", "points": 29, "synonyms": ["late", "starts late", "indian standard time", "running late"]},
+      {"text": "Uncles hit the dance floor", "points": 21, "synonyms": ["dancing", "uncle dancing", "aunties dancing", "bhangra"]},
+      {"text": "People eat too much", "points": 16, "synonyms": ["eating", "food", "overeating", "long buffet line"]},
+      {"text": "Shoes get stolen", "points": 12, "synonyms": ["shoe stealing", "joota chupai", "stealing groom's shoes"]},
+      {"text": "Aunties gossip", "points": 9, "synonyms": ["gossip", "matchmaking", "aunties judge", "aunties find matches"]},
+      {"text": "Crying", "points": 7, "synonyms": ["bride cries", "vidaai", "mom cries", "tears"]},
+      {"text": "A thousand photos", "points": 6, "synonyms": ["photos", "pictures", "selfies", "photographer", "family photos"]}
+    ]
+  },
+  {
+    "id": "fs-07",
+    "category": "family",
+    "question": "Name something an Indian auntie might ask you at a family gathering.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "\"When are you getting married?\"", "points": 41, "synonyms": ["marriage", "when is the wedding", "do you have a boyfriend", "do you have a girlfriend", "are you seeing someone"]},
+      {"text": "\"Did you eat?\"", "points": 20, "synonyms": ["have you eaten", "why aren't you eating", "eat more", "take more food"]},
+      {"text": "\"What are you studying?\"", "points": 14, "synonyms": ["school", "which college", "how are your grades", "what's your major", "how is school"]},
+      {"text": "\"Why so skinny?\"", "points": 11, "synonyms": ["you've gained weight", "you lost weight", "weight", "are you eating enough"]},
+      {"text": "\"Do you remember me?\"", "points": 8, "synonyms": ["recognize me", "I held you as a baby", "you've grown so much", "how tall are you"]},
+      {"text": "\"How much do you make?\"", "points": 6, "synonyms": ["salary", "job", "where do you work", "what do you do"]}
+    ]
+  },
+  {
+    "id": "fs-08",
+    "category": "family",
+    "question": "Name something Indian families buy in bulk at Costco.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Rice", "points": 27, "synonyms": ["basmati rice", "bag of rice", "atta", "flour"]},
+      {"text": "Paper towels", "points": 20, "synonyms": ["toilet paper", "tissues", "paper plates", "napkins"]},
+      {"text": "Milk", "points": 15, "synonyms": ["gallon of milk", "two gallons of milk", "yogurt", "dahi"]},
+      {"text": "Nuts", "points": 12, "synonyms": ["almonds", "cashews", "pistachios", "badam", "dry fruit"]},
+      {"text": "Water bottles", "points": 10, "synonyms": ["water", "bottled water", "soda", "juice"]},
+      {"text": "Onions", "points": 7, "synonyms": ["potatoes", "vegetables", "tomatoes", "garlic"]},
+      {"text": "Butter for ghee", "points": 5, "synonyms": ["butter", "ghee", "unsalted butter", "oil"]},
+      {"text": "Batteries or detergent", "points": 4, "synonyms": ["laundry detergent", "batteries", "soap", "dish soap", "vitamins", "trash bags"]}
+    ]
+  },
+  {
+    "id": "fs-09",
+    "category": "family",
+    "question": "Name something Indian parents consider a waste of money.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Eating out", "points": 32, "synonyms": ["restaurants", "takeout", "doordash", "food delivery", "uber eats"]},
+      {"text": "Starbucks", "points": 21, "synonyms": ["coffee", "boba", "expensive coffee", "latte"]},
+      {"text": "Brand-name clothes", "points": 15, "synonyms": ["designer clothes", "sneakers", "ripped jeans", "clothes", "expensive shoes"]},
+      {"text": "Paying full price", "points": 12, "synonyms": ["not using a coupon", "no coupon", "no discount", "retail price"]},
+      {"text": "Video games", "points": 9, "synonyms": ["games", "playstation", "xbox", "toys", "in-app purchases"]},
+      {"text": "Hiring help", "points": 7, "synonyms": ["plumber", "cleaning lady", "movers", "mechanic", "landscaper", "car wash", "paying for parking", "valet"]},
+      {"text": "Concert tickets", "points": 4, "synonyms": ["concerts", "movies", "movie popcorn", "business class", "hotels"]}
+    ]
+  },
+  {
+    "id": "fs-10",
+    "category": "family",
+    "question": "Name something Indian parents insist you take home after visiting.",
+    "difficulty": "easy",
+    "lightning": true,
+    "answers": [
+      {"text": "Leftover food", "points": 45, "synonyms": ["food", "leftovers", "sabzi", "curry", "dal", "containers of food"]},
+      {"text": "Sweets", "points": 21, "synonyms": ["mithai", "ladoo", "dessert"]},
+      {"text": "Homemade snacks", "points": 14, "synonyms": ["snacks", "chivda", "chakli", "namkeen", "nashta", "thepla"]},
+      {"text": "Fruit or garden vegetables", "points": 9, "synonyms": ["fruit", "vegetables", "lemons", "tomatoes", "oranges", "curry leaves"]},
+      {"text": "Pickles", "points": 6, "synonyms": ["achar", "pickle", "chutney", "masala"]},
+      {"text": "Cash in an envelope", "points": 5, "synonyms": ["money", "cash", "envelope", "gift", "clothes", "shagun"]}
+    ]
+  }
+]
