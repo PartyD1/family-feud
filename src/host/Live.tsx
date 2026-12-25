@@ -113,7 +113,7 @@ function TeamPanel({ team }: { team: TeamId }) {
 }
 
 function AnswerPanel({ question, search }: { question: Question; search: React.RefObject<HTMLInputElement | null> }) {
-  const { game, prefs } = useHost();
+  const { game, prefs, canUndo } = useHost();
   const r = game.round!;
   const [guess, setGuess] = useState('');
   const act = store.dispatch;
@@ -148,6 +148,12 @@ function AnswerPanel({ question, search }: { question: Question; search: React.R
       : r.revealed[top.index] ? `“${question.answers[top.index].text}” is already on the board.`
         : sure ? `Match: number ${top.index + 1}, ${question.answers[top.index].text}. Press Enter to reveal.`
           : `Closest is number ${top.index + 1}, ${question.answers[top.index].text}. Your call.`);
+  const undoLabel = game.cue.type === 'buzz' ? 'Cancel buzz'
+    : game.cue.type === 'play' || game.cue.type === 'pass' ? 'Undo play/pass'
+      : game.cue.type === 'miss' || game.cue.type === 'strike' || game.cue.type === 'stealFail' ? 'Undo wrong'
+        : game.cue.type === 'stealReady' ? 'Cancel steal'
+          : ['correct', 'topAnswer', 'control', 'clear', 'stealWin', 'revealAll'].includes(game.cue.type) ? 'Undo reveal'
+            : 'Undo last';
 
   return (
     <div>
@@ -159,6 +165,7 @@ function AnswerPanel({ question, search }: { question: Question; search: React.R
             if (e.key === 'Enter' && sure) { e.preventDefault(); accept(top.index); }
           }} />
         <button className="btn btn-stop btn-big" disabled={!judging} onClick={wrong}>Wrong <Key>{keyLabel(prefs.shortcuts.wrong)}</Key></button>
+        <button className="btn btn-quiet btn-big" disabled={!canUndo} onClick={store.undo}>{undoLabel} <Key>{keyLabel(prefs.shortcuts.undo)}</Key></button>
       </div>
       <p className={`mb-3 min-h-6 ${sure && !r.revealed[top.index] ? 'text-go' : guess.trim() ? 'text-gold' : 'muted'}`} role="status">{verdict}</p>
       <ol className="space-y-1.5" data-testid="answers">

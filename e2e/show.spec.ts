@@ -116,6 +116,31 @@ test('a face-off buzz is unavailable until the question is on the TV', async ({ 
   await expect(show.tv.locator('.podium.team-a.active')).toBeVisible();
 });
 
+test('the nearby undo reverses a buzz, wrong answers and the third strike', async ({ context, page }) => {
+  const show = await Show.open(context, page);
+  await show.toFaceoff();
+  await show.host.getByRole('button', { name: /buzzed/ }).first().click();
+  await show.host.getByRole('button', { name: /Cancel buzz/ }).click();
+  await expect(show.host.getByTestId('prompt')).toContainText('Read the question aloud');
+  await show.host.getByRole('button', { name: /buzzed/ }).first().click();
+  await show.key('1');
+  await show.play();
+
+  await show.host.getByRole('button', { name: /^Wrong/ }).click();
+  await expect(show.host.getByTestId('strikes')).toHaveAttribute('data-count', '1');
+  await show.host.getByRole('button', { name: /Undo wrong/ }).click();
+  await expect(show.tv.locator('.strike-mark.lit')).toHaveCount(0);
+  await show.host.getByRole('button', { name: /^Redo/ }).click();
+  await expect(show.tv.locator('.strike-mark.lit')).toHaveCount(1);
+  await show.host.getByRole('button', { name: /Undo last/ }).click();
+  await expect(show.host.getByTestId('strikes')).toHaveAttribute('data-count', '0');
+
+  await show.key('x', 'x', 'x');
+  await expect(show.host.getByTestId('strikes')).toHaveAttribute('data-count', '3');
+  await show.host.getByRole('button', { name: /Undo wrong/ }).click();
+  await expect(show.host.getByTestId('strikes')).toHaveAttribute('data-count', '2');
+});
+
 test('an orphan TV says it is disconnected and reconnects to a host on the same origin', async ({ context, page }) => {
   await page.goto('/#tv');
   await expect(page.getByRole('status')).toContainText('Waiting for the host panel', { timeout: 7000 });

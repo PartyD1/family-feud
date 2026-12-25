@@ -8,10 +8,10 @@ You need [Node.js](https://nodejs.org) 22 or newer. Run one of these commands at
 
 ```bash
 npm install
-npm run preview
+npm start
 ```
 
-`npm run preview` builds the current code and serves that build. `npm run dev` serves source files with live updates while editing. Your browser opens the host panel. Stop one command before starting the other; the second command will report that port 5173 is in use.
+`npm start` builds the current code and serves the show. `npm run dev` serves source files with live updates while editing. Your browser opens the host panel. Stop one command with **Ctrl+C** before starting the other; the second command will report that port 5173 is in use.
 
 1. Connect the laptop to the TV as an **extended** display, not mirrored, or the room will see the answers.
 2. Click **Open Audience Display** from the host panel, drag that window to the TV, and double-click it to go fullscreen. Keep both windows in the same browser at `127.0.0.1:5173`; a tab opened under `localhost` or another browser will not sync. If nothing opens, allow pop-ups for the page.
@@ -52,7 +52,7 @@ Everything except 1–8 can be changed in the host panel. Browsers only allow fu
 
 ## If something goes wrong
 
-- **Wrong button:** press **U**. Undo covers scores, strikes, reveals and even a game reset.
+- **Wrong button:** click **Undo wrong** beside the answer box or press **U**. The same button can cancel a buzz, a reveal, a play/pass choice, or a steal announcement. **Redo** in the top bar restores an action if you undid it by mistake.
 - **Closed or refreshed a window:** reopen it. The game, clock and board come back.
 - **Bad question:** **Skip question** swaps it out. Skipped questions don't return.
 - **Host panel says it's open elsewhere:** only the newest host window is in charge. Click the button to take over.
