@@ -246,3 +246,49 @@
 @media (prefers-reduced-motion: reduce) {
   .shake, .arch, .beams i, .rays, .arch-panel .bulbs { animation: none !important; }
 }
+
+/* Studio refresh: clean blue oval, restrained lighting and crisp survey-board geometry. */
+.backdrop { background: radial-gradient(ellipse 72% 78% at 50% 43%, #1855ba 0%, #0a317d 42%, #061b4b 68%, #030e2b 100%); }
+.set-halo { position: absolute; inset: 0; background: radial-gradient(ellipse 48% 55% at 50% 42%, #4f9fff33, transparent 76%); }
+.set-oval { position: absolute; left: 50%; top: 43%; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; }
+.set-oval-outer { width: 2050px; height: 1160px; border: 20px solid #1254b0; outline: 7px dotted #ffcb68aa; outline-offset: -33px; box-shadow: 0 0 0 12px #071f56, inset 0 0 70px #62b5ff55, 0 0 90px #2f8fff55; }
+.set-oval-inner { width: 1620px; height: 830px; border: 7px solid #f5c35c88; box-shadow: 0 0 0 12px #133f8b88, inset 0 0 46px #050e3b99; }
+.beams { opacity: .32; }
+.beams i { background: linear-gradient(#b8dcff52, #65aeff0d 55%, transparent 94%); }
+.floor { height: 230px; background: linear-gradient(#04153700, #061a4ce8 34%, #030b22 100%), repeating-linear-gradient(90deg, #9ecbff12 0 2px, transparent 2px 150px); }
+.vignette { background: radial-gradient(ellipse 78% 82% at 50% 43%, transparent 58%, #010818aa 100%); }
+.arch-panel { border: 8px solid #efc263; border-radius: 48% / 38%; background: radial-gradient(ellipse at 50% 20%, var(--panel-top, #2767c7), #102f79 56%, #071b4f 100%); box-shadow: inset 0 0 0 7px #083078, inset 0 0 0 11px #e8f4ff55, 0 14px 48px #020b2b99; }
+.arch-panel::before { content: ''; position: absolute; inset: 18px; border: 2px solid #f9e2a180; border-radius: inherit; pointer-events: none; }
+.arch-panel .arch-body { z-index: 1; }
+.lockup { width: 1680px; min-height: 610px; justify-content: center; gap: 0; border-radius: 50%; border: 16px solid #efc66f; outline: 10px solid #1554a9; background: radial-gradient(ellipse at 50% 25%, #1e65c4, #0d398d 60%, #071f63); box-shadow: inset 0 0 0 8px #ffffff36, inset 0 -22px 62px #02194c99, 0 0 80px #4e9ff766, 0 26px 60px #020c27aa; }
+.lockup-eyebrow { margin-top: 32px; color: #cce6ff; font: 700 46px var(--font-sign); letter-spacing: .18em; }
+.lockup-title { height: 360px !important; }
+.lockup-title > span { font-family: var(--font-sign); font-weight: 800; font-size: .95em; line-height: .85; text-transform: uppercase; letter-spacing: -.035em; color: #fffdf3; background: none; filter: none; text-shadow: 0 5px 0 #073178, 0 9px 0 #061b57, 0 0 30px #9bd3ff99; }
+.lockup-tag { color: #f8d482; font-size: 48px; letter-spacing: .04em; text-shadow: 0 2px 14px #062554; }
+.opening-sweep { position: absolute; inset: 0; background: linear-gradient(110deg, transparent 34%, #ffffff18 49%, transparent 64%); transform: translateX(-110%); animation: studioSweep 1.4s ease-out .3s both; }
+.lockup.animate { animation: studioReveal 1.1s cubic-bezier(.2,.8,.2,1) both; }
+.lockup.animate .lockup-title, .lockup.animate .lockup-tag { animation: none; }
+@keyframes studioSweep { to { transform: translateX(110%); } }
+@keyframes studioReveal { from { opacity: 0; transform: scale(.88); filter: blur(12px); } to { opacity: 1; transform: scale(1); filter: blur(0); } }
+.headline, .contender-name > span, .team-name > span, .sash-headline { font-family: var(--font-sign); font-weight: 800; text-transform: uppercase; letter-spacing: -.025em; }
+.headline { text-shadow: 0 5px 0 #0b3280, 0 15px 44px #02102dcc; }
+.kicker { font-size: 62px; text-transform: uppercase; letter-spacing: .12em; color: #f6cc74; }
+.tile-face { border-radius: 12px; border-width: 4px; border-color: #f6d075; box-shadow: inset 0 0 0 3px #ffffff24, 0 8px 22px #010a28aa; }
+.tile-front { background: linear-gradient(180deg, #337de0 0%, #1450b3 48%, #0a3289 100%); }
+.tile-front::after, .tile-back::after { background: linear-gradient(#ffffff30, transparent); }
+.tile-number { border-radius: 50%; background: linear-gradient(#fff0c1, #eebd55); box-shadow: 0 0 25px #f4cd7399; }
+.tile-back { background: linear-gradient(#3479d5, #0d439f); }
+.tile-points { background: linear-gradient(#f8dd9b, #e6b54d); }
+.multiplier-hero.big, .multiplier-tag.m2 { background: #f4c668; color: #102b67; box-shadow: 0 0 42px #e4b64f88; }
+.multiplier-hero.big.m3, .multiplier-tag.m3 { background: #e9b64f; color: #102b67; box-shadow: 0 0 52px #e4b64f99; }
+.round-intro .headline { max-width: 1700px; }
+.bollywood-intro::before { content: 'BOLLYWOOD BONUS ROUND'; position: absolute; top: 118px; font: 700 44px var(--font-sign); letter-spacing: .22em; color: #c9e3ff; }
+.bollywood-intro .headline { color: #fffdf4; }
+.bollywood-intro .kicker { color: #f4c668; }
+.bank-value { color: #fff; text-shadow: 0 0 28px #95cfffaa; }
+.podium { border-radius: 18px 18px 0 0; background: linear-gradient(var(--team-deep), #061a4a 80%); }
+.podium.active { box-shadow: inset 0 0 0 6px #f6ce75, 0 0 52px var(--team); }
+.sash-headline { text-shadow: 0 6px 20px #01102d; }
+.victory { background: radial-gradient(circle at 50% 43%, #2271cd, #0b367e 54%, #030e2b 100%); }
+.victory-total { background: #f5d078; color: #0d3479; }
+@media (prefers-reduced-motion: reduce) { .opening-sweep, .lockup.animate { animation: none; } }

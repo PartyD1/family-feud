@@ -9,12 +9,9 @@ import { ArchPanel, TitleLockup, at, teamClass } from './parts';
 import { Fit, useLiveCue } from './hooks';
 
 function Opening({ view }: { view: AudienceView }) {
-  const words = ['Everyday Life', 'Made in America', 'Desi Edition', 'Bollywood', 'Family Secrets'];
   return (
     <div className="scene opening">
-      <div className="blackout" />
-      {words.map((w, i) => <div key={w} className="flyby" style={at(1.4 + i * 0.62)}>{w}</div>)}
-      <div className="flash" style={at(4.7)} />
+      <div className="opening-sweep" />
       <TitleLockup title={view.title} tagline={view.tagline} animate />
     </div>
   );

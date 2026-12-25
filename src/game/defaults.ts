@@ -27,7 +27,7 @@ export const FINALE_QUESTIONS = 5;
 export function defaultConfig(): GameConfig {
   return {
     title: 'Parivaar Face-Off',
-    tagline: 'One family. Two teams. Zero mercy.',
+    tagline: 'The whole family is on the board.',
     teams: [
       { name: 'Team Masala', players: ['Player 1', 'Player 2', 'Player 3', 'Player 4', 'Player 5'] },
       { name: 'Team Tadka', players: ['Player 1', 'Player 2', 'Player 3', 'Player 4', 'Player 5'] },

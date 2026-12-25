@@ -24,3 +24,49 @@
   .host dialog { margin: auto; border: 0; border-radius: 1rem; padding: 1.4rem; color: var(--color-cream); background: var(--color-navy); box-shadow: 0 0 0 1px #3a509c, 0 30px 80px #000a; width: min(46rem, 94vw); max-height: 88vh; overflow: auto; }
   .host dialog::backdrop { background: #02061ad0; }
 }
+
+/* Host desk: quieter surfaces, clearer control hierarchy, and more room for answers. */
+.host { background: #f2f5fa; color: #192a46; }
+.host .panel { background: #fff; border: 1px solid #dce4ef; box-shadow: 0 1px 3px #1527420d; border-radius: 14px; padding: 18px; }
+.host .panel-title { color: #233d62; font-size: 1rem; margin-bottom: .7rem; }
+.host .muted { color: #62718a; }
+.host .field { color: #192a46; background: #fff; box-shadow: inset 0 0 0 1px #b9c7da; border-radius: 8px; }
+.host .field:focus { box-shadow: inset 0 0 0 2px #2862af; outline: none; }
+.host .btn { background: #20477e; color: #fff; border-radius: 8px; font-weight: 700; box-shadow: none; }
+.host .btn:hover:not(:disabled) { background: #2a5c9f; }
+.host .btn-gold { background: #efbd52; color: #1e3455; }
+.host .btn-gold:hover:not(:disabled) { background: #f4ca70; }
+.host .btn-quiet { background: #fff; color: #284568; box-shadow: inset 0 0 0 1px #c9d5e4; }
+.host .btn-quiet:hover:not(:disabled) { background: #edf3fa; }
+.host .btn-stop { background: #bd3d49; color: #fff; }
+.host .btn-stop:hover:not(:disabled) { background: #a72e3a; }
+.host .btn-go { background: #147753; color: #fff; }
+.host .btn-go:hover:not(:disabled) { background: #116b4b; }
+.host .btn-a { background: #215ca8; }
+.host .btn-b { background: #a63468; }
+.host .btn:disabled { opacity: .43; }
+.host .key { color: #345071; background: #edf2f8; box-shadow: inset 0 0 0 1px #ced8e5; }
+.host .btn:not(.btn-quiet) .key { color: inherit; background: #0000001c; box-shadow: inset 0 0 0 1px #ffffff55; }
+.host .text-gold { color: #95610a; }
+.host .text-go { color: #147753; }
+.host h1 { font-family: var(--font-ui); color: #173c70; font-size: 1.7rem; font-weight: 800; letter-spacing: -.025em; }
+.host-header { position: sticky; top: 0; z-index: 20; padding: 12px 2px; background: #f2f5faf5; border-bottom: 1px solid #dbe3ee; backdrop-filter: blur(10px); }
+.host-header .btn { min-height: 38px; padding-inline: 10px; font-size: .88rem; }
+.host-header .btn:first-of-type { min-height: 44px; padding-inline: 18px; }
+.host-prompt { background: #edf4ff !important; border-color: #c4d6f0 !important; border-left: 5px solid #3475c1 !important; }
+.host-prompt h2 { color: #173c70; }
+.host-prompt p { color: #475c79 !important; }
+.host-layout { min-width: 0; }
+.host-main { min-width: 0; }
+.host-side .panel { padding: 14px; }
+.host-side .panel h2 { color: #243b5b; }
+.host-side .panel ol .btn { min-height: 30px; border-radius: 6px; }
+.host [data-testid="answers"] li { background: #f5f7fb; border: 1px solid #e2e9f2; border-radius: 8px; }
+.host [data-testid="answers"] li:has(.text-go) { background: #eaf5ef; border-color: #c1e6d1; }
+.host [data-testid="answers"] .btn-go { min-width: 96px; }
+.host-utility .panel { min-width: 0; }
+.host dialog { color: #1c2d49; background: #fff; box-shadow: 0 0 0 1px #d5dfeb, 0 30px 80px #071b3966; }
+.host dialog .field { background: #fff; }
+.host dialog::backdrop { background: #0d1b35b8; }
+@media (max-width: 900px) { .host-utility { grid-template-columns: 1fr !important; } .host-header { position: static; } }
+.host .host-header h1 { color: #173c70; }

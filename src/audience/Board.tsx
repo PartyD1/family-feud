@@ -114,7 +114,7 @@ export function RoundIntro({ view }: { view: AudienceView }) {
   const tiebreaker = r.kind === 'tiebreaker';
   const big = r.multiplier > 1 && !tiebreaker;
   return (
-    <div className="scene round-intro" key={r.key}>
+    <div className={`scene round-intro ${/bollywood/i.test(r.name) ? 'bollywood-intro' : ''}`} key={r.key}>
       <div className="kicker rise" style={at(0.2)}>{tiebreaker ? 'The scores are tied' : `Round ${r.number}`}</div>
       <Fit className="headline slam" max={210} min={90} lines={2} style={{ width: 1700, height: big ? 330 : 420, ...at(0.55) }}>{r.name}</Fit>
       <div className={`multiplier-hero m${Math.min(3, r.multiplier)} ${big ? 'big' : ''}`} style={at(1.2)}>

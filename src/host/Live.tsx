@@ -236,8 +236,8 @@ export function Live() {
   const midRound = !!r && !['roundIntro', 'roundEnd'].includes(game.phase);
 
   return (
-    <div className="mx-auto flex min-h-full max-w-[1700px] flex-col gap-4 p-4">
-      <header className="flex flex-wrap items-center gap-2">
+    <div className="host-live mx-auto flex min-h-full max-w-[1700px] flex-col gap-4 p-4">
+      <header className="host-header flex flex-wrap items-center gap-2">
         <h1 className="mr-auto font-display text-3xl text-gold">{game.config.title}</h1>
         <OpenTvButton online={tvOnline} />
         <button className="btn btn-quiet" disabled={!tvOnline} onClick={() => run('fullscreen')} title="If the browser refuses, double-click the TV window">{tvFullscreen ? 'Exit TV fullscreen' : 'TV fullscreen'} <Key>{keyLabel(k.fullscreen)}</Key></button>
@@ -250,15 +250,15 @@ export function Live() {
 
       {game.paused && <p className="rounded-lg bg-gold px-4 py-2 text-lg font-bold text-night" role="alert">The show is paused and the TV shows a break screen. Press Resume to carry on.</p>}
 
-      <div className="grid flex-1 items-start gap-4 lg:grid-cols-[18rem_minmax(0,1fr)] xl:grid-cols-[18rem_minmax(0,1fr)_19rem]">
-        <div className="space-y-4 max-lg:order-2">
+      <div className="host-layout grid flex-1 items-start gap-4 lg:grid-cols-[16rem_minmax(0,1fr)]">
+        <div className="host-side space-y-4 max-lg:order-2">
           <TeamPanel team={0} />
           <TeamPanel team={1} />
           <TimerPanel />
         </div>
 
-        <main className="space-y-4 max-lg:order-1">
-          <section className="panel flex flex-wrap items-center justify-between gap-4" style={{ background: '#12266b' }}>
+        <main className="host-main space-y-4 max-lg:order-1">
+          <section className="panel host-prompt flex flex-wrap items-center justify-between gap-4">
             <div className="min-w-60 flex-1">
               <h2 className="text-2xl font-bold" data-testid="prompt">{say.title}</h2>
               <p className="text-lg text-[#d5e2ff]">{say.say}</p>
@@ -308,7 +308,7 @@ export function Live() {
           )}
         </main>
 
-        <aside className="space-y-4 max-xl:col-span-full max-xl:grid max-xl:gap-4 max-xl:space-y-0 max-lg:order-3 md:max-xl:grid-cols-3">
+        <aside className="host-utility col-span-full grid items-start gap-4 max-lg:order-3 md:grid-cols-[1.5fr_1fr_1fr]">
           <section className="panel">
             <h2 className="panel-title">Rounds</h2>
             <ol className="space-y-1.5">
