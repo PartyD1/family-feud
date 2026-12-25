@@ -41,6 +41,7 @@ export function openRemoteLink(room: string, onMessage: (m: Message) => void): L
   }, 1000);
   return {
     send: (m) => wire.send({ m }),
+    sendNetwork: () => {},
     close: () => { window.clearInterval(watch); wire.close(); },
   };
 }

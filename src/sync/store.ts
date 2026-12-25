@@ -87,6 +87,7 @@ class HostStore {
   private seen: string[] = [];
   private tvSeenAt = 0;
   private tvSoundAt = 0;
+  private lanTvSoundAt = 0;
   private tvFullscreen = false;
   private displaced = false;
   private lastTick = -1;
@@ -135,14 +136,26 @@ class HostStore {
 
   /** Connects to the TV and starts the clock. Returns a cleanup function. */
   start = () => {
-    this.link = openLink((m) => {
+    this.link = openLink((m, network) => {
       if (m.t === 'claim' && m.host !== this.id) {
         this.displaced = true;
         this.refresh();
       }
       if (this.displaced) return;
+      if (network && (m.t === 'hello' || m.t === 'alive')) {
+        const before = this.tvSound();
+        if (m.t === 'alive') this.lanTvSoundAt = m.audio ? Date.now() : 0;
+        if (this.tvSound() !== before) { stopMusic(); this.refresh(); }
+        this.tellTv({ t: 'volume', level: this.level() });
+      }
       this.onTv(m);
       if (m.t === 'key') this.onRemoteKey?.(m.key);
+    }, (network) => {
+      if (network) {
+        this.link?.send({ t: 'claim', host: this.id });
+        this.publish();
+        this.applySound();
+      }
     });
     this.link.send({ t: 'claim', host: this.id });
     this.wire = openWire<BuzzMessage>(buzzTopic(this.room), this.onPhone, (online) => {
@@ -193,7 +206,10 @@ class HostStore {
   }
 
   private tellTv(m: Message) {
-    if (!this.displaced) this.tvWire?.send({ m, now: Date.now() });
+    if (!this.displaced) {
+      this.tvWire?.send({ m, now: Date.now() });
+      this.link?.sendNetwork(m);
+    }
   }
 
   private view = () => ({ ...toView(this.history.present, this.bank), room: this.room });
@@ -240,7 +256,7 @@ class HostStore {
   }
 
   private tvSound() {
-    return Date.now() - this.tvSoundAt < 4500;
+    return Date.now() - Math.max(this.tvSoundAt, this.lanTvSoundAt) < 4500;
   }
 
   private tick = () => {

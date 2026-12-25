@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { load, save } from './sync/storage';
 
 // SHA-256 of the password. This keeps guests out of the host screens; it is not real security.
@@ -13,8 +13,20 @@ async function hash(text: string) {
 /** Asks once per browser, then remembers. */
 export function Lock({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(() => load<string>(KEY) === PASSWORD_HASH);
+  const [checking, setChecking] = useState(true);
   const [text, setText] = useState('');
   const [wrong, setWrong] = useState(false);
+  useEffect(() => {
+    // npm start checks the password before serving any app files. The old
+    // browser-only gate remains for development and externally hosted copies.
+    void fetch('/api/transport').then(async (response) => {
+      if (response.headers.get('content-type')?.includes('application/json')) {
+        const info = await response.json() as { mode?: string };
+        if (info.mode === 'network') setOpen(true);
+      }
+    }).catch(() => {}).finally(() => setChecking(false));
+  }, []);
+  if (checking) return null;
   if (open) return children;
   return (
     <form className="grid min-h-full place-content-center gap-4 p-6 text-center" onSubmit={async (e) => {

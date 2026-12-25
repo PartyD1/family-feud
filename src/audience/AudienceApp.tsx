@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { audioReady, loadCustomSounds, play, playCue, playTick, setOutput, unlockAudio } from '../audio/sfx';
 import type { AudienceView } from '../game/view';
-import { openLink, VIEW_KEY, type Link } from '../sync/channel';
+import { openLink, VIEW_KEY, type Link, type Message } from '../sync/channel';
 import { openRemoteLink } from '../sync/remote';
-import { load } from '../sync/storage';
+import { load, save } from '../sync/storage';
 import { cleanRoom } from '../buzz/room';
 import { Show } from './Show';
 import { Stage } from './Stage';
@@ -41,6 +41,7 @@ function Display({ room }: { room: string | null }) {
   const [silent, setSilent] = useState(false);
   const link = useRef<Link | null>(null);
   const lastHost = useRef(0);
+  const networkLink = useRef(false);
 
   const toggleFullscreen = useCallback(async () => {
     try {
@@ -59,21 +60,30 @@ function Display({ room }: { room: string | null }) {
       lastHost.current = Date.now();
       setDisconnected(false);
     };
-    const l = (room ? openRemoteLink.bind(null, room) : openLink)((m) => {
-      if (m.t === 'view') { setView(m.view); hostSeen(); }
+    const receive = (m: Message) => {
+      if (m.t === 'view') { setView(m.view); if (!room) save(VIEW_KEY, m.view); hostSeen(); }
       if (m.t === 'hostAlive') hostSeen();
       // Only a host on another computer sends these; in one browser the host plays the sound.
-      if (m.t === 'volume') setOutput(m.level);
-      if (m.t === 'cue') playCue(m.cue);
-      if (m.t === 'tick') playTick(m.urgent);
-      if (m.t === 'sound') play(m.key);
+      if (m.t === 'volume' && !isPreview) setOutput(m.level);
+      if (m.t === 'cue' && !isPreview) playCue(m.cue);
+      if (m.t === 'tick' && !isPreview) playTick(m.urgent);
+      if (m.t === 'sound' && !isPreview) play(m.key);
       if (m.t === 'claim' && !isPreview) l.send({ t: 'hello' });
       if (m.t === 'fullscreen' && !isPreview) void toggleFullscreen();
+    };
+    const l = room ? openRemoteLink(room, receive) : openLink(receive, (network) => {
+      networkLink.current = network;
+      if (network) {
+        void loadCustomSounds();
+        if (navigator.userActivation?.hasBeenActive) wake();
+        if (!isPreview) l.send({ t: 'hello' });
+      }
     });
     link.current = l;
     const alive = () => {
-      if (room) setSilent(!audioReady());
-      l.send({ t: 'alive', fullscreen: !!document.fullscreenElement, audio: !!room && audioReady() });
+      const remoteAudio = !!room || networkLink.current;
+      if (remoteAudio && !isPreview) setSilent(!audioReady());
+      l.send({ t: 'alive', fullscreen: !!document.fullscreenElement, audio: remoteAudio && audioReady() });
     };
     // Unlocking takes a moment to finish, so check again shortly after.
     const wake = () => {
@@ -84,9 +94,9 @@ function Display({ room }: { room: string | null }) {
     if (room) {
       void loadCustomSounds();
       if (navigator.userActivation?.hasBeenActive) wake();
-      window.addEventListener('pointerdown', wake);
-      window.addEventListener('keydown', wake);
     }
+    window.addEventListener('pointerdown', wake);
+    window.addEventListener('keydown', wake);
     if (!isPreview) l.send({ t: 'hello' });
     const beat = isPreview ? null : window.setInterval(alive, 1500);
     const health = isPreview ? null : window.setInterval(() => {
@@ -122,7 +132,7 @@ function Display({ room }: { room: string | null }) {
       <Stage cue={view?.cue ?? null}>
         {view ? <Show view={view} /> : null}
       </Stage>
-      {!isPreview && disconnected && <div className="tv-disconnected" role="status">{room ? `Waiting for the host panel in room ${room}. Check that it is open and online.` : 'Waiting for the host panel. Open this TV display from the host in the same browser and at the same address.'}<JoinRoom /></div>}
+      {!isPreview && disconnected && <div className="tv-disconnected" role="status">{room ? `Waiting for the host panel in room ${room}. Check that it is open and online.` : 'Waiting for the host panel. Check that it is open and on the same local network.'}<JoinRoom /></div>}
       {silent && !disconnected && <div className="tv-hint tv-silent" role="alert">Click anywhere to turn on the sound</div>}
       {!isPreview && hint && <div className="tv-hint">Double-click this screen or press F to go fullscreen</div>}
     </div>

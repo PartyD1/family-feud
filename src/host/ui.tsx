@@ -87,12 +87,26 @@ export function openTv(): boolean {
 
 export function OpenTvButton({ online, big = false }: { online: boolean; big?: boolean }) {
   const [blocked, setBlocked] = useState(false);
+  const [remoteUrls, setRemoteUrls] = useState<string[]>([]);
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!big) return;
+    void fetch('/api/info').then(async (response) => {
+      if (!response.headers.get('content-type')?.includes('application/json')) return;
+      const info = await response.json() as { tvUrls?: string[] };
+      setRemoteUrls(info.tvUrls ?? []);
+    }).catch(() => {});
+  }, [big]);
   return (
     <span className="inline-flex flex-col items-start gap-1">
       <button className={`btn ${online ? 'btn-quiet' : 'btn-gold'} ${big ? 'btn-big' : ''}`} onClick={() => setBlocked(!openTv())}>
         {online ? 'TV connected' : 'Open Audience Display'}
         {online && <i className="h-2.5 w-2.5 rounded-full bg-go" />}
       </button>
+      {remoteUrls.map((url) => <span key={url} className="muted max-w-[24rem] text-sm">
+        Second laptop: <a href={url} className="text-gold underline" target="_blank" rel="noreferrer">{url}</a>{' '}
+        <button type="button" className="text-gold underline" onClick={() => { void navigator.clipboard.writeText(url).then(() => setCopied(true)); }}>{copied ? 'Copied' : 'Copy'}</button>
+      </span>)}
       {blocked && <span className="text-sm text-gold" role="alert">Your browser blocked the window. Allow pop-ups for this page, then try again.</span>}
     </span>
   );

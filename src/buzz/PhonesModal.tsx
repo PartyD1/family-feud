@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { store, useHost } from '../sync/store';
 import { Modal } from '../host/ui';
 import { joinQr, joinUrl, tvUrl } from './link';
@@ -15,6 +16,14 @@ export function PhonesButton({ onClick, big = false }: { onClick: () => void; bi
 
 export function PhonesModal({ onClose }: { onClose: () => void }) {
   const { game, room, phones, buzzOnline } = useHost();
+  const [localTv, setLocalTv] = useState<string | null>(null);
+  useEffect(() => {
+    void fetch('/api/info').then(async (response) => {
+      if (!response.headers.get('content-type')?.includes('application/json')) return;
+      const info = await response.json() as { tvUrls?: string[] };
+      setLocalTv(info.tvUrls?.[0] ?? null);
+    }).catch(() => {});
+  }, []);
   return (
     <Modal title="Phone buzzers" onClose={onClose}>
       <p className="muted mb-4">Scan this with one phone per team, then tap the team’s name. Each team can only have one. You can still choose who buzzed yourself at any time.</p>
@@ -36,8 +45,8 @@ export function PhonesModal({ onClose }: { onClose: () => void }) {
       </div>
       <p className="mt-4 break-all text-sm">{joinUrl(room)}</p>
       <h3 className="mt-5 text-lg font-bold">Audience display on another laptop</h3>
-      <p className="muted">Open this address there and enter the same password. Sound plays from that laptop.</p>
-      <p className="mt-1 break-all text-sm" data-testid="tv-url">{tvUrl(room)}</p>
+      <p className="muted">Open this address there and enter the show password. Sound plays from that laptop after you click the display.</p>
+      <p className="mt-1 break-all text-sm" data-testid="tv-url">{localTv ?? tvUrl(room)}</p>
       {!buzzOnline && <p className="mt-3 text-gold" role="alert">Phone buzzers are offline. Check the internet connection. Choosing who buzzed by hand still works.</p>}
     </Modal>
   );

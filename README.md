@@ -1,24 +1,26 @@
 # Survey Showdown
 
-A television-style survey game show for an Indian-American community gathering. One host runs the show from a private panel on a laptop; everyone else watches the big screen. No phones, accounts, internet or server needed once it is installed.
+A television-style survey game show for an Indian-American community gathering. One host runs the show from a private panel on a laptop; everyone else watches the big screen. The host laptop serves both screens over your local network. The optional phone buzzers use the internet.
 
 ## Start the show
 
-You need [Node.js](https://nodejs.org) 22 or newer. Run one of these commands at a time from this folder. Both use `http://127.0.0.1:5173` so the saved game and TV stay in the same browser session.
+You need [Node.js](https://nodejs.org) 22 or newer. Run these commands on the **host laptop**:
 
 ```bash
 npm install
 npm start
 ```
 
-`npm start` builds the current code and serves the show. `npm run dev` serves source files with live updates while editing. Your browser opens the host panel. Stop one command with **Ctrl+C** before starting the other; the second command will report that port 5173 is in use.
+`npm start` builds the show, then asks for a show password in the terminal. It prints a host dashboard address and one or more audience display addresses. Both screens ask for that same password. Keep this terminal open during the game.
 
-1. Connect the laptop to the TV as an **extended** display, not mirrored, or the room will see the answers.
-2. Click **Open Audience Display** from the host panel, drag that window to the TV, and double-click it to go fullscreen. Keep both windows in the same browser at `127.0.0.1:5173`; a tab opened under `localhost` or another browser will not sync. If nothing opens, allow pop-ups for the page.
+1. Open the printed `http://127.0.0.1:5173/` address on the host laptop and unlock the dashboard.
+2. Put the second laptop and host laptop on the same Wi-Fi or local network. On the second laptop, open the printed `http://<host-IP>:5173/#tv` address and unlock it. The setup page also shows this link and a **Copy** button. Connect that laptop to the TV and double-click the audience display to go fullscreen.
 3. Type in the team and player names, or keep the defaults. You can also edit a team name during the show from its score panel.
 4. Click **Start the show** and press **N** to move forward. The host panel always says what to do next. Its small audience preview mirrors the TV, even when you cannot see the large screen.
 
-Sound plays from the host window, so set the laptop's audio output to the TV. Use Chrome or Edge, and keep both windows in the same browser and profile.
+Click the audience display once to enable sound on the second laptop. Until then, sound plays from the host laptop. Connect the sound-playing laptop to the room's speakers. Phone buzzers still use the internet room code shown under **Phone buzzers**. The shared show password protects both screens on a trusted local network; anyone who knows it can open either screen. The connection uses local HTTP, so use a private Wi-Fi network.
+
+`npm run dev` and `npm run preview` are for editing and checking the site locally. They sync screens within the same browser and use a separate browser-only lock. Use `npm start` for the two-laptop show. Stop one command with **Ctrl+C** before starting another because all three use port 5173.
 
 The opening uses your `intro-family-feud.mp3` file. Your `family-feud-round-win.mp3` file plays when round points are awarded and is reused for the main-game and finale victories. The correct-answer ding, wrong-answer buzzer, and Lightning Finale answer-reveal cue come from the [YES Ding](https://www.myinstants.com/en/instant/family-feud-yes-ding-24818/), [Wrong Answer Buzzer](https://www.myinstants.com/en/instant/family-feud-wrong-answer-buzzer-69882/), and [YOU SAID](https://www.myinstants.com/en/instant/family-feud-you-said-97299/) pages you selected. The separate face-off cue plays when the question appears. **Change of control** is ready for your Fast Money theme file. In **Sound settings**, you can replace any cue with a file from your collection; choices made there stay in that browser.
 
@@ -78,12 +80,12 @@ Questions used in earlier games are held back until fresh ones run out.
 
 ## For developers
 
-React, TypeScript, Tailwind CSS and Vite. No backend.
+React, TypeScript, Tailwind CSS, Vite and a small Node local server.
 
 ```
 src/game/      Pure game logic: state machine, scoring, undo, answer matching, question checks
 src/game/view  What the TV may know. Hidden answers are stripped here
-src/sync/      BroadcastChannel link, localStorage recovery
+src/sync/      Local network link for the show; BroadcastChannel and internet room links
 src/audio/     Bundled answer cues, original effects, and the host's own files
 src/audience/  The TV display, on a fixed 1920×1080 stage scaled to fit
 src/host/      Setup and the live control panel
@@ -94,5 +96,6 @@ Every action goes through one reducer, and `MACHINE` in `src/game/engine.ts` lis
 ```bash
 npm test                          # game rules and question bank
 npx playwright install chromium   # once
-npm run test:e2e                  # both windows in a real browser
+npm run test:e2e                  # local development link in a real browser
+npm run test:lan                  # password and two-laptop local network link
 ```
