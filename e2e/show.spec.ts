@@ -43,6 +43,8 @@ const oneRound = async (host: Page) => {
 test('setup requires two players only when the finale is enabled', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Sound settings' }).click();
+  await expect(page.getByRole('dialog', { name: 'Sound' })).toContainText('Opening music');
+  await expect(page.getByRole('dialog', { name: 'Sound' })).toContainText('Change of control (face-off or pass)');
   await expect(page.getByRole('dialog', { name: 'Sound' })).toContainText('Face-off question reveal');
   await page.getByRole('dialog', { name: 'Sound' }).getByRole('button', { name: 'Close' }).click();
   for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Remove player 1' }).first().click();

@@ -74,7 +74,7 @@ export function SoundModal({ onClose }: { onClose: () => void }) {
           <input type="range" min={0} max={1} step={0.05} className="flex-1 accent-gold" value={prefs.volume} onChange={(e) => store.setPrefs({ volume: Number(e.target.value) })} />
         </label>
       </div>
-      <p className="muted mb-3">Sound plays from this window, so send this computer's audio to the TV. The answer ding, wrong-answer buzzer, and finale “You said” cue use your selected clips. You can replace any cue with your own file.</p>
+      <p className="muted mb-3">Sound plays from this window, so send this computer's audio to the TV. Use Replace beside Opening music and Change of control to choose your recordings. The control cue plays when a team wins the face-off or receives a pass. Your files stay in this browser.</p>
       {error && <p className="mb-3 text-gold" role="alert">{error}</p>}
       <ul className="divide-y divide-line">
         {(Object.keys(SOUND_LABELS) as SoundKey[]).map((key) => (

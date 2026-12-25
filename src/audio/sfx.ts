@@ -5,7 +5,7 @@ import { deleteFile, getFile, listFiles, putFile } from './idb';
 /* Bundled answer cues and original browser cues. The host can replace any cue. */
 
 export const SOUND_LABELS = {
-  theme: 'Opening theme',
+  theme: 'Opening music',
   transition: 'Transition whoosh',
   faceoff: 'Face-off question reveal',
   round: 'Round introduction',
@@ -13,7 +13,7 @@ export const SOUND_LABELS = {
   correct: 'Correct answer',
   top: 'Number-one answer',
   wrong: 'Wrong answer (X)',
-  control: 'Team takes control',
+  control: 'Change of control (face-off or pass)',
   steal: 'Steal announcement',
   award: 'Points awarded',
   tick: 'Countdown tick',
@@ -300,7 +300,7 @@ export function playCue(cue: Cue) {
   switch (cue.type) {
     case 'none': return;
     case 'opening': return play('theme');
-    case 'teamIntro': return play('control');
+    case 'teamIntro': return play('transition');
     case 'roundIntro': return play('round');
     case 'faceoffOpen': return play('faceoff');
     case 'transition': case 'finaleIntro': case 'timerStart': return play('transition');
@@ -312,7 +312,8 @@ export function playCue(cue: Cue) {
     case 'control':
       play(cue.text === 'miss' ? 'wrong' : cue.n === 0 ? 'top' : 'correct');
       return play('control', T.beat);
-    case 'play': case 'pass': return play('control');
+    case 'play': return play('transition');
+    case 'pass': return play('control');
     case 'stealReady': return play('steal');
     case 'stealWin': case 'clear':
       play('correct');
