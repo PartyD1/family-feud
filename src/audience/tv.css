@@ -2,6 +2,7 @@
 
 .tv { position: fixed; inset: 0; overflow: hidden; background: #02061a; cursor: none; user-select: none; }
 .tv-hint { position: fixed; left: 50%; bottom: 5%; transform: translateX(-50%); padding: .6em 1.4em; border-radius: 99px; background: #fff4d9; color: #050b22; font: 600 clamp(16px, 2vw, 32px) var(--font-ui); }
+.tv-disconnected { position: fixed; z-index: 20; left: 50%; bottom: 4%; width: min(90vw, 900px); transform: translateX(-50%); padding: .8em 1.2em; border: 2px solid #ffca68; border-radius: 14px; background: #091638f2; color: #fff4d9; box-shadow: 0 12px 42px #0009; text-align: center; font: 600 clamp(16px, 2vw, 28px) var(--font-ui); line-height: 1.3; }
 .stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; overflow: hidden; background: #040a20; color: #fff8e6; font-family: var(--font-sign); font-weight: 700; line-height: 1; --team: #ffc247; --team-deep: #7a4a07; }
 .stage-content, .scene, .overlay { position: absolute; inset: 0; }
 .team-a { --team: #58b0ff; --team-deep: #0f47b8; }

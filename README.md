@@ -4,18 +4,17 @@ A television-style survey game show for an Indian-American community gathering. 
 
 ## Start the show
 
-You need [Node.js](https://nodejs.org) 22 or newer.
+You need [Node.js](https://nodejs.org) 22 or newer. Run one of these commands at a time from this folder. Both use `http://127.0.0.1:5173` so the saved game and TV stay in the same browser session.
 
 ```bash
 npm install
-npm run build
 npm run preview
 ```
 
-Your browser opens the host panel. (`npm run dev` works too, for editing.)
+`npm run preview` builds the current code and serves that build. `npm run dev` serves source files with live updates while editing. Your browser opens the host panel. Stop one command before starting the other; the second command will report that port 5173 is in use.
 
 1. Connect the laptop to the TV as an **extended** display, not mirrored, or the room will see the answers.
-2. Click **Open Audience Display**, drag that window to the TV, and double-click it to go fullscreen. If nothing opens, allow pop-ups for the page.
+2. Click **Open Audience Display** from the host panel, drag that window to the TV, and double-click it to go fullscreen. Keep both windows in the same browser at `127.0.0.1:5173`; a tab opened under `localhost` or another browser will not sync. If nothing opens, allow pop-ups for the page.
 3. Type in the team and player names, or keep the defaults. You can also edit a team name during the show from its score panel.
 4. Click **Start the show** and press **N** to move forward. The host panel always says what to do next. Its small audience preview mirrors the TV, even when you cannot see the large screen.
 

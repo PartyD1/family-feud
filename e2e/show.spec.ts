@@ -21,7 +21,7 @@ class Show {
   async key(...keys: string[]) { for (const k of keys) await this.host.keyboard.press(k); }
   state(): Promise<GameState> { return this.host.evaluate(() => JSON.parse(localStorage.getItem('parivaar.game')!).present); }
   async question() { return byId.get((await this.state()).round!.questionId)!; }
-  async toFaceoff() { await this.key('n', 'n', 'n', 'n', 'n', 'n'); await expect(this.tv.locator('.tiles')).toBeVisible(); }
+  async toFaceoff() { await this.key('n', 'n', 'n', 'n', 'n'); await expect(this.tv.locator('.tiles')).toBeVisible(); }
   async play() { await this.host.getByRole('button', { name: 'Play', exact: true }).click(); }
   async clear() { const n = (await this.question()).answers.length; for (let i = 2; i <= n; i++) await this.key(String(i)); }
   async say(text: string) { const box = this.host.getByLabel("Player's answer"); await box.fill(text); await box.press('Enter'); }
@@ -93,8 +93,8 @@ test('face-off, play, three strikes and a steal stay in step on both screens', a
 
 test('a face-off buzz is unavailable until the question is on the TV', async ({ context, page }) => {
   const show = await Show.open(context, page);
-  await show.key('n', 'n', 'n', 'n', 'n');
-  await expect(show.host.getByTestId('next')).toContainText('Show the question');
+  await show.key('n', 'n', 'n', 'n');
+  await expect(show.host.getByTestId('next')).toContainText('Show the question and start the face-off');
   await expect(show.host.getByRole('button', { name: /buzzed/ })).toHaveCount(0);
   await expect(show.tv.locator('.question')).toHaveCount(0);
   const before = await show.state();
@@ -103,8 +103,24 @@ test('a face-off buzz is unavailable until the question is on the TV', async ({ 
   await expect(show.host.getByRole('button', { name: /Start/ }).last()).toBeDisabled();
   await show.key('n');
   await expect(show.tv.locator('.question')).toHaveText((await show.question()).question);
+  await expect(show.tv.locator('.tile:not(.blank)')).toHaveCount((await show.question()).answers.length);
   await show.host.getByRole('button', { name: /buzzed/ }).first().click();
   expect((await show.state()).round!.faceoff.step).toBe('first');
+  await show.host.getByRole('button', { name: 'Reveal answer 1' }).click();
+  await expect(show.host.getByTestId('prompt')).toContainText('wins the face-off');
+  await show.play();
+  await show.key('2');
+  await expect(show.tv.locator('.tile.open')).toHaveCount(2);
+  await expect(show.tv.locator('.podium.team-a.active')).toBeVisible();
+});
+
+test('an orphan TV says it is disconnected and reconnects to a host on the same origin', async ({ context, page }) => {
+  await page.goto('/#tv');
+  await expect(page.getByRole('status')).toContainText('Waiting for the host panel', { timeout: 7000 });
+  const host = await context.newPage();
+  await host.goto('/');
+  await expect(page.getByRole('status')).toHaveCount(0);
+  await expect(host.getByRole('button', { name: 'TV connected' })).toBeVisible();
 });
 
 test('the TV never receives hidden answers', async ({ context, page }) => {

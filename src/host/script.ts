@@ -26,7 +26,7 @@ export function prompt(state: GameState, question: Question | null): Prompt {
     case 'roundIntro': return {
       title: r!.kind === 'tiebreaker' ? 'Sudden-death tiebreaker' : `Round ${r!.index + 1}: ${r!.cfg.name}`,
       say: r!.kind === 'tiebreaker' ? 'Only the number-one answer counts. Whoever gives it wins the game.' : 'Announce the round and call up the face-off players.',
-      next: 'Bring up the face-off',
+      next: 'Show the question and start the face-off',
     };
     case 'faceoff': {
       const fo = r!.faceoff;

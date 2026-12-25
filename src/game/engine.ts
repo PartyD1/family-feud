@@ -388,7 +388,7 @@ export function reduce(state: GameState, action: Action, ctx: Context): GameStat
           if (state.teamIntro === 0) return { ...state, teamIntro: 1, cue: cue('teamIntro', { team: 1 }) };
           return startRound(state, 0);
         case 'roundIntro':
-          return { ...state, phase: 'faceoff', cue: cue('transition') };
+          return { ...state, phase: 'faceoff', round: { ...round!, faceoff: { ...round!.faceoff, step: 'open' } }, cue: cue('faceoffOpen') };
         case 'faceoff':
           if (round?.faceoff.step !== 'ready') return state;
           return { ...state, round: { ...round, faceoff: { ...round.faceoff, step: 'open' } }, cue: cue('faceoffOpen') };
@@ -595,7 +595,12 @@ export function reduce(state: GameState, action: Action, ctx: Context): GameStat
         plan: round.kind === 'standard' ? setAt(state.plan, round.index, q.id) : state.plan,
       };
       const rebuilt = buildRound(base, round.index, round.kind, round.cfg, q.id);
-      return state.phase === 'roundIntro' ? { ...rebuilt, cue: cue('none') } : { ...rebuilt, phase: 'faceoff', cue: cue('transition') };
+      return state.phase === 'roundIntro' ? { ...rebuilt, cue: cue('none') } : {
+        ...rebuilt,
+        phase: 'faceoff',
+        round: { ...rebuilt.round!, faceoff: { ...rebuilt.round!.faceoff, step: 'open' } },
+        cue: cue('faceoffOpen'),
+      };
     }
 
     case 'VOID_ROUND':

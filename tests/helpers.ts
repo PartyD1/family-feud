@@ -38,12 +38,12 @@ export class Game {
   redo() { this.h = redo(this.h, this.now); return this; }
 
   /** Standby → opening → both teams → round intro → face-off with the question up. */
-  toFaceoff() { return this.next(6); }
+  toFaceoff() { return this.next(5); }
   /** Team wins the face-off with the top answer and plays. */
   play(team: 0 | 1 = 0) { return this.do({ type: 'BUZZ', team }).reveal(0).do({ type: 'CHOOSE', choice: 'play' }); }
   /** Plays a whole round so that `team` clears the board, then moves on. */
   sweep(team: 0 | 1) {
-    if (this.s.phase === 'roundIntro') this.next(2);
+    if (this.s.phase === 'roundIntro') this.next();
     this.play(team);
     for (let i = 1; i < this.q.answers.length; i++) this.reveal(i);
     return this.next();

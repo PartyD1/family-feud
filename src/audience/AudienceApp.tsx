@@ -10,7 +10,9 @@ export default function AudienceApp() {
   const isPreview = window.location.hash.startsWith('#tv-preview');
   const [view, setView] = useState<AudienceView | null>(() => load<AudienceView>(VIEW_KEY));
   const [hint, setHint] = useState(false);
+  const [disconnected, setDisconnected] = useState(false);
   const link = useRef<Link | null>(null);
+  const lastHost = useRef(0);
 
   const toggleFullscreen = useCallback(async () => {
     try {
@@ -24,8 +26,14 @@ export default function AudienceApp() {
   }, []);
 
   useEffect(() => {
+    const startedAt = Date.now();
+    const hostSeen = () => {
+      lastHost.current = Date.now();
+      setDisconnected(false);
+    };
     const l = openLink((m) => {
-      if (m.t === 'view') setView(m.view);
+      if (m.t === 'view') { setView(m.view); hostSeen(); }
+      if (m.t === 'hostAlive') hostSeen();
       if (m.t === 'claim' && !isPreview) l.send({ t: 'hello' });
       if (m.t === 'fullscreen' && !isPreview) void toggleFullscreen();
     });
@@ -33,6 +41,9 @@ export default function AudienceApp() {
     const alive = () => l.send({ t: 'alive', fullscreen: !!document.fullscreenElement });
     if (!isPreview) l.send({ t: 'hello' });
     const beat = isPreview ? null : window.setInterval(alive, 1500);
+    const health = isPreview ? null : window.setInterval(() => {
+      setDisconnected(Date.now() - Math.max(lastHost.current, startedAt) > 4500);
+    }, 1000);
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
       if (e.key.toLowerCase() === 'f') void toggleFullscreen();
@@ -45,6 +56,7 @@ export default function AudienceApp() {
     }
     return () => {
       if (beat !== null) window.clearInterval(beat);
+      if (health !== null) window.clearInterval(health);
       document.removeEventListener('fullscreenchange', alive);
       window.removeEventListener('keydown', onKey);
       l.close();
@@ -60,6 +72,7 @@ export default function AudienceApp() {
       <Stage cue={view?.cue ?? null}>
         {view ? <Show view={view} /> : null}
       </Stage>
+      {!isPreview && disconnected && <div className="tv-disconnected" role="status">Waiting for the host panel. Open this TV display from the host in the same browser and at the same address.</div>}
       {!isPreview && hint && <div className="tv-hint">Double-click this screen or press F to go fullscreen</div>}
     </div>
   );

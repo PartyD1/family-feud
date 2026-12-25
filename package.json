@@ -5,9 +5,9 @@
   "type": "module",
   "description": "A television-style community survey game show with a private host panel and a synchronized TV display.",
   "scripts": {
-    "dev": "vite --open",
+    "dev": "vite --host 127.0.0.1 --port 5173 --strictPort --open",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview --open",
+    "preview": "npm run build && vite preview --host 127.0.0.1 --port 5173 --strictPort --open",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",

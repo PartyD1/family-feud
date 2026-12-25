@@ -10,9 +10,10 @@ describe('opening', () => {
   it('walks from standby to the first face-off', () => {
     const g = new Game();
     const seen: Phase[] = [g.s.phase];
-    for (let i = 0; i < 6; i++) seen.push(g.next().s.phase);
-    expect(seen).toEqual(['standby', 'opening', 'teams', 'teams', 'roundIntro', 'faceoff', 'faceoff']);
+    for (let i = 0; i < 5; i++) seen.push(g.next().s.phase);
+    expect(seen).toEqual(['standby', 'opening', 'teams', 'teams', 'roundIntro', 'faceoff']);
     expect(g.r.faceoff.step).toBe('open');
+    expect(g.view.round!.question).toBe(g.q.question);
   });
   it('draws distinct questions for every round and the finale', () => {
     for (let seed = 0; seed < 60; seed++) {
@@ -40,8 +41,8 @@ describe('opening', () => {
 
 describe('face-off', () => {
   it('waits until the question is shown before accepting a buzz or starting the clock', () => {
-    const g = new Game().next(5);
-    expect(g.s.phase).toBe('faceoff');
+    const g = new Game().next(4);
+    expect(g.s.phase).toBe('roundIntro');
     expect(g.r.faceoff.step).toBe('ready');
     expect(g.view.round!.question).toBeNull();
     for (const action of [

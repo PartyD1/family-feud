@@ -122,6 +122,7 @@ class HostStore {
       if (m.t === 'hello' || m.t === 'alive') {
         const wasOnline = this.tvOnline();
         this.tvSeenAt = Date.now();
+        this.link?.send({ t: 'hostAlive' });
         if (m.t === 'alive' && m.fullscreen !== this.tvFullscreen) {
           this.tvFullscreen = m.fullscreen;
           this.refresh();

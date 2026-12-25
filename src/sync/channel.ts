@@ -10,6 +10,8 @@ export type Message =
   | { t: 'hello' }
   /** TV → host: still here. */
   | { t: 'alive'; fullscreen: boolean }
+  /** Host → TV: the host is still connected. */
+  | { t: 'hostAlive' }
   /** TV → host: a key was pressed while the TV window had focus. */
   | { t: 'key'; key: string }
   /** Host → TV: try to toggle fullscreen. */
