@@ -56,7 +56,7 @@ function AudiencePreview() {
 }
 
 function TeamPanel({ team }: { team: TeamId }) {
-  const { game } = useHost();
+  const { game, phones } = useHost();
   const cfg = game.config.teams[team];
   const up = currentPlayer(game);
   const active = up?.team === team;
@@ -78,7 +78,7 @@ function TeamPanel({ team }: { team: TeamId }) {
     setCustom('');
   };
   return (
-    <section className="panel" style={{ boxShadow: `inset 0 4px 0 ${team === 0 ? '#58b0ff' : '#ff5a9d'}, inset 0 0 0 ${active ? '3px var(--color-gold)' : '1px var(--color-line)'}` }}>
+    <section className={`panel team-card ${team === 0 ? 'a' : 'b'} ${active ? 'up' : ''}`}>
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           {editingName ? (
@@ -93,21 +93,24 @@ function TeamPanel({ team }: { team: TeamId }) {
               <button className="team-rename" type="button" aria-label={`Edit name for ${cfg.name}`} onClick={() => { setNameDraft(cfg.name); setEditingName(true); }}>Edit</button>
             </div>
           )}
-          <p className={`text-sm ${active ? 'text-gold' : 'muted'}`}>{active ? 'Active now' : 'Waiting'}</p>
+          <p className={`flex items-center gap-1.5 text-sm ${active ? 'font-semibold' : 'muted'}`}>
+            <i className={`h-2 w-2 flex-none rounded-full ${phones[team] ? 'bg-go' : 'bg-[#5267b0]'}`} />
+            {active ? 'Answering now' : phones[team] ? 'Buzzer ready' : 'No phone yet'}
+          </p>
         </div>
-        <span className="font-sign text-5xl font-bold leading-none tabular-nums" data-testid={`score-${team}`}>{game.scores[team]}</span>
+        <span className="score-box font-sign text-5xl font-bold leading-none tabular-nums" data-testid={`score-${team}`}>{game.scores[team]}</span>
       </div>
       <ol className="mt-2 flex flex-wrap gap-1.5">
         {cfg.players.map((p, i) => (
           <li key={i}>
-            <button className={`btn min-h-8 px-2 py-0.5 text-sm ${current === i ? 'btn-gold' : 'btn-quiet'}`} disabled={!editable} title="Make this the current player"
+            <button className={`player ${current === i ? 'on' : ''}`} disabled={!editable} title="Make this the current player"
               onClick={() => act(picksRep ? { type: 'SET_REP', team, index: i } : { type: 'SET_PLAYER', team, index: i })}>{p}</button>
           </li>
         ))}
       </ol>
       <div className="mt-3 flex gap-1.5">
-        {[-10, -5, 5, 10].map((d) => <button key={d} className="btn btn-quiet flex-1 px-1 text-sm" aria-label={`${cfg.name} ${d > 0 ? 'plus' : 'minus'} ${Math.abs(d)}`} onClick={() => act({ type: 'ADJUST_SCORE', team, delta: d })}>{d > 0 ? `+${d}` : `−${-d}`}</button>)}
-        <input className="field w-16 px-2 text-center text-sm" placeholder="±" inputMode="numeric" aria-label={`Adjust ${cfg.name} by`} value={custom} onChange={(e) => setCustom(e.target.value)} onBlur={applyCustom} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
+        {[-10, -5, 5, 10].map((d) => <button key={d} className="btn btn-quiet min-h-9 flex-1 px-1 text-sm" aria-label={`${cfg.name} ${d > 0 ? 'plus' : 'minus'} ${Math.abs(d)}`} onClick={() => act({ type: 'ADJUST_SCORE', team, delta: d })}>{d > 0 ? `+${d}` : `−${-d}`}</button>)}
+        <input className="field min-h-9 w-14 px-1 text-center text-sm" placeholder="±" inputMode="numeric" aria-label={`Adjust ${cfg.name} by`} value={custom} onChange={(e) => setCustom(e.target.value)} onBlur={applyCustom} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
       </div>
     </section>
   );
@@ -169,20 +172,20 @@ function AnswerPanel({ question, search }: { question: Question; search: React.R
         <button className="btn btn-quiet btn-big" disabled={!canUndo} onClick={store.undo}>{undoLabel} <Key>{keyLabel(prefs.shortcuts.undo)}</Key></button>
       </div>
       <p className={`mb-3 min-h-6 ${sure && !r.revealed[top.index] ? 'text-go' : guess.trim() ? 'text-gold' : 'muted'}`} role="status">{verdict}</p>
-      <ol className="space-y-1.5" data-testid="answers">
+      <ol className="grid gap-2 xl:grid-cols-2" data-testid="answers">
         {question.answers.map((a, i) => {
           const open = r.revealed[i];
           const m = scoreOf(i);
           const outOfPlay = tiebreaker && i >= answersInPlay(r);
           return (
-            <li key={i} className={`flex items-center gap-3 rounded-lg px-3 py-2 ${open ? 'bg-[#123a2b]' : 'bg-night'} ${m && m === top ? 'outline-2 outline-gold' : ''} ${outOfPlay ? 'opacity-45' : ''}`}>
-              <Key>{String(i + 1)}</Key>
+            <li key={i} className={`answer ${open ? 'open' : ''} ${m && m === top ? 'outline-2 outline-gold' : ''} ${outOfPlay ? 'opacity-45' : ''}`}>
+              <span className="rank">{i + 1}</span>
               <div className="min-w-0 flex-1">
                 <p className="text-lg font-bold leading-tight">{a.text}{open && <span className="ml-2 text-sm font-semibold text-go">{r.late[i] ? 'Shown' : 'Found'}</span>}</p>
                 <p className="muted text-sm leading-snug">{a.synonyms.join(', ')}</p>
               </div>
               <span className="font-sign text-3xl font-bold tabular-nums text-gold">{a.points}</span>
-              <button className="btn btn-go w-28" aria-label={`Reveal answer ${i + 1}`} disabled={!live || open || outOfPlay} onClick={() => accept(i)}>{open ? 'On board' : 'Reveal'}</button>
+              <button className={`btn w-24 flex-none px-2 ${live && !open ? 'btn-go' : 'btn-quiet'}`} aria-label={`Reveal answer ${i + 1}`} disabled={!live || open || outOfPlay} onClick={() => accept(i)}>{open ? 'On board' : 'Reveal'}</button>
             </li>
           );
         })}
@@ -201,8 +204,9 @@ function PhaseControls({ run }: { run: (id: ShortcutId) => void }) {
     return (
       <div className="grid gap-3 sm:grid-cols-2">
         {([0, 1] as const).map((t) => (
-          <button key={t} className={`btn btn-big ${t === 0 ? 'btn-a' : 'btn-b'}`} disabled={game.paused} onClick={() => act({ type: 'BUZZ', team: t })}>
-            {playerName(game, t, r.faceoff.reps[t])} buzzed <Key>{keyLabel(t === 0 ? k.teamA : k.teamB)}</Key>
+          <button key={t} className={`buzz-choice ${t === 0 ? 'a' : 'b'}`} disabled={game.paused} onClick={() => act({ type: 'BUZZ', team: t })}>
+            <span className="font-semibold">{game.config.teams[t].name}</span>
+            <span className="flex w-full items-center justify-between gap-3 text-2xl font-bold">{playerName(game, t, r.faceoff.reps[t])} buzzed <Key>{keyLabel(t === 0 ? k.teamA : k.teamB)}</Key></span>
           </button>
         ))}
       </div>
@@ -234,6 +238,9 @@ export function Live() {
   const say = prompt(game, question);
   const act = store.dispatch;
   const k = prefs.shortcuts;
+
+  // Setup is a long page; begin the show at the top.
+  useEffect(() => { window.scrollTo(0, 0); }, []);
 
   const run = useCallback((id: ShortcutId) => {
     const g = store.getSnapshot().game;
@@ -285,7 +292,7 @@ export function Live() {
   return (
     <div className="host-live mx-auto flex min-h-full max-w-[1700px] flex-col gap-4 p-4">
       <header className="host-header flex flex-wrap items-center gap-2">
-        <h1 className="mr-auto font-display text-3xl text-gold">{game.config.title}</h1>
+        <h1 className="show-title mr-auto text-4xl">{game.config.title}</h1>
         <OpenTvButton online={tvOnline} />
         <PhonesButton onClick={() => setDialog('phones')} />
         <button className="btn btn-quiet" disabled={!tvOnline} onClick={() => run('fullscreen')} title="If the browser refuses, double-click the TV window">{tvFullscreen ? 'Exit TV fullscreen' : 'TV fullscreen'} <Key>{keyLabel(k.fullscreen)}</Key></button>
@@ -299,18 +306,18 @@ export function Live() {
       {game.paused && <p className="rounded-lg bg-gold px-4 py-2 text-lg font-bold text-night" role="alert">The show is paused and the TV shows a break screen. Press Resume to carry on.</p>}
 
       <div className="host-layout grid items-start gap-4 lg:grid-cols-[16rem_minmax(0,1fr)]">
-        <div className="host-side space-y-4 max-lg:order-2">
+        <div className="host-side space-y-3 max-lg:order-2">
           <AudiencePreview />
+          <TimerPanel />
           <TeamPanel team={0} />
           <TeamPanel team={1} />
-          <TimerPanel />
         </div>
 
         <main className="host-main space-y-4 max-lg:order-1">
           <section className="panel host-prompt flex flex-wrap items-center justify-between gap-4">
             <div className="min-w-60 flex-1">
               <h2 className="text-2xl font-bold" data-testid="prompt">{say.title}</h2>
-              <p className="text-lg text-[#d5e2ff]">{say.say}</p>
+              <p className="text-lg text-[#dbe6ff]">{say.say}</p>
             </div>
             {say.next && <button className="btn btn-gold btn-big" data-testid="next" disabled={game.paused} onClick={() => run('next')}>{say.next} <Key>{keyLabel(k.next)}</Key></button>}
             {game.phase === 'end' && (
@@ -337,7 +344,7 @@ export function Live() {
                       <div className="flex gap-1" data-testid="strikes" data-count={r.strikes}>
                         {[1, 2, 3].map((n) => (
                           <button key={n} disabled={!can(game, 'SET_STRIKES') || n === 3} title={n === 3 ? 'The third strike comes from a wrong answer' : 'Correct the strike count'} onClick={() => act({ type: 'SET_STRIKES', strikes: r.strikes === n ? n - 1 : n })}
-                            className={`grid h-9 w-9 cursor-pointer place-items-center rounded-md text-xl font-bold ${r.strikes >= n ? 'bg-stop text-white' : 'bg-night text-[#4a62b5]'}`} aria-label={`Strike ${n}`}>✕</button>
+                            className={`strike ${r.strikes >= n ? 'on' : ''}`} aria-label={`Strike ${n}`}>✕</button>
                         ))}
                       </div>
                     </div>

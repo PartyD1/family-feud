@@ -50,9 +50,9 @@ function TeamEditor({ team, index, onChange }: { team: TeamConfig; index: 0 | 1;
     requestAnimationFrame(() => list.current?.querySelector<HTMLInputElement>('li:last-child input')?.focus());
   };
   return (
-    <div className="panel" style={{ boxShadow: `inset 0 4px 0 ${index === 0 ? '#58b0ff' : '#ff5a9d'}, inset 0 0 0 1px var(--color-line)` }}>
+    <div className={`panel team-card ${index === 0 ? 'a' : 'b'}`}>
       <label className="block">
-        <span className="mb-1 block text-sm font-semibold">Team {index + 1} name</span>
+        <span className="mb-1 block font-bold text-(--tint)">Team {index + 1} name</span>
         <input className="field text-lg font-bold" maxLength={28} value={team.name} onChange={(e) => onChange({ ...team, name: e.target.value })} />
       </label>
       <p className="muted mb-2 mt-4 text-sm">Players, in face-off order. The first is captain and gives the steal answer.</p>
@@ -150,7 +150,7 @@ export function Setup() {
     <div className="mx-auto max-w-6xl px-4 pb-28 pt-8">
       <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-5xl text-gold">{c.title || 'Your show'}</h1>
+          <h1 className="show-title text-6xl">{c.title || 'Your show'}</h1>
           <p className="muted mt-1 text-lg">Set up the show here. Only you see this window; the TV gets its own.</p>
         </div>
         <span className="flex flex-wrap items-start gap-2">
@@ -165,7 +165,7 @@ export function Setup() {
 
         <section className="panel lg:col-span-2">
           <h2 className="panel-title">Rounds</h2>
-          <div className="mb-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mb-4 flex flex-wrap gap-x-10 gap-y-4">
             <Choice label="The game ends" value={c.mode} onChange={(mode) => update({ mode })} options={[{ value: 'rounds', label: 'After all rounds' }, { value: 'target', label: 'At a target score' }]} />
             {c.mode === 'target' && <NumberField label="Target score" value={c.targetScore} min={50} max={5000} onChange={(targetScore) => update({ targetScore })} />}
             <NumberField label="Number of rounds" value={c.rounds.length} min={1} max={MAX_ROUNDS} onChange={setRoundCount} />
@@ -173,7 +173,7 @@ export function Setup() {
           </div>
           <ol className="space-y-2">
             {c.rounds.map((r, i) => (
-              <li key={i} className="grid items-center gap-2 rounded-lg bg-night p-2 sm:grid-cols-[2rem_1fr_12rem_9rem_auto]">
+              <li key={i} className="grid items-center gap-2 rounded-xl bg-(--raised) p-2 sm:grid-cols-[2rem_1fr_12rem_9rem_auto]">
                 <span className="muted text-center font-bold">{i + 1}</span>
                 <input className="field" aria-label={`Round ${i + 1} name`} maxLength={28} value={r.name} onChange={(e) => setRound(i, { name: e.target.value })} />
                 <select className="field" aria-label={`Round ${i + 1} category`} value={r.category} onChange={(e) => setRound(i, { category: e.target.value as RoundConfig['category'], questionId: undefined })}>
@@ -238,7 +238,7 @@ export function Setup() {
             <div className="flex flex-wrap gap-2">
               {ALL_CATEGORIES.map((x: Category) => {
                 const on = c.categories.includes(x);
-                return <button key={x} aria-pressed={on} className={`btn ${on ? 'btn-gold' : 'btn-quiet'}`} onClick={() => update({ categories: on ? c.categories.filter((y) => y !== x) : [...c.categories, x] })}>{CATEGORY_LABEL[x]}</button>;
+                return <button key={x} aria-pressed={on} className={`btn ${on ? '' : 'btn-quiet muted'}`} onClick={() => update({ categories: on ? c.categories.filter((y) => y !== x) : [...c.categories, x] })}>{CATEGORY_LABEL[x]}</button>;
               })}
             </div>
           </fieldset>
@@ -248,7 +248,7 @@ export function Setup() {
         <BankPanel />
       </div>
 
-      <footer className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-night/95">
+      <footer className="fixed inset-x-0 bottom-0 z-10 border-t border-(--edge) bg-[#070e2af5]">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <div role="status" className={issues.length ? 'text-gold' : 'muted'}>{issues[0] ?? (tvOnline ? 'Everything is ready.' : 'Ready. Open the audience display and drag it to the TV.')}</div>
           <div className="flex gap-2">

@@ -53,7 +53,7 @@ export function NumberField({ label, value, min, max, step = 1, suffix, onChange
   };
   return (
     <label className="block">
-      <span className="mb-1 block text-sm font-semibold">{label}</span>
+      <span className="muted mb-1 block text-sm font-semibold">{label}</span>
       <span className="flex items-center gap-2">
         <input className="field" type="number" inputMode="numeric" min={min} max={max} step={step} value={text}
           onChange={(e) => setText(e.target.value)} onBlur={commit} onKeyDown={(e) => e.key === 'Enter' && commit()} />
@@ -68,11 +68,10 @@ export function Choice<T extends string>({ label, value, options, onChange }: {
 }) {
   return (
     <fieldset>
-      <legend className="mb-1 text-sm font-semibold">{label}</legend>
-      <div className="flex flex-wrap gap-2">
+      <legend className="muted mb-1 text-sm font-semibold">{label}</legend>
+      <div className="segmented">
         {options.map((o) => (
-          <button key={o.value} type="button" aria-pressed={value === o.value} onClick={() => onChange(o.value)}
-            className={`btn ${value === o.value ? 'btn-gold' : 'btn-quiet'}`}>{o.label}</button>
+          <button key={o.value} type="button" aria-pressed={value === o.value} onClick={() => onChange(o.value)}>{o.label}</button>
         ))}
       </div>
     </fieldset>
