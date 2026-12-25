@@ -55,6 +55,23 @@ test('setup requires two players only when the finale is enabled', async ({ page
   await expect(page.getByRole('button', { name: 'Start the show' })).toBeEnabled();
 });
 
+test('the supplied opening and round-win recordings are bundled and decodable', async ({ page }) => {
+  await page.goto('/');
+  const durations = await page.evaluate(async () => {
+    const audio = new AudioContext();
+    const files = ['intro.mp3', 'round-win.mp3'];
+    const decoded = await Promise.all(files.map(async (file) => {
+      const response = await fetch(`/sounds/${file}`);
+      if (!response.ok) throw new Error(`${file}: ${response.status}`);
+      return audio.decodeAudioData(await response.arrayBuffer());
+    }));
+    await audio.close();
+    return decoded.map((buffer) => buffer.duration);
+  });
+  expect(durations[0]).toBeGreaterThan(28);
+  expect(durations[1]).toBeGreaterThan(7);
+});
+
 test('face-off, play, three strikes and a steal stay in step on both screens', async ({ context, page }) => {
   const show = await Show.open(context, page);
   await expect(show.tv.getByText('Survey Showdown')).toBeVisible();

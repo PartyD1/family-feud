@@ -20,7 +20,7 @@ npm start
 
 Sound plays from the host window, so set the laptop's audio output to the TV. Use Chrome or Edge, and keep both windows in the same browser and profile.
 
-The bundled correct-answer ding, wrong-answer buzzer, and Lightning Finale answer-reveal cue come from the [YES Ding](https://www.myinstants.com/en/instant/family-feud-yes-ding-24818/), [Wrong Answer Buzzer](https://www.myinstants.com/en/instant/family-feud-wrong-answer-buzzer-69882/), and [YOU SAID](https://www.myinstants.com/en/instant/family-feud-you-said-97299/) pages you selected. In **Sound settings**, use **Replace** beside **Opening music** and **Change of control** to select files from your collection. The opening plays at the title sequence; control music plays when a team wins the face-off or receives a pass. Files chosen there stay in that browser. The separate face-off cue plays when the question appears.
+The opening uses your `intro-family-feud.mp3` file. Your `family-feud-round-win.mp3` file plays when round points are awarded and is reused for the main-game and finale victories. The correct-answer ding, wrong-answer buzzer, and Lightning Finale answer-reveal cue come from the [YES Ding](https://www.myinstants.com/en/instant/family-feud-yes-ding-24818/), [Wrong Answer Buzzer](https://www.myinstants.com/en/instant/family-feud-wrong-answer-buzzer-69882/), and [YOU SAID](https://www.myinstants.com/en/instant/family-feud-you-said-97299/) pages you selected. The separate face-off cue plays when the question appears. **Change of control** is ready for your Fast Money theme file. In **Sound settings**, you can replace any cue with a file from your collection; choices made there stay in that browser.
 
 ## How a round works
 

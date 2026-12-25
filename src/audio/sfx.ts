@@ -25,6 +25,7 @@ export const SOUND_LABELS = {
   lose: 'Finale falls short',
 } as const;
 export type SoundKey = keyof typeof SOUND_LABELS;
+const MUSIC_KEYS: ReadonlySet<SoundKey> = new Set(['theme', 'control', 'award', 'celebrate']);
 
 let ctx: AudioContext | null = null;
 let master: GainNode;
@@ -33,6 +34,7 @@ let level = 0.8;
 const custom = new Map<SoundKey, AudioBuffer>();
 const bundled = new Map<SoundKey, AudioBuffer>();
 let bundledReady: Promise<void> | null = null;
+let musicSource: AudioBufferSourceNode | null = null;
 
 function loadBundledSounds(): Promise<void> {
   if (bundledReady) return bundledReady;
@@ -40,6 +42,7 @@ function loadBundledSounds(): Promise<void> {
     ['theme', 'intro.mp3'],
     ['control', 'control.mp3'],
     ['award', 'round-win.mp3'],
+    ['celebrate', 'round-win.mp3'],
     ['correct', 'correct.mp3'],
     ['top', 'correct.mp3'],
     ['wrong', 'wrong.mp3'],
@@ -277,6 +280,13 @@ const SYNTH: Record<SoundKey, (t: number, soft?: boolean) => void> = {
   },
 };
 
+function stopMusic() {
+  if (!musicSource) return;
+  try { musicSource.stop(); } catch { /* The source may have already ended. */ }
+  musicSource.disconnect();
+  musicSource = null;
+}
+
 export function play(key: SoundKey, delay = 0, soft = false) {
   if (level === 0 && !ctx) return;
   const a = audio();
@@ -286,6 +296,7 @@ export function play(key: SoundKey, delay = 0, soft = false) {
     if (!navigator.userActivation?.hasBeenActive) return;
   }
   const t = a.currentTime + 0.02 + delay;
+  if (MUSIC_KEYS.has(key)) stopMusic();
   const buffer = custom.get(key) ?? bundled.get(key);
   if (!buffer) {
     SYNTH[key](t, soft);
@@ -294,6 +305,10 @@ export function play(key: SoundKey, delay = 0, soft = false) {
   const src = a.createBufferSource();
   src.buffer = buffer;
   src.connect(master);
+  if (MUSIC_KEYS.has(key)) {
+    musicSource = src;
+    src.onended = () => { if (musicSource === src) musicSource = null; };
+  }
   src.start(t);
 }
 
@@ -303,10 +318,11 @@ export function playCue(cue: Cue) {
   switch (cue.type) {
     case 'none': return;
     case 'opening': return play('theme');
-    case 'teamIntro': return play('transition');
-    case 'roundIntro': return play('round');
-    case 'faceoffOpen': return play('faceoff');
-    case 'transition': case 'finaleIntro': case 'timerStart': return play('transition');
+    case 'teamIntro': stopMusic(); return play('transition');
+    case 'roundIntro': stopMusic(); return play('round');
+    case 'faceoffOpen': stopMusic(); return play('faceoff');
+    case 'transition': case 'finaleIntro': stopMusic(); return play('transition');
+    case 'timerStart': return play('transition');
     case 'buzz': return play('buzzer');
     case 'correct': return play('correct');
     case 'topAnswer': return play('top');
