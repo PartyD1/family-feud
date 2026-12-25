@@ -15,7 +15,7 @@ export const SOUND_LABELS = {
   wrong: 'Wrong answer (X)',
   control: 'Change of control (face-off or pass)',
   steal: 'Steal announcement',
-  award: 'Points awarded',
+  award: 'Round win / points awarded',
   tick: 'Countdown tick',
   timeup: "Time's up",
   suspense: 'Finale answer reveal (You said)',
@@ -37,6 +37,9 @@ let bundledReady: Promise<void> | null = null;
 function loadBundledSounds(): Promise<void> {
   if (bundledReady) return bundledReady;
   bundledReady = Promise.all(([
+    ['theme', 'intro.mp3'],
+    ['control', 'control.mp3'],
+    ['award', 'round-win.mp3'],
     ['correct', 'correct.mp3'],
     ['top', 'correct.mp3'],
     ['wrong', 'wrong.mp3'],
