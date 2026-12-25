@@ -42,6 +42,22 @@ function TeamIntro({ view }: { view: AudienceView }) {
 }
 
 function Winner({ view }: { view: AudienceView }) {
+  if (view.winner === null && !view.finale) {
+    return (
+      <div className="scene winner">
+        <div className="kicker rise" style={at(0.3)}>No tiebreaker question remains</div>
+        <Fit className="headline slam" max={290} min={110} style={{ width: 1760, height: 480, ...at(0.7) }}>It’s a tie</Fit>
+        <div className="intro-scores rise" style={at(1.6)}>
+          {([0, 1] as const).map((t) => (
+            <div key={t} className={teamClass(t)}>
+              <Fit max={48} style={{ width: 460, height: 58 }}>{view.teams[t].name}</Fit>
+              <b>{view.teams[t].score}</b>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
   const w = view.winner ?? 0;
   const champs = view.phase === 'end' && view.finale;
   const lines = champs

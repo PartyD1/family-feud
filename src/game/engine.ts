@@ -45,7 +45,19 @@ export const MACHINE: Record<Phase, ReadonlySet<ActionType>> = {
 const WHILE_PAUSED = new Set<ActionType>(['RESUME', 'START_GAME', 'RESTART', 'BACK_TO_SETUP', 'ADJUST_SCORE', 'RENAME_TEAM']);
 
 export function can(state: GameState, type: ActionType): boolean {
-  return MACHINE[state.phase].has(type) && (!state.paused || WHILE_PAUSED.has(type));
+  if (!MACHINE[state.phase].has(type) || (state.paused && !WHILE_PAUSED.has(type))) return false;
+  if ((state.phase === 'roundIntro' || state.phase === 'playPass') && CLOCK.includes(type)) return false;
+  if (state.phase === 'faceoff') {
+    const step = state.round?.faceoff.step;
+    if (type === 'BUZZ') return step === 'open';
+    if (type === 'SET_TEAM') return step === 'open' || step === 'first';
+    if (type === 'REVEAL' || type === 'WRONG') return step === 'first' || step === 'second';
+    if (CLOCK.includes(type)) return step !== 'ready';
+  }
+  if (state.phase === 'steal' && !state.round?.stealAnnounced) {
+    if (type === 'REVEAL' || type === 'WRONG' || CLOCK.includes(type)) return false;
+  }
+  return true;
 }
 
 /* ------------------------------------------------------------------ */
@@ -191,7 +203,7 @@ export function reduce(state: GameState, action: Action, ctx: Context): GameStat
     const draw = { bank, config: cfg, exclude: reserved(), seed: base.rng };
     let [q, rng] = drawQuestion(draw, { category: 'mixed', test: (x) => x.lightning && x.answers[0].points >= 30 });
     if (!q) [q, rng] = drawQuestion(draw, { category: 'mixed' });
-    if (!q) return { ...base, phase: 'winner', round: null, winner: 0, cue: cue('winner', { team: 0 }) };
+    if (!q) return { ...base, phase: 'end', round: null, winner: null, cue: cue('transition') };
     return buildRound({ ...base, rng }, base.schedule.length, 'tiebreaker', { name: 'Sudden Death', category: 'mixed', multiplier: 1 }, q.id);
   };
 
@@ -414,7 +426,7 @@ export function reduce(state: GameState, action: Action, ctx: Context): GameStat
       }
 
     case 'BUZZ': {
-      if (!round || (round.faceoff.step !== 'ready' && round.faceoff.step !== 'open')) return state;
+      if (!round || round.faceoff.step !== 'open') return state;
       return {
         ...state,
         round: { ...round, faceoff: { ...round.faceoff, step: 'first', turn: action.team, first: null } },
@@ -435,7 +447,7 @@ export function reduce(state: GameState, action: Action, ctx: Context): GameStat
       if (!round) return state;
       if (state.phase === 'faceoff') {
         const f = round.faceoff;
-        if (f.step === 'ready' || f.step === 'open') return reduce(state, { type: 'BUZZ', team: action.team }, ctx);
+        if (f.step === 'open') return reduce(state, { type: 'BUZZ', team: action.team }, ctx);
         // Correcting a mis-registered buzz before anyone has answered.
         if (f.step === 'first' && f.turn !== action.team) {
           return { ...state, round: { ...round, faceoff: { ...f, turn: action.team } }, cue: cue('buzz', { team: action.team }) };
@@ -604,9 +616,9 @@ export function reduce(state: GameState, action: Action, ctx: Context): GameStat
 
     case 'ADJUST_SCORE': {
       const scores = pair(state.scores, action.team, Math.max(0, state.scores[action.team] + action.delta));
-      // If the correction changes who is ahead on the winner screen, the winner changes too.
-      const flips = state.phase === 'winner' && scores[0] !== scores[1];
-      return { ...state, scores, winner: flips ? (scores[0] > scores[1] ? 0 : 1) : state.winner, cue: cue('none') };
+      if (state.phase === 'winner' && scores[0] === scores[1]) return startTiebreaker({ ...state, scores });
+      const winner = state.phase === 'winner' ? (scores[0] > scores[1] ? 0 : 1) : state.winner;
+      return { ...state, scores, winner, cue: cue('none') };
     }
 
     case 'TIMER_TOGGLE': {

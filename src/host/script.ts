@@ -85,6 +85,8 @@ export function prompt(state: GameState, question: Question | null): Prompt {
       }
     }
     // eslint-disable-next-line no-fallthrough
-    case 'end': return { title: 'That’s the show', say: 'Play again with the same teams, or go back to setup to change them.' };
+    case 'end': return state.winner === null && !f
+      ? { title: 'The game ends tied', say: 'No unused question remains for a tiebreaker. Play again or add more questions to the bank.' }
+      : { title: 'That’s the show', say: 'Play again with the same teams, or go back to setup to change them.' };
   }
 }

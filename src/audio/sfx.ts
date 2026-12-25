@@ -7,6 +7,7 @@ import { deleteFile, getFile, listFiles, putFile } from './idb';
 export const SOUND_LABELS = {
   theme: 'Opening theme',
   transition: 'Transition whoosh',
+  faceoff: 'Face-off question reveal',
   round: 'Round introduction',
   buzzer: 'Buzz-in',
   correct: 'Correct answer',
@@ -191,6 +192,7 @@ const SYNTH: Record<SoundKey, (t: number, soft?: boolean) => void> = {
     dhol(t, 1.5 + 12 * beat, true, 0.8);
   },
   transition: (t) => noise(t, { dur: 0.7, from: 300, to: 4200, vol: 0.22, attack: 0.35 }),
+  faceoff: (t) => SYNTH.transition(t),
   round(t) {
     noise(t, { dur: 0.6, from: 300, to: 5000, vol: 0.2, attack: 0.5 });
     [0.55, 0.75, 0.95].forEach((x) => dhol(t, x));
@@ -300,7 +302,8 @@ export function playCue(cue: Cue) {
     case 'opening': return play('theme');
     case 'teamIntro': return play('control');
     case 'roundIntro': return play('round');
-    case 'transition': case 'faceoffOpen': case 'finaleIntro': case 'timerStart': return play('transition');
+    case 'faceoffOpen': return play('faceoff');
+    case 'transition': case 'finaleIntro': case 'timerStart': return play('transition');
     case 'buzz': return play('buzzer');
     case 'correct': return play('correct');
     case 'topAnswer': return play('top');

@@ -40,6 +40,18 @@ const oneRound = async (host: Page) => {
   await rounds.press('Enter');
 };
 
+test('setup requires two players only when the finale is enabled', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Sound settings' }).click();
+  await expect(page.getByRole('dialog', { name: 'Sound' })).toContainText('Face-off question reveal');
+  await page.getByRole('dialog', { name: 'Sound' }).getByRole('button', { name: 'Close' }).click();
+  for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Remove player 1' }).first().click();
+  await expect(page.getByRole('status')).toContainText('needs two players for the Lightning Finale');
+  await expect(page.getByRole('button', { name: 'Start the show' })).toBeDisabled();
+  await page.getByRole('group', { name: 'Finale' }).getByRole('button', { name: 'Skip it' }).click();
+  await expect(page.getByRole('button', { name: 'Start the show' })).toBeEnabled();
+});
+
 test('face-off, play, three strikes and a steal stay in step on both screens', async ({ context, page }) => {
   const show = await Show.open(context, page);
   await expect(show.tv.getByText('Survey Showdown')).toBeVisible();
@@ -66,6 +78,10 @@ test('face-off, play, three strikes and a steal stay in step on both screens', a
   await expect(show.tv.locator('.big-x')).toBeVisible();
   await show.key('x', 'x');
   await expect(show.tv.locator('.strike-mark.lit')).toHaveCount(3);
+  const beforeSteal = await show.state();
+  await expect(show.host.getByRole('button', { name: 'Wrong', exact: false })).toBeDisabled();
+  await show.key('4', 'x');
+  expect((await show.state()).round).toEqual(beforeSteal.round);
   await show.key('s');
   await expect(show.tv.getByText('Chance to steal')).toBeVisible();
   await show.key('4');
@@ -73,6 +89,22 @@ test('face-off, play, three strikes and a steal stay in step on both screens', a
   await expect(show.tv.locator('.podium.team-a .podium-score')).toHaveText(String(bank), { timeout: 6000 });
   await show.key('r');
   await expect(show.tv.locator('.tile.open')).toHaveCount(q.answers.length);
+});
+
+test('a face-off buzz is unavailable until the question is on the TV', async ({ context, page }) => {
+  const show = await Show.open(context, page);
+  await show.key('n', 'n', 'n', 'n', 'n');
+  await expect(show.host.getByTestId('next')).toContainText('Show the question');
+  await expect(show.host.getByRole('button', { name: /buzzed/ })).toHaveCount(0);
+  await expect(show.tv.locator('.question')).toHaveCount(0);
+  const before = await show.state();
+  await show.key('a', 'b', ' ');
+  expect((await show.state()).round).toEqual(before.round);
+  await expect(show.host.getByRole('button', { name: /Start/ }).last()).toBeDisabled();
+  await show.key('n');
+  await expect(show.tv.locator('.question')).toHaveText((await show.question()).question);
+  await show.host.getByRole('button', { name: /buzzed/ }).first().click();
+  expect((await show.state()).round!.faceoff.step).toBe('first');
 });
 
 test('the TV never receives hidden answers', async ({ context, page }) => {

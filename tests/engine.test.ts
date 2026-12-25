@@ -39,6 +39,27 @@ describe('opening', () => {
 });
 
 describe('face-off', () => {
+  it('waits until the question is shown before accepting a buzz or starting the clock', () => {
+    const g = new Game().next(5);
+    expect(g.s.phase).toBe('faceoff');
+    expect(g.r.faceoff.step).toBe('ready');
+    expect(g.view.round!.question).toBeNull();
+    for (const action of [
+      { type: 'BUZZ', team: 0 },
+      { type: 'SET_TEAM', team: 1 },
+      { type: 'TIMER_TOGGLE' },
+      { type: 'REVEAL', index: 0 },
+      { type: 'WRONG' },
+    ] as const) {
+      const before = g.s;
+      g.do(action);
+      expect(g.s).toBe(before);
+    }
+    g.next();
+    expect(g.view.round!.question).toBe(g.q.question);
+    g.do({ type: 'BUZZ', team: 1 });
+    expect(g.r.faceoff).toMatchObject({ step: 'first', turn: 1 });
+  });
   it('a number-one answer wins control at once', () => {
     const g = new Game().toFaceoff().do({ type: 'BUZZ', team: 1 }).reveal(0);
     expect(g.s.phase).toBe('playPass');
@@ -85,6 +106,15 @@ describe('standard play', () => {
     expect(g.r.control).toBe(1);
     expect(g.s.phase).toBe('play');
   });
+  it('starts the answer clock only after play or pass is chosen', () => {
+    const g = new Game().toFaceoff().do({ type: 'BUZZ', team: 0 }).reveal(0);
+    expect(g.s.phase).toBe('playPass');
+    const before = g.s;
+    g.do({ type: 'TIMER_TOGGLE' });
+    expect(g.s).toBe(before);
+    g.do({ type: 'CHOOSE', choice: 'play' }, { type: 'TIMER_TOGGLE' });
+    expect(g.s.timer.startedAt).toBe(g.now);
+  });
   it('banks points apart from team totals and rotates players', () => {
     const g = new Game().toFaceoff().play(0);
     expect(g.r.turn[0]).toBe(1);
@@ -116,8 +146,22 @@ describe('standard play', () => {
     expect(g.r.result).toEqual({ winner: 1, points: bankPts, reason: 'steal' });
     expect(g.s.scores).toEqual([0, bankPts]);
   });
+  it('waits for the steal announcement before accepting an answer', () => {
+    const g = new Game().toFaceoff().play(0).reveal(1).wrong(3);
+    expect(g.s.phase).toBe('steal');
+    expect(g.r.stealAnnounced).toBe(false);
+    for (const action of [{ type: 'REVEAL', index: 2 }, { type: 'WRONG' }, { type: 'TIMER_TOGGLE' }] as const) {
+      const before = g.s;
+      g.do(action);
+      expect(g.s).toBe(before);
+    }
+    g.next();
+    expect(g.r.stealAnnounced).toBe(true);
+    g.reveal(2);
+    expect(g.r.result?.winner).toBe(1);
+  });
   it('the bankPlus rule adds the stolen answer', () => {
-    const g = new Game({ stealRule: 'bankPlus' }).toFaceoff().play(0).wrong(3).reveal(3);
+    const g = new Game({ stealRule: 'bankPlus' }).toFaceoff().play(0).wrong(3).next().reveal(3);
     expect(g.s.scores).toEqual([0, g.pts(0, 3)]);
   });
   it('three strikes, failed steal: the original team keeps the bank', () => {
@@ -126,7 +170,7 @@ describe('standard play', () => {
     expect(g.s.scores).toEqual([0, g.pts(0, 2)]);
   });
   it('reveals leftovers before moving on, without scoring them', () => {
-    const g = new Game().toFaceoff().play(0).wrong(4);
+    const g = new Game().toFaceoff().play(0).wrong(3).next().wrong();
     const scores = g.s.scores;
     g.next();
     expect(g.r.revealed.every(Boolean)).toBe(true);
@@ -145,7 +189,7 @@ describe('scoring and progression', () => {
     expect(g.s.winner).toBe(1);
   });
   it('multiplies steals too', () => {
-    const g = new Game(one(3)).toFaceoff().play(0).wrong(3).reveal(2);
+    const g = new Game(one(3)).toFaceoff().play(0).wrong(3).next().reveal(2);
     expect(g.s.scores).toEqual([0, 3 * g.pts(0)]);
   });
   it('plays the default six rounds in order', () => {
@@ -188,6 +232,19 @@ describe('scoring and progression', () => {
   it('supports manual adjustments, never below zero', () => {
     const g = new Game().do({ type: 'ADJUST_SCORE', team: 0, delta: 25 }, { type: 'ADJUST_SCORE', team: 1, delta: -10 });
     expect(g.s.scores).toEqual([25, 0]);
+  });
+  it('uses a tiebreaker if a winner-screen score correction creates a tie', () => {
+    const g = new Game({ ...one(), finaleEnabled: false }).next(4).sweep(0);
+    expect(g.s.phase).toBe('winner');
+    g.do({ type: 'ADJUST_SCORE', team: 1, delta: 100 });
+    expect(g.s.phase).toBe('roundIntro');
+    expect(g.r.kind).toBe('tiebreaker');
+    expect(g.s.winner).toBeNull();
+  });
+  it('never declares a winner for a tie when the question bank is exhausted', () => {
+    const g = new Game().next(4);
+    const ended = reduce(g.s, { type: 'END_MAIN_GAME' }, { bank: new Map(), now: g.now });
+    expect(ended).toMatchObject({ phase: 'end', winner: null });
   });
 });
 

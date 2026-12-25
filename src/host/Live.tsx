@@ -118,7 +118,7 @@ function AnswerPanel({ question, search }: { question: Question; search: React.R
   const [guess, setGuess] = useState('');
   const act = store.dispatch;
   const answering = game.phase === 'faceoff' && (r.faceoff.step === 'first' || r.faceoff.step === 'second');
-  const live = !game.paused && (answering || game.phase === 'play' || game.phase === 'steal' || game.phase === 'roundEnd');
+  const live = !game.paused && (answering || game.phase === 'play' || (game.phase === 'steal' && r.stealAnnounced) || game.phase === 'roundEnd');
   const judging = live && game.phase !== 'roundEnd';
   const tiebreaker = r.kind === 'tiebreaker';
   const matches = useMemo(() => matchAnswers(guess, question), [guess, question]);
@@ -183,7 +183,7 @@ function PhaseControls({ run }: { run: (id: ShortcutId) => void }) {
   const r = game.round;
   const k = prefs.shortcuts;
   if (!r) return null;
-  if (game.phase === 'faceoff' && (r.faceoff.step === 'open' || r.faceoff.step === 'ready')) {
+  if (game.phase === 'faceoff' && r.faceoff.step === 'open') {
     return (
       <div className="grid gap-3 sm:grid-cols-2">
         {([0, 1] as const).map((t) => (

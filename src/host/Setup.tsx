@@ -14,11 +14,13 @@ function problems(c: GameConfig, poolSize: number): string[] {
   const out: string[] = [];
   c.teams.forEach((t, i) => {
     if (!t.name.trim()) out.push(`Team ${i + 1} needs a name.`);
-    if (!t.players.some((p) => p.trim())) out.push(`${t.name.trim() || `Team ${i + 1}`} needs at least one player.`);
+    const players = t.players.filter((p) => p.trim());
+    if (players.length === 0) out.push(`${t.name.trim() || `Team ${i + 1}`} needs at least one player.`);
+    else if (c.finaleEnabled && players.length < 2) out.push(`${t.name.trim() || `Team ${i + 1}`} needs two players for the Lightning Finale.`);
   });
   if (!c.title.trim()) out.push('The show needs a title.');
   if (c.categories.length === 0) out.push('Turn on at least one question category.');
-  if (poolSize < c.rounds.length + FINALE_QUESTIONS + 1) out.push('The question bank is too small for this many rounds.');
+  if (poolSize < c.rounds.length + (c.finaleEnabled ? FINALE_QUESTIONS : 0) + 1) out.push('The question bank is too small for this many rounds.');
   if (c.selection === 'manual') {
     const picks = [...c.rounds.map((r) => r.questionId), ...(c.finaleEnabled ? c.finaleQuestionIds : [])].filter(Boolean);
     if (new Set(picks).size !== picks.length) out.push('The same question is picked twice.');
