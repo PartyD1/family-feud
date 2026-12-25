@@ -177,7 +177,11 @@ test('the TV never receives hidden answers', async ({ context, page }) => {
   await expect(show.tv.locator('.tile.open')).toHaveCount(1);
   const q = await show.question();
   const contents = await show.tvContents();
-  for (const [i, a] of q.answers.entries()) if (i !== 1) expect(contents).not.toContain(a.text);
+  for (const [i, a] of q.answers.entries()) {
+    // Whole words, so “Tea” is not found in “Team”.
+    const word = new RegExp(`(?<![A-Za-z])${a.text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Za-z])`);
+    if (i !== 1) expect(contents).not.toMatch(word);
+  }
   const scripts = await show.tv.evaluate(async () => {
     const urls = performance.getEntriesByType('resource').map((r) => r.name).filter((n) => n.endsWith('.js'));
     return Promise.all(urls.map((u) => fetch(u).then((r) => r.text())));
@@ -256,7 +260,12 @@ test('skip, undo, score fixes and keys pressed on the TV window', async ({ conte
 test('a full game through a winning finale, with a duplicate answer', async ({ context, page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
-  const show = await Show.open(context, page, oneRound);
+  const show = await Show.open(context, page, async (host) => {
+    await oneRound(host);
+    // Out of reach for the first player alone, whichever questions are drawn.
+    await host.getByLabel('Points to win').fill('250');
+    await host.getByLabel('Points to win').press('Enter');
+  });
   await show.toFaceoff();
   await show.key('a', '1');
   await show.play();
