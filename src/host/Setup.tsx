@@ -5,6 +5,7 @@ import type { BankReport } from '../game/validate';
 import { store, useHost } from '../sync/store';
 import { QuestionList, QuestionPicker } from './QuestionPicker';
 import { ShortcutsModal, SoundModal } from './Settings';
+import { PhonesButton, PhonesModal } from '../buzz/PhonesModal';
 import { Choice, Modal, NumberField, OpenTvButton } from './ui';
 
 const MAX_PLAYERS = 10;
@@ -128,7 +129,7 @@ export function Setup() {
   const { game, bank, tvOnline, prefs } = useHost();
   const [c, setConfig] = useState<GameConfig>(game.config);
   const [picking, setPicking] = useState<{ kind: 'round' | 'finale'; index: number } | null>(null);
-  const [modal, setModal] = useState<'sound' | 'keys' | null>(null);
+  const [modal, setModal] = useState<'sound' | 'keys' | 'phones' | null>(null);
 
   const update = (patch: Partial<GameConfig>) => {
     const next = { ...c, ...patch };
@@ -152,7 +153,10 @@ export function Setup() {
           <h1 className="font-display text-5xl text-gold">{c.title || 'Your show'}</h1>
           <p className="muted mt-1 text-lg">Set up the show here. Only you see this window; the TV gets its own.</p>
         </div>
-        <OpenTvButton online={tvOnline} big />
+        <span className="flex flex-wrap items-start gap-2">
+          <PhonesButton big onClick={() => setModal('phones')} />
+          <OpenTvButton online={tvOnline} big />
+        </span>
       </header>
 
       <div className="grid gap-5 lg:grid-cols-2">
@@ -254,6 +258,7 @@ export function Setup() {
         </div>
       </footer>
 
+      {modal === 'phones' && <PhonesModal onClose={() => setModal(null)} />}
       {modal === 'sound' && <SoundModal onClose={() => setModal(null)} />}
       {modal === 'keys' && <ShortcutsModal onClose={() => setModal(null)} />}
       {picking && (

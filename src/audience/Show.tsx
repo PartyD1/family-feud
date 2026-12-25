@@ -1,6 +1,7 @@
 import type { AudienceView } from '../game/view';
 import type { Cue } from '../game/types';
 import { T } from '../timing';
+import { joinQr } from '../buzz/link';
 import { Board, FaceoffCard, RoundIntro } from './Board';
 import { Confetti } from './Confetti';
 import { Finale } from './Finale';
@@ -98,7 +99,17 @@ function scene(view: AudienceView, cue: Cue | null) {
   switch (view.phase) {
     case 'setup':
     case 'standby':
-      return <div className="scene standby"><TitleLockup title={view.title} tagline={view.tagline} /></div>;
+      return (
+        <div className="scene standby">
+          <TitleLockup title={view.title} tagline={view.tagline} />
+          {view.room && (
+            <div className="join">
+              <img src={joinQr(view.room)} alt="" />
+              <div><small>One phone per team. Scan to buzz.</small><b>{view.room}</b></div>
+            </div>
+          )}
+        </div>
+      );
     case 'opening':
       return cue || view.cue.type === 'opening' ? <Opening view={view} /> : null;
     case 'teams':

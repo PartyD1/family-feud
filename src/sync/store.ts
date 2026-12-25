@@ -4,9 +4,11 @@ import { STATE_VERSION, dispatchHistory, initialState, redo, remainingMs, undo, 
 import { defaultConfig } from '../game/defaults';
 import { validateBank, type BankReport } from '../game/validate';
 import { toView } from '../game/view';
-import type { Action, GameConfig, GameState, Question } from '../game/types';
+import type { Action, GameConfig, GameState, Question, TeamId } from '../game/types';
 import { DEFAULT_SHORTCUTS, type Shortcuts } from '../host/shortcuts';
 import { playCue, playTick, setOutput } from '../audio/sfx';
+import { accepts, isOpen, newRoom, toBuzzState, type BuzzMessage } from '../buzz/room';
+import { openWire, type Wire } from '../buzz/wire';
 import { openLink, VIEW_KEY, type Link } from './channel';
 import { load, remove, save } from './storage';
 
@@ -16,6 +18,7 @@ const KEY = {
   prefs: 'parivaar.prefs',
   seen: 'parivaar.seen',
   bank: 'parivaar.bank',
+  room: 'parivaar.room',
 };
 
 /** Update only untouched old defaults; keep custom names and saved progress. */
@@ -52,6 +55,11 @@ export interface HostSnapshot {
   /** Another host window took over; this one is read-only. */
   displaced: boolean;
   seenCount: number;
+  /** Code the phones use to join. */
+  room: string;
+  /** Phones checked in for each team. */
+  phones: [number, number];
+  buzzOnline: boolean;
 }
 
 /** Everything the host window owns: game history, persistence, sound and the link to the TV. */
@@ -59,6 +67,12 @@ class HostStore {
   private readonly id = Math.random().toString(36).slice(2);
   private listeners = new Set<() => void>();
   private link: Link | null = null;
+  private wire: Wire | null = null;
+  private room = load<string>(KEY.room) ?? newRoom();
+  /** Names the current chance to buzz, so a press meant for an earlier one is ignored. */
+  private open: string | null = null;
+  private phoneSeen = new Map<string, { team: TeamId | null; at: number }>();
+  private buzzOnline = false;
   private history!: History;
   private report!: BankReport;
   private bank!: Map<string, Question>;
@@ -74,6 +88,7 @@ class HostStore {
   onRemoteKey: ((key: string) => void) | null = null;
 
   constructor() {
+    save(KEY.room, this.room);
     this.hydrate();
   }
 
@@ -132,6 +147,11 @@ class HostStore {
       if (m.t === 'key') this.onRemoteKey?.(m.key);
     });
     this.link.send({ t: 'claim', host: this.id });
+    this.wire = openWire(this.room, this.onPhone, (online) => {
+      this.buzzOnline = online;
+      this.refresh();
+      this.tellPhones();
+    });
     this.applySound();
     this.publish();
     const clock = window.setInterval(this.tick, 100);
@@ -139,8 +159,32 @@ class HostStore {
       window.clearInterval(clock);
       this.link?.close();
       this.link = null;
+      this.wire?.close();
+      this.wire = null;
     };
   };
+
+  private onPhone = (m: BuzzMessage) => {
+    if (this.displaced) return;
+    if (m.t === 'ping') {
+      this.phoneSeen.set(m.phone, { team: m.team, at: Date.now() });
+      if (this.phones().join() !== this.snapshot.phones.join()) this.refresh();
+      this.tellPhones();
+    }
+    if (m.t === 'buzz') {
+      if (accepts(this.history.present, this.open, m.open)) this.dispatch({ type: 'BUZZ', team: m.team });
+      else this.tellPhones();
+    }
+  };
+
+  private phones(): [number, number] {
+    const on = [...this.phoneSeen.values()].filter((p) => Date.now() - p.at < 6000);
+    return [on.filter((p) => p.team === 0).length, on.filter((p) => p.team === 1).length];
+  }
+
+  private tellPhones() {
+    if (!this.displaced) this.wire?.send({ t: 'state', state: toBuzzState(this.history.present, this.open) });
+  }
 
   private tvOnline() {
     return Date.now() - this.tvSeenAt < 4000;
@@ -148,7 +192,7 @@ class HostStore {
 
   private tick = () => {
     if (this.displaced) return;
-    if (this.snapshot.tvOnline !== this.tvOnline()) this.refresh();
+    if (this.snapshot.tvOnline !== this.tvOnline() || this.phones().join() !== this.snapshot.phones.join()) this.refresh();
     const game = this.history.present;
     if (game.timer.startedAt === null) {
       this.lastTick = -1;
@@ -179,12 +223,18 @@ class HostStore {
       tvFullscreen: this.tvFullscreen,
       displaced: this.displaced,
       seenCount: this.seen.length,
+      room: this.room,
+      phones: this.phones(),
+      buzzOnline: this.buzzOnline,
     };
     this.listeners.forEach((l) => l());
   }
 
   private publish() {
-    const view = toView(this.history.present, this.bank);
+    if (!isOpen(this.history.present)) this.open = null;
+    else this.open ??= Math.random().toString(36).slice(2);
+    this.tellPhones();
+    const view = { ...toView(this.history.present, this.bank), room: this.room };
     this.link?.send({ t: 'view', view });
     save(VIEW_KEY, view);
   }

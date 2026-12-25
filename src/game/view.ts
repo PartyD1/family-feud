@@ -6,6 +6,8 @@ import { answersInPlay, entryPoints, finaleTotal, other } from './engine';
  * leak through the audience window, its storage, or the sync channel.
  */
 export interface AudienceView {
+  /** Code for joining with a phone buzzer. */
+  room?: string;
   phase: Phase;
   title: string;
   tagline: string;

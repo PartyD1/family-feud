@@ -298,3 +298,8 @@
 .podium.team-a { left: 60px; width: 560px; }
 .podium.team-b { right: 60px; width: 560px; }
 .podium-score { font-size: 104px; line-height: .9; margin-top: 0; }
+
+.join { position: absolute; right: 56px; bottom: 48px; display: flex; align-items: center; gap: 28px; padding: 20px 36px 20px 20px; border-radius: 24px; background: #050b22e6; color: var(--color-cream); text-align: left; }
+.join img { width: 230px; height: 230px; border-radius: 12px; }
+.join small { display: block; width: 260px; font: 600 34px/1.15 var(--font-sign); }
+.join b { display: block; margin-top: 10px; font: 700 84px/1 var(--font-sign); letter-spacing: .12em; color: var(--color-gold); }

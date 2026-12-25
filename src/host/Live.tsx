@@ -4,6 +4,7 @@ import { EXTRA_ROUND } from '../game/defaults';
 import { answersInPlay, can, hiddenCount, other, remainingMs } from '../game/engine';
 import { CONFIDENT, matchAnswers } from '../game/matcher';
 import { currentPlayer, playerName } from '../game/view';
+import { PhonesButton, PhonesModal } from '../buzz/PhonesModal';
 import { store, useHost } from '../sync/store';
 import { FinalePanel } from './FinalePanel';
 import { QuestionPicker } from './QuestionPicker';
@@ -221,7 +222,7 @@ function PhaseControls({ run }: { run: (id: ShortcutId) => void }) {
   return null;
 }
 
-type Dialog = 'keys' | 'sound' | { replace: number | null } | { ask: Ask } | null;
+type Dialog = 'keys' | 'sound' | 'phones' | { replace: number | null } | { ask: Ask } | null;
 
 export function Live() {
   const host = useHost();
@@ -286,6 +287,7 @@ export function Live() {
       <header className="host-header flex flex-wrap items-center gap-2">
         <h1 className="mr-auto font-display text-3xl text-gold">{game.config.title}</h1>
         <OpenTvButton online={tvOnline} />
+        <PhonesButton onClick={() => setDialog('phones')} />
         <button className="btn btn-quiet" disabled={!tvOnline} onClick={() => run('fullscreen')} title="If the browser refuses, double-click the TV window">{tvFullscreen ? 'Exit TV fullscreen' : 'TV fullscreen'} <Key>{keyLabel(k.fullscreen)}</Key></button>
         <button className="btn btn-quiet" disabled={!host.canUndo} onClick={store.undo}>Undo <Key>{keyLabel(k.undo)}</Key></button>
         <button className="btn btn-quiet" disabled={!host.canRedo} onClick={store.redo}>Redo <Key>{keyLabel(k.redo)}</Key></button>
@@ -398,6 +400,7 @@ export function Live() {
       </div>
 
       {dialog === 'keys' && <ShortcutsModal onClose={() => setDialog(null)} />}
+      {dialog === 'phones' && <PhonesModal onClose={() => setDialog(null)} />}
       {dialog === 'sound' && <SoundModal onClose={() => setDialog(null)} />}
       {dialog && typeof dialog === 'object' && 'ask' in dialog && <Confirm ask={dialog.ask} onClose={() => setDialog(null)} />}
       {dialog && typeof dialog === 'object' && 'replace' in dialog && (
