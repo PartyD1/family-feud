@@ -21,7 +21,7 @@ export function ArchPanel({ width, height, lobes = 4, className = '', children }
 export function TitleLockup({ title, tagline, animate = false }: { title: string; tagline?: string; animate?: boolean }) {
   return (
     <div className={animate ? 'lockup animate' : 'lockup'}>
-      <div className="lockup-eyebrow">THE FAMILY SURVEY GAME</div>
+      <div className="lockup-eyebrow">THE COMMUNITY SURVEY GAME</div>
       <Fit className="lockup-title" max={210} min={70} lines={2} style={{ width: 1640, height: 440 }}>{title}</Fit>
       {tagline && <Fit className="lockup-tag" max={64} style={{ width: 1400, height: 80 }}>{tagline}</Fit>}
     </div>

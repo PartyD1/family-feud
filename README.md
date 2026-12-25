@@ -1,8 +1,6 @@
-# Parivaar Face-Off
+# Survey Showdown
 
-A television-style survey game show for a multigenerational Indian-American family party. One host runs the show from a private panel on a laptop; everyone else watches the big screen. No phones, accounts, internet or server needed once it is installed.
-
-![The TV display: title card, answer board, steal announcement and finale win](docs/tv.jpg)
+A television-style survey game show for an Indian-American community gathering. One host runs the show from a private panel on a laptop; everyone else watches the big screen. No phones, accounts, internet or server needed once it is installed.
 
 ## Start the show
 
@@ -22,6 +20,8 @@ Your browser opens the host panel. (`npm run dev` works too, for editing.)
 4. Click **Start the show** and press **N** to move forward. The host panel always says what to do next.
 
 Sound plays from the host window, so set the laptop's audio output to the TV. Use Chrome or Edge, and keep both windows in the same browser and profile.
+
+The bundled correct-answer ding and wrong-answer buzzer come from the [YES Ding](https://www.myinstants.com/en/instant/family-feud-yes-ding-24818/) and [Wrong Answer Buzzer](https://www.myinstants.com/en/instant/family-feud-wrong-answer-buzzer-69882/) pages you selected. The opening uses the app's existing cue. In **Sound settings**, you can replace any cue with an audio file from your own collection.
 
 ## How a round works
 
@@ -85,7 +85,7 @@ React, TypeScript, Tailwind CSS and Vite. No backend.
 src/game/      Pure game logic: state machine, scoring, undo, answer matching, question checks
 src/game/view  What the TV may know. Hidden answers are stripped here
 src/sync/      BroadcastChannel link, localStorage recovery
-src/audio/     Synthesized sound effects and the host's own files
+src/audio/     Bundled answer cues, original effects, and the host's own files
 src/audience/  The TV display, on a fixed 1920×1080 stage scaled to fit
 src/host/      Setup and the live control panel
 ```

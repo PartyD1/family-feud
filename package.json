@@ -1,9 +1,9 @@
 {
-  "name": "parivaar-face-off",
+  "name": "survey-showdown",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "A television-style family survey game show with a private host panel and a synchronized TV display.",
+  "description": "A television-style community survey game show with a private host panel and a synchronized TV display.",
   "scripts": {
     "dev": "vite --open",
     "build": "tsc --noEmit && vite build",

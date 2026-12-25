@@ -2,7 +2,7 @@ import type { Cue } from '../game/types';
 import { T } from '../timing';
 import { deleteFile, getFile, listFiles, putFile } from './idb';
 
-/* Original sound effects, synthesized in the browser. Any of them can be replaced with the host's own file. */
+/* Bundled answer cues and original browser cues. The host can replace any cue. */
 
 export const SOUND_LABELS = {
   theme: 'Opening theme',
@@ -30,6 +30,24 @@ let master: GainNode;
 let room: ConvolverNode;
 let level = 0.8;
 const custom = new Map<SoundKey, AudioBuffer>();
+const bundled = new Map<SoundKey, AudioBuffer>();
+let bundledReady: Promise<void> | null = null;
+
+function loadBundledSounds(): Promise<void> {
+  if (bundledReady) return bundledReady;
+  bundledReady = Promise.all(([
+    ['correct', 'correct.mp3'],
+    ['top', 'correct.mp3'],
+    ['wrong', 'wrong.mp3'],
+  ] as const).map(async ([key, file]) => {
+    try {
+      const response = await fetch(`${import.meta.env.BASE_URL}sounds/${file}`);
+      if (!response.ok) return;
+      bundled.set(key, await audio().decodeAudioData(await response.arrayBuffer()));
+    } catch { /* Fall back to the original cue if a file cannot load. */ }
+  })).then(() => undefined);
+  return bundledReady;
+}
 
 function audio(): AudioContext {
   if (ctx) return ctx;
@@ -262,7 +280,7 @@ export function play(key: SoundKey, delay = 0, soft = false) {
     if (!navigator.userActivation?.hasBeenActive) return;
   }
   const t = a.currentTime + 0.02 + delay;
-  const buffer = custom.get(key);
+  const buffer = custom.get(key) ?? bundled.get(key);
   if (!buffer) {
     SYNTH[key](t, soft);
     return;
@@ -316,6 +334,7 @@ export function playCue(cue: Cue) {
 /* ---- the host's own files ---- */
 
 export async function loadCustomSounds(): Promise<SoundKey[]> {
+  await loadBundledSounds();
   const keys = (await listFiles().catch(() => [])) as SoundKey[];
   await Promise.all(keys.map(async (key) => {
     const file = await getFile(key);

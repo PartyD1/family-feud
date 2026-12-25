@@ -26,11 +26,11 @@ export const FINALE_QUESTIONS = 5;
 
 export function defaultConfig(): GameConfig {
   return {
-    title: 'Parivaar Face-Off',
-    tagline: 'The whole family is on the board.',
+    title: 'Survey Showdown',
+    tagline: 'Two teams. One board. Your answers.',
     teams: [
-      { name: 'Team Masala', players: ['Player 1', 'Player 2', 'Player 3', 'Player 4', 'Player 5'] },
-      { name: 'Team Tadka', players: ['Player 1', 'Player 2', 'Player 3', 'Player 4', 'Player 5'] },
+      { name: 'Team Blue', players: ['Player 1', 'Player 2', 'Player 3', 'Player 4', 'Player 5'] },
+      { name: 'Team Rose', players: ['Player 1', 'Player 2', 'Player 3', 'Player 4', 'Player 5'] },
     ],
     mode: 'rounds',
     targetScore: 400,

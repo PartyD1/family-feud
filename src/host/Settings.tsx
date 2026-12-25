@@ -74,7 +74,7 @@ export function SoundModal({ onClose }: { onClose: () => void }) {
           <input type="range" min={0} max={1} step={0.05} className="flex-1 accent-gold" value={prefs.volume} onChange={(e) => store.setPrefs({ volume: Number(e.target.value) })} />
         </label>
       </div>
-      <p className="muted mb-3">Sound plays from this window, so send this computer's audio to the TV. Every effect is original; swap in your own file for any of them.</p>
+      <p className="muted mb-3">Sound plays from this window, so send this computer's audio to the TV. The answer ding and wrong-answer buzzer use your selected clips. You can replace any cue with your own file.</p>
       {error && <p className="mb-3 text-gold" role="alert">{error}</p>}
       <ul className="divide-y divide-line">
         {(Object.keys(SOUND_LABELS) as SoundKey[]).map((key) => (

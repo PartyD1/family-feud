@@ -18,6 +18,20 @@ const KEY = {
   bank: 'parivaar.bank',
 };
 
+/** Update only untouched old defaults; keep custom names and saved progress. */
+function refreshBrand(config: GameConfig): GameConfig {
+  const title = config.title === 'Parivaar Face-Off' ? 'Survey Showdown' : config.title;
+  const tagline = ['The whole family is on the board.', 'One family. Two teams. Zero mercy.'].includes(config.tagline)
+    ? 'Two teams. One board. Your answers.' : config.tagline;
+  const teams = config.teams.map((team, index) => ({
+    ...team,
+    name: team.name === (index === 0 ? 'Team Masala' : 'Team Tadka')
+      ? (index === 0 ? 'Team Blue' : 'Team Rose') : team.name,
+  })) as GameConfig['teams'];
+  if (title === config.title && tagline === config.tagline && teams.every((team, index) => team.name === config.teams[index].name)) return config;
+  return { ...config, title, tagline, teams };
+}
+
 export interface Prefs {
   muted: boolean;
   volume: number;
@@ -79,7 +93,9 @@ class HostStore {
   }
 
   private savedConfig(): GameConfig {
-    return { ...defaultConfig(), ...load<Partial<GameConfig>>(KEY.config) };
+    const config = refreshBrand({ ...defaultConfig(), ...load<Partial<GameConfig>>(KEY.config) });
+    save(KEY.config, config);
+    return config;
   }
 
   private restore(): History | null {
@@ -88,7 +104,11 @@ class HostStore {
     // A saved game is only usable if every question it refers to still exists.
     const { plan, finalePlan, used, round } = h.present;
     const ids = [...plan, ...finalePlan, ...used, ...(round ? [round.questionId] : [])].filter(Boolean);
-    return ids.every((id) => this.bank.has(id)) ? h : null;
+    if (!ids.every((id) => this.bank.has(id))) return null;
+    const relabel = (state: GameState): GameState => ({ ...state, config: refreshBrand(state.config) });
+    const updated = { past: h.past.map(relabel), present: relabel(h.present), future: h.future.map(relabel) };
+    save(KEY.game, updated);
+    return updated;
   }
 
   /** Connects to the TV and starts the clock. Returns a cleanup function. */
