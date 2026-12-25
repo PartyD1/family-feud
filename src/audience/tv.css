@@ -303,3 +303,8 @@
 .join img { width: 260px; height: 260px; border-radius: 12px; }
 .join small { display: block; width: 260px; font: 600 32px/1.1 var(--font-sign); }
 .join b { display: block; margin-top: 6px; font: 700 72px/1 var(--font-sign); letter-spacing: .12em; color: var(--color-gold); }
+
+.tv-disconnected form { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6em; margin-top: .6em; }
+.tv-disconnected input { width: 5em; padding: .15em .3em; border-radius: 8px; background: #fff4d9; color: #050b22; text-align: center; letter-spacing: .12em; }
+.tv-disconnected button { padding: .15em .8em; border-radius: 8px; background: #ffc247; color: #14204f; }
+.tv-disconnected button:disabled { opacity: .5; }

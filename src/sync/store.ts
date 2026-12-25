@@ -7,9 +7,10 @@ import { toView } from '../game/view';
 import type { Action, GameConfig, GameState, Question, TeamId } from '../game/types';
 import { DEFAULT_SHORTCUTS, type Shortcuts } from '../host/shortcuts';
 import { playCue, playTick, setOutput } from '../audio/sfx';
-import { accepts, isOpen, newRoom, toBuzzState, type BuzzMessage } from '../buzz/room';
+import { accepts, buzzTopic, isOpen, newRoom, toBuzzState, type BuzzMessage } from '../buzz/room';
 import { openWire, type Wire } from '../buzz/wire';
-import { openLink, VIEW_KEY, type Link } from './channel';
+import { openLink, VIEW_KEY, type Link, type Message } from './channel';
+import { tvTopic, type TvMessage } from './remote';
 import { load, remove, save } from './storage';
 
 const KEY = {
@@ -67,7 +68,9 @@ class HostStore {
   private readonly id = Math.random().toString(36).slice(2);
   private listeners = new Set<() => void>();
   private link: Link | null = null;
-  private wire: Wire | null = null;
+  private wire: Wire<BuzzMessage> | null = null;
+  /** To a display on another computer. */
+  private tvWire: Wire<TvMessage> | null = null;
   private room = load<string>(KEY.room) ?? newRoom();
   /** Names the current chance to buzz, so a press meant for an earlier one is ignored. */
   private open: string | null = null;
@@ -134,24 +137,21 @@ class HostStore {
         this.refresh();
       }
       if (this.displaced) return;
-      if (m.t === 'hello' || m.t === 'alive') {
-        const wasOnline = this.tvOnline();
-        this.tvSeenAt = Date.now();
-        this.link?.send({ t: 'hostAlive' });
-        if (m.t === 'alive' && m.fullscreen !== this.tvFullscreen) {
-          this.tvFullscreen = m.fullscreen;
-          this.refresh();
-        } else if (!wasOnline) this.refresh();
-        if (m.t === 'hello') this.publish();
-      }
+      this.onTv(m);
       if (m.t === 'key') this.onRemoteKey?.(m.key);
     });
     this.link.send({ t: 'claim', host: this.id });
-    this.wire = openWire(this.room, this.onPhone, (online) => {
+    this.wire = openWire<BuzzMessage>(buzzTopic(this.room), this.onPhone, (online) => {
       this.buzzOnline = online;
       this.refresh();
       this.tellPhones();
     });
+    // Keys are only taken from a display in this browser, never over the internet.
+    this.tvWire = openWire<TvMessage>(tvTopic(this.room), ({ m, now }) => {
+      if (this.displaced || now !== undefined || (m.t !== 'hello' && m.t !== 'alive')) return;
+      this.onTv(m);
+      this.tellTv({ t: 'view', view: this.view() });
+    }, (online) => { if (online) this.publish(); });
     this.applySound();
     this.publish();
     const clock = window.setInterval(this.tick, 100);
@@ -161,8 +161,29 @@ class HostStore {
       this.link = null;
       this.wire?.close();
       this.wire = null;
+      this.tvWire?.close();
+      this.tvWire = null;
     };
   };
+
+  /** A display checked in. */
+  private onTv(m: Message) {
+    if (m.t !== 'hello' && m.t !== 'alive') return;
+    const wasOnline = this.tvOnline();
+    this.tvSeenAt = Date.now();
+    this.link?.send({ t: 'hostAlive' });
+    if (m.t === 'alive' && m.fullscreen !== this.tvFullscreen) {
+      this.tvFullscreen = m.fullscreen;
+      this.refresh();
+    } else if (!wasOnline) this.refresh();
+    if (m.t === 'hello') this.publish();
+  }
+
+  private tellTv(m: Message) {
+    if (!this.displaced) this.tvWire?.send({ m, now: Date.now() });
+  }
+
+  private view = () => ({ ...toView(this.history.present, this.bank), room: this.room });
 
   private onPhone = (m: BuzzMessage) => {
     if (this.displaced) return;
@@ -234,8 +255,9 @@ class HostStore {
     if (!isOpen(this.history.present)) this.open = null;
     else this.open ??= Math.random().toString(36).slice(2);
     this.tellPhones();
-    const view = { ...toView(this.history.present, this.bank), room: this.room };
+    const view = this.view();
     this.link?.send({ t: 'view', view });
+    this.tellTv({ t: 'view', view });
     save(VIEW_KEY, view);
   }
 
@@ -313,7 +335,10 @@ class HostStore {
     this.publish();
   };
 
-  toggleTvFullscreen = () => this.link?.send({ t: 'fullscreen' });
+  toggleTvFullscreen = () => {
+    this.link?.send({ t: 'fullscreen' });
+    this.tellTv({ t: 'fullscreen' });
+  };
 
   subscribe = (l: () => void) => {
     this.listeners.add(l);

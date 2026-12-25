@@ -26,6 +26,8 @@ export type BuzzMessage =
   /** Host → phones. */
   | { t: 'state'; state: BuzzState };
 
+export const buzzTopic = (room: string) => `buzz:${room}`;
+
 const LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
 export const newRoom = () => Array.from(crypto.getRandomValues(new Uint8Array(4)), (n) => LETTERS[n % LETTERS.length]).join('');
 export const cleanRoom = (raw: string) => raw.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { TeamId } from '../game/types';
 import { load, save } from '../sync/storage';
-import { cleanRoom, type BuzzState } from './room';
+import { buzzTopic, cleanRoom, type BuzzMessage, type BuzzState } from './room';
 import { openWire, type Wire } from './wire';
 import './buzzer.css';
 
@@ -45,18 +45,18 @@ function Buzzer({ room }: { room: string }) {
   const [online, setOnline] = useState(false);
   const [team, setTeam] = useState<TeamId | null>(() => load<TeamId>(teamKey));
   const [pressed, setPressed] = useState<string | null>(null);
-  const wire = useRef<Wire | null>(null);
+  const wire = useRef<Wire<BuzzMessage> | null>(null);
   const teamRef = useRef(team);
   teamRef.current = team;
   useAwake();
 
   useEffect(() => {
     let heard = Date.now();
-    let current: Wire;
+    let current: Wire<BuzzMessage>;
     const ping = () => current.send({ t: 'ping', phone, team: teamRef.current });
     const join = () => {
       heard = Date.now();
-      current = openWire(room, (m) => {
+      current = openWire<BuzzMessage>(buzzTopic(room), (m) => {
         if (m.t !== 'state') return;
         heard = Date.now();
         setState(m.state);

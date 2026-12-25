@@ -1,6 +1,6 @@
 import { useHost } from '../sync/store';
 import { Modal } from '../host/ui';
-import { joinQr, joinUrl } from './link';
+import { joinQr, joinUrl, tvUrl } from './link';
 
 const count = (n: number) => (n === 0 ? 'No phone yet' : n === 1 ? '1 phone ready' : `${n} phones ready`);
 
@@ -36,6 +36,9 @@ export function PhonesModal({ onClose }: { onClose: () => void }) {
         </div>
       </div>
       <p className="mt-4 break-all text-sm">{joinUrl(room)}</p>
+      <h3 className="mt-5 text-lg font-bold">Audience display on another laptop</h3>
+      <p className="muted">Open this address there and enter the same password. Sound still plays from this laptop.</p>
+      <p className="mt-1 break-all text-sm" data-testid="tv-url">{tvUrl(room)}</p>
       {!buzzOnline && <p className="mt-3 text-gold" role="alert">Phone buzzers are offline. Check the internet connection. Choosing who buzzed by hand still works.</p>}
     </Modal>
   );
