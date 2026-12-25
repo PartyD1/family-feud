@@ -93,6 +93,9 @@ export function unlockAudio() {
   if (a.state === 'suspended') void a.resume();
 }
 
+/** False until this window has been clicked or typed in. */
+export const audioReady = () => ctx?.state === 'running';
+
 interface Tone {
   f: number;
   to?: number;
@@ -280,7 +283,7 @@ const SYNTH: Record<SoundKey, (t: number, soft?: boolean) => void> = {
   },
 };
 
-function stopMusic() {
+export function stopMusic() {
   if (!musicSource) return;
   try { musicSource.stop(); } catch { /* The source may have already ended. */ }
   musicSource.disconnect();

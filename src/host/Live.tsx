@@ -300,7 +300,7 @@ export function Live() {
         <button className="btn btn-quiet" disabled={!host.canRedo} onClick={store.redo}>Redo <Key>{keyLabel(k.redo)}</Key></button>
         <button className={`btn ${game.paused ? 'btn-gold' : 'btn-quiet'}`} onClick={() => run('pause')}>{game.paused ? 'Resume' : 'Pause'} <Key>{keyLabel(k.pause)}</Key></button>
         <button className={`btn ${prefs.muted ? 'btn-stop' : 'btn-quiet'}`} aria-pressed={prefs.muted} onClick={() => run('mute')}>{prefs.muted ? 'Muted' : 'Mute'} <Key>{keyLabel(k.mute)}</Key></button>
-        <button className="btn btn-quiet" onClick={() => setDialog('sound')}>Sound</button>
+        <button className="btn btn-quiet" onClick={() => setDialog('sound')}>{host.tvSound ? 'Sound on TV' : 'Sound'}</button>
       </header>
 
       {game.paused && <p className="rounded-lg bg-gold px-4 py-2 text-lg font-bold text-night" role="alert">The show is paused and the TV shows a break screen. Press Resume to carry on.</p>}

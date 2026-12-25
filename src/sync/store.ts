@@ -6,7 +6,7 @@ import { validateBank, type BankReport } from '../game/validate';
 import { toView } from '../game/view';
 import type { Action, GameConfig, GameState, Question, TeamId } from '../game/types';
 import { DEFAULT_SHORTCUTS, type Shortcuts } from '../host/shortcuts';
-import { playCue, playTick, setOutput } from '../audio/sfx';
+import { play, playCue, playTick, setOutput, stopMusic, type SoundKey } from '../audio/sfx';
 import { accepts, buzzTopic, isOpen, newRoom, toBuzzState, type BuzzMessage } from '../buzz/room';
 import { Seats } from '../buzz/seats';
 import { openWire, type Wire } from '../buzz/wire';
@@ -54,6 +54,8 @@ export interface HostSnapshot {
   /** The TV window has checked in within the last few seconds. */
   tvOnline: boolean;
   tvFullscreen: boolean;
+  /** Sound is coming from a display on another computer instead of this one. */
+  tvSound: boolean;
   /** Another host window took over; this one is read-only. */
   displaced: boolean;
   seenCount: number;
@@ -84,6 +86,7 @@ class HostStore {
   private prefs: Prefs = { muted: false, volume: 0.8, shortcuts: DEFAULT_SHORTCUTS };
   private seen: string[] = [];
   private tvSeenAt = 0;
+  private tvSoundAt = 0;
   private tvFullscreen = false;
   private displaced = false;
   private lastTick = -1;
@@ -150,7 +153,16 @@ class HostStore {
     // Keys are only taken from a display in this browser, never over the internet.
     this.tvWire = openWire<TvMessage>(tvTopic(this.room), ({ m, now }) => {
       if (this.displaced || now !== undefined || (m.t !== 'hello' && m.t !== 'alive')) return;
+      if (m.t === 'alive') {
+        const before = this.tvSound();
+        this.tvSoundAt = m.audio ? Date.now() : 0;
+        if (this.tvSound() !== before) {
+          stopMusic();
+          this.refresh();
+        }
+      }
       this.onTv(m);
+      this.tellTv({ t: 'volume', level: this.level() });
       this.tellTv({ t: 'view', view: this.view() });
     }, (online) => { if (online) this.publish(); });
     this.applySound();
@@ -227,9 +239,13 @@ class HostStore {
     return Date.now() - this.tvSeenAt < 4000;
   }
 
+  private tvSound() {
+    return Date.now() - this.tvSoundAt < 4500;
+  }
+
   private tick = () => {
     if (this.displaced) return;
-    if (this.snapshot.tvOnline !== this.tvOnline() || this.phones().join() !== this.snapshot.phones.join()) this.refresh();
+    if (this.snapshot.tvSound !== this.tvSound() || this.snapshot.tvOnline !== this.tvOnline() || this.phones().join() !== this.snapshot.phones.join()) this.refresh();
     const game = this.history.present;
     if (game.timer.startedAt === null) {
       this.lastTick = -1;
@@ -242,7 +258,10 @@ class HostStore {
     }
     const second = Math.ceil(left / 1000);
     if (second !== this.lastTick) {
-      if (this.lastTick !== -1 && (second <= 5 || game.phase === 'finale')) playTick(second <= 5);
+      if (this.lastTick !== -1 && (second <= 5 || game.phase === 'finale')) {
+        if (this.tvSound()) this.tellTv({ t: 'tick', urgent: second <= 5 });
+        else playTick(second <= 5);
+      }
       this.lastTick = second;
     }
   };
@@ -258,6 +277,7 @@ class HostStore {
       prefs: this.prefs,
       tvOnline: this.tvOnline(),
       tvFullscreen: this.tvFullscreen,
+      tvSound: this.tvSound(),
       displaced: this.displaced,
       seenCount: this.seen.length,
       room: this.room,
@@ -291,7 +311,9 @@ class HostStore {
     }
     this.publish();
     this.refresh();
-    if (next.present.cue.id !== before.cue.id) playCue(next.present.cue);
+    if (next.present.cue.id === before.cue.id) return;
+    if (this.tvSound()) this.tellTv({ t: 'cue', cue: next.present.cue });
+    else playCue(next.present.cue);
   }
 
   dispatch = (action: Action) => {
@@ -318,9 +340,17 @@ class HostStore {
     this.applySound();
     this.refresh();
   };
+  private level = () => (this.prefs.muted ? 0 : this.prefs.volume);
   private applySound() {
-    setOutput(this.prefs.muted ? 0 : this.prefs.volume);
+    setOutput(this.level());
+    this.tellTv({ t: 'volume', level: this.level() });
   }
+
+  /** Plays one sound wherever the show's sound is coming from. */
+  trySound = (key: SoundKey) => {
+    if (this.tvSound()) this.tellTv({ t: 'sound', key });
+    else play(key);
+  };
 
   forgetSeen = () => {
     this.seen = [];

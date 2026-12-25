@@ -308,3 +308,5 @@
 .tv-disconnected input { width: 5em; padding: .15em .3em; border-radius: 8px; background: #fff4d9; color: #050b22; text-align: center; letter-spacing: .12em; }
 .tv-disconnected button { padding: .15em .8em; border-radius: 8px; background: #ffc247; color: #14204f; }
 .tv-disconnected button:disabled { opacity: .5; }
+
+.tv-silent { z-index: 21; background: #ffc247; }

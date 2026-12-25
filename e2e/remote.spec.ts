@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 const locked = { storageState: { cookies: [], origins: [] } };
 
@@ -47,4 +47,59 @@ test('a display on another laptop follows the host', async ({ browser, page: hos
   await tv.reload();
   await expect(tv.locator('.tile.open')).toHaveCount(1, { timeout: 15_000 });
   await expect(tv.locator('button, input')).toHaveCount(0);
+});
+
+/** Needs the internet. */
+test('sound plays on the other laptop, and comes back when it leaves', async ({ browser }) => {
+  const laptop = async (): Promise<Page> => {
+    const context = await browser.newContext();
+    await context.addInitScript(() => {
+      const w = window as unknown as { sounds: number };
+      w.sounds = 0;
+      for (const node of [OscillatorNode, AudioBufferSourceNode]) {
+        const start = node.prototype.start as (...a: number[]) => void;
+        node.prototype.start = function (...a: number[]) { w.sounds++; return start.apply(this, a); };
+      }
+    });
+    return context.newPage();
+  };
+  const sounds = (p: Page) => p.evaluate(() => (window as unknown as { sounds: number }).sounds);
+  const [host, tv] = [await laptop(), await laptop()];
+  await host.goto('/');
+  await host.getByRole('button', { name: /Phone buzzers/ }).click();
+  const room = await host.getByTestId('room').innerText();
+  await host.getByRole('button', { name: 'Close' }).click();
+  await host.getByRole('button', { name: 'Start the show' }).click();
+
+  // Until the display has been clicked its browser stays silent, so the host keeps the sound.
+  // The test tool counts as a click from the start, so the lock is imitated here.
+  await tv.addInitScript(() => {
+    let clicked = false;
+    window.addEventListener('pointerdown', () => { clicked = true; }, true);
+    const state = Object.getOwnPropertyDescriptor(BaseAudioContext.prototype, 'state')!;
+    Object.defineProperty(BaseAudioContext.prototype, 'state', { get() { return clicked ? state.get!.call(this) : 'suspended'; } });
+  });
+  await tv.goto(`/#tv=${room}`);
+  await expect(tv.getByText('Click anywhere to turn on the sound')).toBeVisible({ timeout: 15_000 });
+  await host.keyboard.press('n');
+  await expect.poll(() => sounds(host)).toBeGreaterThan(0);
+  expect(await sounds(tv)).toBe(0);
+
+  await tv.mouse.click(300, 300);
+  await expect(tv.getByText('Click anywhere to turn on the sound')).toHaveCount(0);
+  await expect(host.getByRole('button', { name: 'Sound on TV' })).toBeVisible();
+  const quiet = await sounds(host);
+  for (let i = 0; i < 4; i++) await host.keyboard.press('n');
+  await host.keyboard.press('a');
+  await expect.poll(() => sounds(tv)).toBeGreaterThan(2);
+  const beforeTicks = await sounds(tv);
+  await host.keyboard.press(' ');
+  await host.waitForTimeout(2500);
+  expect(await sounds(tv)).toBeGreaterThan(beforeTicks + 1);
+  expect(await sounds(host)).toBe(quiet);
+
+  await tv.close();
+  await expect(host.getByRole('button', { name: 'Sound', exact: true })).toBeVisible({ timeout: 10_000 });
+  await host.keyboard.press('1');
+  await expect.poll(() => sounds(host)).toBeGreaterThan(quiet);
 });
