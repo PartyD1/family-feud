@@ -1,7 +1,7 @@
 import { renderSVG } from 'uqr';
 
 /** Phones cannot reach a host running on localhost, so they always use the public site then. */
-const PUBLIC_URL = 'https://survey-showdown.vercel.app/';
+const PUBLIC_URL = 'https://survey-showdown-umber.vercel.app/';
 
 export function joinUrl(room: string) {
   const { hostname, origin, pathname } = window.location;
