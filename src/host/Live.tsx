@@ -298,7 +298,7 @@ export function Live() {
 
       {game.paused && <p className="rounded-lg bg-gold px-4 py-2 text-lg font-bold text-night" role="alert">The show is paused and the TV shows a break screen. Press Resume to carry on.</p>}
 
-      <div className="host-layout grid flex-1 items-start gap-4 lg:grid-cols-[16rem_minmax(0,1fr)]">
+      <div className="host-layout grid items-start gap-4 lg:grid-cols-[16rem_minmax(0,1fr)]">
         <div className="host-side space-y-4 max-lg:order-2">
           <AudiencePreview />
           <TeamPanel team={0} />
@@ -356,8 +356,10 @@ export function Live() {
             </section>
           )}
         </main>
+      </div>
 
-        <aside className="host-utility col-span-full grid items-start gap-4 max-lg:order-3 md:grid-cols-[1.5fr_1fr_1fr]">
+      {/* Outside the grid above, so the sticky side column stops before it. */}
+      <aside className="host-utility grid items-start gap-4 md:grid-cols-[1.5fr_1fr_1fr]">
           <section className="panel">
             <h2 className="panel-title">Rounds</h2>
             <ol className="space-y-1.5">
@@ -396,8 +398,7 @@ export function Live() {
               <button className="btn btn-quiet text-sm" onClick={() => guarded({ type: 'BACK_TO_SETUP' }, { title: 'Leave this game?', body: 'You go back to setup and the current game is lost for good.', confirm: 'Leave game' })}>Back to setup</button>
             </div>
           </section>
-        </aside>
-      </div>
+      </aside>
 
       {dialog === 'keys' && <ShortcutsModal onClose={() => setDialog(null)} />}
       {dialog === 'phones' && <PhonesModal onClose={() => setDialog(null)} />}
