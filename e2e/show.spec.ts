@@ -104,10 +104,12 @@ test('a face-off buzz is unavailable until the question is on the TV', async ({ 
   await show.key('n');
   await expect(show.tv.locator('.question')).toHaveText((await show.question()).question);
   await expect(show.tv.locator('.tile:not(.blank)')).toHaveCount((await show.question()).answers.length);
+  await expect(show.host.getByRole('status')).toContainText('Choose who buzzed above');
   await show.host.getByRole('button', { name: /buzzed/ }).first().click();
   expect((await show.state()).round!.faceoff.step).toBe('first');
   await show.host.getByRole('button', { name: 'Reveal answer 1' }).click();
   await expect(show.host.getByTestId('prompt')).toContainText('wins the face-off');
+  await expect(show.host.getByRole('status')).toContainText('Choose Play or Pass above');
   await show.play();
   await show.key('2');
   await expect(show.tv.locator('.tile.open')).toHaveCount(2);

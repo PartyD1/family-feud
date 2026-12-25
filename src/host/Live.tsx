@@ -137,11 +137,17 @@ function AnswerPanel({ question, search }: { question: Question; search: React.R
     setGuess('');
     search.current?.blur();
   };
-  const verdict = !guess.trim() ? 'Type what the player said, or press a number key.'
+  const waiting = game.paused ? 'Resume the show to judge an answer.'
+    : game.phase === 'roundIntro' ? 'Show the question and start the face-off above.'
+      : game.phase === 'faceoff' && !answering ? 'Choose who buzzed above. Then reveal their answer.'
+        : game.phase === 'playPass' ? 'Choose Play or Pass above before revealing the next answer.'
+          : game.phase === 'steal' && !r.stealAnnounced ? 'Announce the steal above before judging the answer.'
+            : game.phase === 'roundEnd' ? 'Round decided. Reveal the remaining answers or continue.' : null;
+  const verdict = waiting ?? (!guess.trim() ? 'Type what the player said, or press a number key.'
     : !top ? 'No match on the board.'
       : r.revealed[top.index] ? `“${question.answers[top.index].text}” is already on the board.`
         : sure ? `Match: number ${top.index + 1}, ${question.answers[top.index].text}. Press Enter to reveal.`
-          : `Closest is number ${top.index + 1}, ${question.answers[top.index].text}. Your call.`;
+          : `Closest is number ${top.index + 1}, ${question.answers[top.index].text}. Your call.`);
 
   return (
     <div>
