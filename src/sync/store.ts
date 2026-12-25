@@ -8,6 +8,7 @@ import type { Action, GameConfig, GameState, Question, TeamId } from '../game/ty
 import { DEFAULT_SHORTCUTS, type Shortcuts } from '../host/shortcuts';
 import { playCue, playTick, setOutput } from '../audio/sfx';
 import { accepts, buzzTopic, isOpen, newRoom, toBuzzState, type BuzzMessage } from '../buzz/room';
+import { Seats } from '../buzz/seats';
 import { openWire, type Wire } from '../buzz/wire';
 import { openLink, VIEW_KEY, type Link, type Message } from './channel';
 import { tvTopic, type TvMessage } from './remote';
@@ -58,8 +59,8 @@ export interface HostSnapshot {
   seenCount: number;
   /** Code the phones use to join. */
   room: string;
-  /** Phones checked in for each team. */
-  phones: [number, number];
+  /** Whether each team's one phone is connected. */
+  phones: [boolean, boolean];
   buzzOnline: boolean;
 }
 
@@ -74,7 +75,7 @@ class HostStore {
   private room = load<string>(KEY.room) ?? newRoom();
   /** Names the current chance to buzz, so a press meant for an earlier one is ignored. */
   private open: string | null = null;
-  private phoneSeen = new Map<string, { team: TeamId | null; at: number }>();
+  private seats = new Seats();
   private buzzOnline = false;
   private history!: History;
   private report!: BankReport;
@@ -188,23 +189,38 @@ class HostStore {
   private onPhone = (m: BuzzMessage) => {
     if (this.displaced) return;
     if (m.t === 'ping') {
-      this.phoneSeen.set(m.phone, { team: m.team, at: Date.now() });
+      this.seats.ping(m.phone, m.team, Date.now());
       if (this.phones().join() !== this.snapshot.phones.join()) this.refresh();
       this.tellPhones();
     }
     if (m.t === 'buzz') {
-      if (accepts(this.history.present, this.open, m.open)) this.dispatch({ type: 'BUZZ', team: m.team });
+      const holds = this.seats.holder(m.team, Date.now()) === m.phone;
+      if (holds && accepts(this.history.present, this.open, m.open)) this.dispatch({ type: 'BUZZ', team: m.team });
       else this.tellPhones();
     }
   };
 
-  private phones(): [number, number] {
-    const on = [...this.phoneSeen.values()].filter((p) => Date.now() - p.at < 6000);
-    return [on.filter((p) => p.team === 0).length, on.filter((p) => p.team === 1).length];
+  private phones(): [boolean, boolean] {
+    const [a, b] = this.seats.holders(Date.now());
+    return [a !== null, b !== null];
   }
 
+  /** Frees a team's place so another phone can take it. */
+  removePhone = (team: TeamId) => {
+    this.seats.remove(team);
+    this.refresh();
+    this.tellPhones();
+  };
+
   private tellPhones() {
-    if (!this.displaced) this.wire?.send({ t: 'state', state: toBuzzState(this.history.present, this.open) });
+    if (!this.displaced) {
+      this.wire?.send({
+        t: 'state',
+        state: toBuzzState(this.history.present, this.open),
+        seats: this.seats.holders(Date.now()),
+        removed: this.seats.removedList(),
+      });
+    }
   }
 
   private tvOnline() {

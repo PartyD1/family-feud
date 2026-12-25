@@ -42,6 +42,8 @@ function EnterRoom() {
 function Buzzer({ room }: { room: string }) {
   const teamKey = `parivaar.buzzTeam.${room}`;
   const [state, setState] = useState<BuzzState | null>(null);
+  const [seats, setSeats] = useState<[string | null, string | null]>([null, null]);
+  const [notice, setNotice] = useState('');
   const [online, setOnline] = useState(false);
   const [team, setTeam] = useState<TeamId | null>(() => load<TeamId>(teamKey));
   const [pressed, setPressed] = useState<string | null>(null);
@@ -60,6 +62,15 @@ function Buzzer({ room }: { room: string }) {
         if (m.t !== 'state') return;
         heard = Date.now();
         setState(m.state);
+        setSeats(m.seats);
+        const t = teamRef.current;
+        if (t !== null && (m.removed.includes(phone) || (m.seats[t] !== null && m.seats[t] !== phone))) {
+          setNotice(m.removed.includes(phone) ? 'The host removed this phone.' : `Another phone is already the buzzer for ${m.state.teams[t]}.`);
+          save(teamKey, null);
+          teamRef.current = null;
+          setTeam(null);
+          ping();
+        }
         setOnline(true);
       }, (up) => { if (up) ping(); else setOnline(false); });
       wire.current = current;
@@ -83,7 +94,7 @@ function Buzzer({ room }: { room: string }) {
       document.removeEventListener('visibilitychange', onShow);
       current.close();
     };
-  }, [room]);
+  }, [room, teamKey]);
 
   const open = state?.open ?? null;
   const sending = open !== null && pressed === open;
@@ -97,7 +108,9 @@ function Buzzer({ room }: { room: string }) {
   const pick = (t: TeamId | null) => {
     save(teamKey, t);
     setTeam(t);
-    if (t !== null) wire.current?.send({ t: 'ping', phone, team: t });
+    teamRef.current = t;
+    setNotice('');
+    wire.current?.send({ t: 'ping', phone, team: t });
   };
 
   if (!state) {
@@ -113,15 +126,25 @@ function Buzzer({ room }: { room: string }) {
     return (
       <div className="buzz-page">
         <h1>Which team is this phone for?</h1>
-        {([0, 1] as const).map((t) => <button key={t} className={`buzz-team team-${t}`} onClick={() => pick(t)}>{state.teams[t]}</button>)}
+        {([0, 1] as const).map((t) => {
+          const taken = seats[t] !== null && seats[t] !== phone;
+          return (
+            <button key={t} className={`buzz-team team-${t}`} disabled={taken} onClick={() => pick(t)}>
+              {state.teams[t]}{taken && <small>Already has a phone</small>}
+            </button>
+          );
+        })}
+        <p role="alert">{notice}</p>
       </div>
     );
   }
 
-  const live = online && open !== null && !sending;
+  const seated = seats[team] === phone;
+  const live = online && seated && open !== null && !sending;
   const mine = state.turn === team;
   const name = state.reps?.[team];
   const [big, small] = !online ? ['Reconnecting…', 'Hold on a second']
+    : !seated ? ['Joining…', 'Hold on a second']
     : state.paused ? ['Paused', 'We’ll be right back']
       : sending ? ['Buzzed!', 'Checking who was first']
         : open !== null ? ['BUZZ!', name ? `${name}, hit it when you know it` : 'Hit it when you know it']

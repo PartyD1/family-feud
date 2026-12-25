@@ -15,8 +15,8 @@ test('two phones buzz in, and the host can still choose by hand', async ({ brows
     return page;
   };
   const [a, b] = [await phone(0), await phone(1)];
-  await expect(host.getByTestId('phones-0')).toContainText('1 phone ready');
-  await expect(host.getByTestId('phones-1')).toContainText('1 phone ready');
+  await expect(host.getByTestId('phones-0')).toContainText('Phone ready');
+  await expect(host.getByTestId('phones-1')).toContainText('Phone ready');
   await host.screenshot({ path: 'test-results/host-modal.png' });
   await host.getByRole('button', { name: 'Close' }).click();
   await host.getByRole('button', { name: 'Start the show' }).click();
@@ -53,4 +53,42 @@ test('two phones buzz in, and the host can still choose by hand', async ({ brows
   // A phone that reloads keeps its team.
   await a.reload();
   await expect(a.locator('.buzz-button')).toBeVisible({ timeout: 15_000 });
+});
+
+test('each team can only have one phone', async ({ browser, page: host }) => {
+  await host.goto('/');
+  await host.getByRole('button', { name: /Phone buzzers/ }).click();
+  const room = await host.getByTestId('room').innerText();
+  const open = async () => {
+    const page = await (await browser.newContext()).newPage();
+    await page.goto(`/#buzz=${room}`);
+    await expect(page.locator('.buzz-team')).toHaveCount(2, { timeout: 15_000 });
+    return page;
+  };
+  const [a, b, c] = [await open(), await open(), await open()];
+
+  // Two phones tapping the same team together: one gets it, the other is sent back.
+  await Promise.all([a, b].map((p) => p.locator('.buzz-team.team-0').click()));
+  await expect(c.locator('.buzz-team.team-0')).toBeDisabled();
+  await expect.poll(async () => (await a.locator('.buzz-play').count()) + (await b.locator('.buzz-play').count())).toBe(1);
+  const [holder, loser] = (await a.locator('.buzz-play').count()) ? [a, b] : [b, a];
+  await expect(loser.locator('.buzz-team.team-0')).toBeDisabled();
+  await loser.locator('.buzz-team.team-1').click();
+  await expect(c.locator('.buzz-team.team-1')).toBeDisabled();
+
+  // Switching cannot take a team that has a phone, and leaving frees the place.
+  await holder.getByRole('button', { name: 'Switch team' }).click();
+  await expect(holder.locator('.buzz-team.team-1')).toBeDisabled();
+  await expect(c.locator('.buzz-team.team-0')).toBeEnabled();
+  await c.locator('.buzz-team.team-0').click();
+  await expect(holder.locator('.buzz-team.team-0')).toBeDisabled();
+
+  // The host can free a place, and closing a phone frees it too.
+  await host.getByRole('button', { name: 'Remove phone for Team Blue' }).click();
+  await expect(c.getByRole('alert')).toContainText('The host removed this phone');
+  await holder.locator('.buzz-team.team-0').click();
+  await expect(holder.locator('.buzz-play')).toBeVisible();
+  await expect(host.getByTestId('phones-0')).toContainText('Phone ready');
+  await loser.close();
+  await expect(c.locator('.buzz-team.team-1')).toBeEnabled({ timeout: 15_000 });
 });

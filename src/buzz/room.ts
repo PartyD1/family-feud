@@ -23,8 +23,8 @@ export type BuzzMessage =
   | { t: 'ping'; phone: string; team: TeamId | null }
   /** Phone → host. `open` ties the press to one face-off, so a late one is ignored. */
   | { t: 'buzz'; phone: string; team: TeamId; open: string }
-  /** Host → phones. */
-  | { t: 'state'; state: BuzzState };
+  /** Host → phones: the game, which phone holds each team, and phones the host has removed. */
+  | { t: 'state'; state: BuzzState; seats: [string | null, string | null]; removed: string[] };
 
 export const buzzTopic = (room: string) => `buzz:${room}`;
 

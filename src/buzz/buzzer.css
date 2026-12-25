@@ -16,3 +16,5 @@
 .buzz-button.live { background: var(--team); color: #fff; box-shadow: 0 0 0 10px #ffffff2e, 0 0 60px var(--team); font-size: clamp(4rem, 24vw, 8rem); }
 .buzz-button.live:active { transform: scale(.96); }
 .buzz-button.won { background: var(--color-go); color: #05270f; }
+.buzz-team small { display: block; margin-top: .4rem; font: 600 1.15rem var(--font-ui); }
+.buzz-team:disabled { background: #1a2756; color: #a9b9ec; }
