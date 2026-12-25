@@ -70,3 +70,26 @@
 .host dialog::backdrop { background: #0d1b35b8; }
 @media (max-width: 900px) { .host-utility { grid-template-columns: 1fr !important; } .host-header { position: static; } }
 .host .host-header h1 { color: #173c70; }
+
+/* Live monitor stays in sight while the host scrolls through controls. */
+.host-side { position: sticky; top: 84px; align-self: start; max-height: calc(100vh - 100px); overflow-y: auto; scrollbar-width: thin; }
+.audience-preview-panel { position: sticky; top: 0; z-index: 2; }
+.audience-preview-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.audience-preview-heading .panel-title { margin-bottom: 8px; }
+.audience-preview-heading span { display: inline-flex; align-items: center; gap: 5px; color: #50637e; font-size: .75rem; font-weight: 700; }
+.audience-preview-heading i { width: 7px; height: 7px; border-radius: 50%; background: #1c9d6a; }
+.audience-preview-frame { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 7px; background: #071b47; box-shadow: 0 0 0 1px #b8c7db; }
+.audience-preview-frame iframe { display: block; width: 100%; height: 100%; border: 0; pointer-events: none; }
+.team-name-heading { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.team-name-heading h2 { min-width: 0; }
+.host .team-rename { flex: none; border: 0; background: transparent; color: #245b9c; font-size: .75rem; font-weight: 800; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.host .team-rename:hover { color: #123d71; }
+.team-name-form { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; min-width: 0; }
+.team-name-form .field { grid-column: 1 / -1; min-width: 0; min-height: 34px; }
+.host .team-name-form .btn { min-height: 30px; padding: 3px 7px; font-size: .75rem; }
+@media (max-width: 1023px) { .host-side { position: static; max-height: none; overflow: visible; } .audience-preview-panel { position: static; } }
+@media (max-width: 1023px) {
+  .audience-preview-panel { position: fixed; left: 12px; bottom: 12px; top: auto; width: 200px; z-index: 25; box-shadow: 0 8px 28px #14274444 !important; }
+  .host .audience-preview-panel { padding: 9px; }
+  .audience-preview-heading .panel-title { font-size: .78rem; margin-bottom: 5px; }
+}

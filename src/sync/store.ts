@@ -194,6 +194,7 @@ class HostStore {
     this.history = next;
     // Shorten the undo trail rather than lose the game if storage is ever full.
     if (!save(KEY.game, next)) save(KEY.game, { ...next, past: next.past.slice(-10), future: [] });
+    if (next.present.config !== before.config) save(KEY.config, next.present.config);
     const fresh = next.present.used.filter((id) => !this.seen.includes(id));
     if (fresh.length) {
       this.seen = [...this.seen, ...fresh];

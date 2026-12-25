@@ -16,8 +16,8 @@ Your browser opens the host panel. (`npm run dev` works too, for editing.)
 
 1. Connect the laptop to the TV as an **extended** display, not mirrored, or the room will see the answers.
 2. Click **Open Audience Display**, drag that window to the TV, and double-click it to go fullscreen. If nothing opens, allow pop-ups for the page.
-3. Type in the team and player names, or keep the defaults.
-4. Click **Start the show** and press **N** to move forward. The host panel always says what to do next.
+3. Type in the team and player names, or keep the defaults. You can also edit a team name during the show from its score panel.
+4. Click **Start the show** and press **N** to move forward. The host panel always says what to do next. Its small audience preview mirrors the TV, even when you cannot see the large screen.
 
 Sound plays from the host window, so set the laptop's audio output to the TV. Use Chrome or Edge, and keep both windows in the same browser and profile.
 

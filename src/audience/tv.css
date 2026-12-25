@@ -292,3 +292,8 @@
 .victory { background: radial-gradient(circle at 50% 43%, #2271cd, #0b367e 54%, #030e2b 100%); }
 .victory-total { background: #f5d078; color: #0d3479; }
 @media (prefers-reduced-motion: reduce) { .opening-sweep, .lockup.animate { animation: none; } }
+
+/* Keep the scores comfortably inside a television's safe area. */
+.podium.team-a { left: 60px; width: 560px; }
+.podium.team-b { right: 60px; width: 560px; }
+.podium-score { font-size: 104px; line-height: .9; margin-top: 0; }

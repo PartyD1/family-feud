@@ -18,7 +18,7 @@ export interface Context {
 /* State machine: which actions each phase accepts.                    */
 /* ------------------------------------------------------------------ */
 
-const ANYTIME: ActionType[] = ['START_GAME', 'RESTART', 'BACK_TO_SETUP', 'ADJUST_SCORE', 'PAUSE', 'RESUME'];
+const ANYTIME: ActionType[] = ['START_GAME', 'RESTART', 'BACK_TO_SETUP', 'ADJUST_SCORE', 'RENAME_TEAM', 'PAUSE', 'RESUME'];
 const CLOCK: ActionType[] = ['TIMER_TOGGLE', 'TIMER_RESET', 'TIMER_EXPIRED'];
 const MAIN: ActionType[] = ['GOTO_ROUND', 'ADD_ROUND', 'END_MAIN_GAME'];
 const LIVE: ActionType[] = [...CLOCK, ...MAIN, 'REPLACE_QUESTION', 'VOID_ROUND', 'SET_PLAYER', 'SET_REP'];
@@ -42,7 +42,7 @@ export const MACHINE: Record<Phase, ReadonlySet<ActionType>> = {
   end: new Set<ActionType>(ANYTIME),
 };
 
-const WHILE_PAUSED = new Set<ActionType>(['RESUME', 'START_GAME', 'RESTART', 'BACK_TO_SETUP', 'ADJUST_SCORE']);
+const WHILE_PAUSED = new Set<ActionType>(['RESUME', 'START_GAME', 'RESTART', 'BACK_TO_SETUP', 'ADJUST_SCORE', 'RENAME_TEAM']);
 
 export function can(state: GameState, type: ActionType): boolean {
   return MACHINE[state.phase].has(type) && (!state.paused || WHILE_PAUSED.has(type));
@@ -421,6 +421,13 @@ export function reduce(state: GameState, action: Action, ctx: Context): GameStat
         timer: { ...stopped(cfg.faceoffSeconds) },
         cue: cue('buzz', { team: action.team }),
       };
+    }
+
+    case 'RENAME_TEAM': {
+      const name = action.name.trim().slice(0, 28);
+      if (!name || name === cfg.teams[action.team].name) return state;
+      const team = { ...cfg.teams[action.team], name };
+      return { ...state, config: { ...cfg, teams: pair(cfg.teams, action.team, team) }, cue: cue('none') };
     }
 
     case 'SET_TEAM': {

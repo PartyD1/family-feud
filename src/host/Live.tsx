@@ -39,13 +39,35 @@ function TimerPanel() {
   );
 }
 
+function AudiencePreview() {
+  const src = new URL('#tv-preview', window.location.href).toString();
+  return (
+    <section className="panel audience-preview-panel" aria-label="Live audience preview">
+      <div className="audience-preview-heading">
+        <h2 className="panel-title">Audience view</h2>
+        <span><i aria-hidden="true" /> Live</span>
+      </div>
+      <div className="audience-preview-frame">
+        <iframe title="Live audience preview" src={src} tabIndex={-1} />
+      </div>
+    </section>
+  );
+}
+
 function TeamPanel({ team }: { team: TeamId }) {
   const { game } = useHost();
   const cfg = game.config.teams[team];
   const up = currentPlayer(game);
   const active = up?.team === team;
   const [custom, setCustom] = useState('');
+  const [editingName, setEditingName] = useState(false);
+  const [nameDraft, setNameDraft] = useState(cfg.name);
   const act = store.dispatch;
+  const saveName = () => {
+    const name = nameDraft.trim();
+    if (name) act({ type: 'RENAME_TEAM', team, name });
+    setEditingName(false);
+  };
   const picksRep = game.phase === 'roundIntro' || game.phase === 'faceoff';
   const current = picksRep ? game.round?.faceoff.reps[team] : game.phase === 'play' && game.round?.control === team ? game.round.turn[team] : undefined;
   const editable = !game.paused && game.round && (picksRep || game.phase === 'play');
@@ -58,7 +80,18 @@ function TeamPanel({ team }: { team: TeamId }) {
     <section className="panel" style={{ boxShadow: `inset 0 4px 0 ${team === 0 ? '#58b0ff' : '#ff5a9d'}, inset 0 0 0 ${active ? '3px var(--color-gold)' : '1px var(--color-line)'}` }}>
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <h2 className="truncate text-lg font-bold">{cfg.name}</h2>
+          {editingName ? (
+            <form className="team-name-form" onSubmit={(e) => { e.preventDefault(); saveName(); }}>
+              <input className="field" aria-label={`New name for ${cfg.name}`} maxLength={28} autoFocus value={nameDraft} onChange={(e) => setNameDraft(e.target.value)} />
+              <button className="btn btn-gold" type="submit">Save</button>
+              <button className="btn btn-quiet" type="button" onClick={() => setEditingName(false)}>Cancel</button>
+            </form>
+          ) : (
+            <div className="team-name-heading">
+              <h2 className="truncate text-lg font-bold">{cfg.name}</h2>
+              <button className="team-rename" type="button" aria-label={`Edit name for ${cfg.name}`} onClick={() => { setNameDraft(cfg.name); setEditingName(true); }}>Edit</button>
+            </div>
+          )}
           <p className={`text-sm ${active ? 'text-gold' : 'muted'}`}>{active ? 'Active now' : 'Waiting'}</p>
         </div>
         <span className="font-sign text-5xl font-bold leading-none tabular-nums" data-testid={`score-${team}`}>{game.scores[team]}</span>
@@ -252,6 +285,7 @@ export function Live() {
 
       <div className="host-layout grid flex-1 items-start gap-4 lg:grid-cols-[16rem_minmax(0,1fr)]">
         <div className="host-side space-y-4 max-lg:order-2">
+          <AudiencePreview />
           <TeamPanel team={0} />
           <TeamPanel team={1} />
           <TimerPanel />

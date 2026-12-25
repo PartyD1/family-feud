@@ -192,6 +192,7 @@ export type Action =
   | { type: 'DUPLICATE'; index?: number }
   | { type: 'CHOOSE'; choice: 'play' | 'pass' }
   | { type: 'SET_TEAM'; team: TeamId }
+  | { type: 'RENAME_TEAM'; team: TeamId; name: string }
   | { type: 'SET_PLAYER'; team: TeamId; index: number }
   | { type: 'SET_REP'; team: TeamId; index: number }
   | { type: 'BEGIN_STEAL' }

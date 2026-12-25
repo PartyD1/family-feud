@@ -7,6 +7,7 @@ import { Stage } from './Stage';
 
 /** The television window. It only ever receives the audience-safe view. */
 export default function AudienceApp() {
+  const isPreview = window.location.hash.startsWith('#tv-preview');
   const [view, setView] = useState<AudienceView | null>(() => load<AudienceView>(VIEW_KEY));
   const [hint, setHint] = useState(false);
   const link = useRef<Link | null>(null);
@@ -25,39 +26,41 @@ export default function AudienceApp() {
   useEffect(() => {
     const l = openLink((m) => {
       if (m.t === 'view') setView(m.view);
-      if (m.t === 'claim') l.send({ t: 'hello' });
-      if (m.t === 'fullscreen') void toggleFullscreen();
+      if (m.t === 'claim' && !isPreview) l.send({ t: 'hello' });
+      if (m.t === 'fullscreen' && !isPreview) void toggleFullscreen();
     });
     link.current = l;
     const alive = () => l.send({ t: 'alive', fullscreen: !!document.fullscreenElement });
-    l.send({ t: 'hello' });
-    const beat = window.setInterval(alive, 1500);
+    if (!isPreview) l.send({ t: 'hello' });
+    const beat = isPreview ? null : window.setInterval(alive, 1500);
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
       if (e.key.toLowerCase() === 'f') void toggleFullscreen();
       else l.send({ t: 'key', key: e.key });
       if (e.key === ' ') e.preventDefault();
     };
-    document.addEventListener('fullscreenchange', alive);
-    window.addEventListener('keydown', onKey);
+    if (!isPreview) {
+      document.addEventListener('fullscreenchange', alive);
+      window.addEventListener('keydown', onKey);
+    }
     return () => {
-      window.clearInterval(beat);
+      if (beat !== null) window.clearInterval(beat);
       document.removeEventListener('fullscreenchange', alive);
       window.removeEventListener('keydown', onKey);
       l.close();
     };
-  }, [toggleFullscreen]);
+  }, [toggleFullscreen, isPreview]);
 
   useEffect(() => {
-    document.title = view ? `${view.title} (TV)` : 'TV display';
-  }, [view]);
+    document.title = view ? `${view.title} (${isPreview ? 'preview' : 'TV'})` : 'TV display';
+  }, [view, isPreview]);
 
   return (
-    <div className="tv" onDoubleClick={() => void toggleFullscreen()}>
+    <div className="tv" onDoubleClick={isPreview ? undefined : () => void toggleFullscreen()}>
       <Stage cue={view?.cue ?? null}>
         {view ? <Show view={view} /> : null}
       </Stage>
-      {hint && <div className="tv-hint">Double-click this screen or press F to go fullscreen</div>}
+      {!isPreview && hint && <div className="tv-hint">Double-click this screen or press F to go fullscreen</div>}
     </div>
   );
 }

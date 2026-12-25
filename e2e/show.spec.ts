@@ -42,19 +42,19 @@ const oneRound = async (host: Page) => {
 
 test('face-off, play, three strikes and a steal stay in step on both screens', async ({ context, page }) => {
   const show = await Show.open(context, page);
-  await expect(show.tv.getByText('Parivaar Face-Off')).toBeVisible();
+  await expect(show.tv.getByText('Survey Showdown')).toBeVisible();
   await show.toFaceoff();
   const q = await show.question();
   await expect(show.tv.locator('.question')).toHaveText(q.question);
   await expect(show.tv.locator('.tile:not(.blank)')).toHaveCount(q.answers.length);
 
   await show.key('b', '3');
-  await expect(show.host.getByTestId('prompt')).toContainText('Team Masala');
+  await expect(show.host.getByTestId('prompt')).toContainText('Team Blue');
   await show.key('2');
   await expect(show.tv.getByText('Takes control')).toBeVisible();
-  await expect(show.tv.locator('.podium.active')).toContainText('Team Masala');
-  await show.host.getByRole('button', { name: /Pass to Team Tadka/ }).click();
-  await expect(show.tv.locator('.podium.active')).toContainText('Team Tadka');
+  await expect(show.tv.locator('.podium.active')).toContainText('Team Blue');
+  await show.host.getByRole('button', { name: /Pass to Team Rose/ }).click();
+  await expect(show.tv.locator('.podium.active')).toContainText('Team Rose');
 
   await show.say(q.answers[0].synonyms[0]);
   await expect(show.tv.locator('.tile.open')).toHaveCount(3);
@@ -146,11 +146,11 @@ test('skip, undo, score fixes and keys pressed on the TV window', async ({ conte
   expect((await show.question()).id).not.toBe(first);
   await show.key('n');
   await expect(show.tv.locator('.question')).toHaveText((await show.question()).question);
-  await show.host.getByRole('button', { name: 'Team Masala plus 5' }).click();
+  await show.host.getByRole('button', { name: 'Team Blue plus 5' }).click();
   await expect(show.host.getByTestId('score-0')).toHaveText('5');
   await show.tv.bringToFront();
   await show.tv.keyboard.press('b');
-  await expect(show.host.getByTestId('prompt')).toContainText('Team Tadka');
+  await expect(show.host.getByTestId('prompt')).toContainText('Team Rose');
   await show.host.getByRole('button', { name: 'Reset game' }).click();
   await show.host.getByRole('dialog').getByRole('button', { name: 'Reset game' }).click();
   await expect(show.host.getByTestId('score-0')).toHaveText('0');
@@ -221,9 +221,9 @@ test('a tie goes to sudden death on a one-tile board', async ({ context, page })
   await show.key('r', 'n', 'n', 'n');
   await expect(show.tv.locator('.tiles.solo .tile')).toHaveCount(1);
   await show.key('a', 'x', '1');
-  await expect(show.tv.getByText('Team Tadka wins it!')).toBeVisible();
+  await expect(show.tv.getByText('Team Rose wins it!')).toBeVisible();
   await show.key('n');
-  await expect(show.tv.locator('.winner .headline')).toHaveText('Team Tadka');
+  await expect(show.tv.locator('.winner .headline')).toHaveText('Team Rose');
 });
 
 test('a second host window takes over cleanly', async ({ context, page }) => {
@@ -233,5 +233,31 @@ test('a second host window takes over cleanly', async ({ context, page }) => {
   await second.goto('/');
   await expect(page.getByText('The host panel is open in another window')).toBeVisible();
   await second.keyboard.press('a');
-  await expect(second.getByTestId('prompt')).toContainText('answers for Team Masala');
+  await expect(second.getByTestId('prompt')).toContainText('answers for Team Blue');
+});
+
+test('the host has a live preview without a false TV connection and can rename a team', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Start the show' }).click();
+  const preview = page.frameLocator('iframe[title="Live audience preview"]');
+  await expect(preview.getByText('Survey Showdown')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Open Audience Display' })).toBeVisible();
+  await page.getByRole('button', { name: 'Edit name for Team Blue' }).click();
+  await page.getByRole('textbox', { name: 'New name for Team Blue' }).fill('Temple Titans');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await page.keyboard.press('n');
+  await page.keyboard.press('n');
+  await expect(preview.getByText('Temple Titans')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Open Audience Display' })).toBeVisible();
+});
+
+test('the audience stage fills 1080p and 4K widescreen viewports', async ({ context, page }) => {
+  const show = await Show.open(context, page);
+  for (const [width, height] of [[1920, 1080], [3840, 2160]]) {
+    await show.tv.setViewportSize({ width, height });
+    await expect.poll(async () => show.tv.locator('.stage').evaluate((stage) => {
+      const box = stage.getBoundingClientRect();
+      return [Math.round(box.width), Math.round(box.height), Math.round(box.left), Math.round(box.top)];
+    })).toEqual([width, height, 0, 0]);
+  }
 });
